@@ -50,7 +50,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
 | P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 reopened (23 Dec): 4th approach adaptive_coverage built; final trials wait for Gemini quota reset (~13:30 IST) |
-| P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | ⏳ |
+| P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ⏳ |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ⏳ |
 | P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | ⏳ |
@@ -266,6 +266,34 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - Honest negatives: parallel saving ≈ 0 s (expensive LLM steps are sequential; parallelism only on cheap tool
   steps); adaptive costs 1–3 more model calls than single on story requests; plan errors 0 in every round,
   so the validator's value shows only as prevented crashes (missing kind/args), not as a measured rate.
+
+### P3 log (Task 2)
+- 23 Dec — Groq tried once for P2 (user request): ❌ 413 at the S01 repair call (10,239 tokens requested > 8,000
+  TPM; Groq counts input + max output). Not comparable anyway (different model). Logged as t1x-groq.
+- 23 Dec — Task 2 design FIXED before runs (experiments/t2/design.md, labels.json, custom_sessions.json):
+  fixed session history H1 H2 HB X1 H3 X2 H4 | PA | X3 | PB | X1R | PC; sessions = story records + frozen T1 briefs
+  (experiments/t2/t1_briefs, from t1g1) + declared custom stress inputs (Meera phone number later deleted,
+  prompt-injection client message, duplicate redelivery). Traps from the data itself: matter B shares invoice
+  INV-2026-017 with different figures (cross-matter pollution); informal 18 April message vs court notices
+  20 -> 23 April (misleading/stale); response v1 28 March -> v2 30 March (correction).
+- 23 Dec — Built vaidh/memory/: sessions.py, strategies.py (recent_history, rolling_summary, vector_notes [bge-m3],
+  versioned [proposed]), worker.py (one process per step = real restart before every probe), runner.py;
+  vaidh/eval/t2.py (accuracy, recall, retention, compression, write precision, missed writes, stale facts,
+  repair, preservation, leaks); prompts mem_extract/mem_summary/mem_answer.
+- 23 Dec — Scripted smoke run of all 4 strategies: 12 steps = 12 different PIDs. ❌ found over-deletion (Jaccard
+  on tiny term sets deleted the unrelated instruction item) -> ✅ shared rule: exact key, or >=2 shared terms and
+  Jaccard >= 0.3. ❌ at 1500 tokens recent-history sees 47% of history and keeps 11/11 facts (no separation) ->
+  budget fixed at 1000 tokens BEFORE real runs (recorded in design.md).
+- 23 Dec — ✅ Lessons (vaidh/memory/lessons.py): harvested from verifier feedback in 18 Task 1 traces (never from
+  labels): QUOTE_NOT_VERBATIM 17 (fixed 5, still at save 15), COVERAGE_DROPPED 10, CITATION_FORMAT 9,
+  NO_COURT_AUTHORITY 4, RESTRICTED_CONTENT 1. Keep types seen >=2; one model call drafts a general lesson; a
+  deterministic filter rejects lessons with digits/dates/names/ids. Transfer test (lesson_eval.py,
+  lesson_labels.json): unfamiliar matter-B note for Farah, adaptive with vs without lessons.
+- 23 Dec — ❌ Generalisation bugs found while wiring the matter-B test: saved brief hard-coded BRIEF-A/matter A, and
+  domain rules named matter A's parties (would leak another client's names into Farah's context). ✅ matter-aware
+  (matter A text unchanged, so T1 stays comparable). mem_extract example made party-neutral.
+- 23 Dec — Tests 36/36. Run scripts ready: experiments/t1/finish.sh (P2 final trials), experiments/t2/run.sh,
+  run_lessons.sh. Order after quota reset: P2 finish -> T2 trial 1 -> lessons -> config B (Groq) -> T2 trial 2.
 
 ## 7. Open questions / to-do for user
 

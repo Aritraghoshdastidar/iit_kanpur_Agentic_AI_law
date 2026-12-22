@@ -36,6 +36,7 @@ class OrchestratorConfig:
     finish_calls: int = 3
     prompt_condition: str = "static.v1"
     coverage: bool = False
+    lessons: str = ""          # Task 2 experiential lessons appended to planner and finisher prompts
 
 
 PLAN_EXECUTE = OrchestratorConfig("plan_execute")
@@ -137,6 +138,9 @@ class PlannedOrchestrator:
         self.p_worker, _ = load(f"worker.{c}")
         self.p_finish, self.sha_finish = load(f"finisher.{c}")
         self.p_ledger, _ = load(f"ledger.{c}") if cfg.coverage else ("", None)
+        if cfg.lessons:
+            self.p_plan += cfg.lessons
+            self.p_finish += cfg.lessons
         self.ledger: list[dict] = []
         self._repairs = 0
         self.cache: dict[str, dict] = {}

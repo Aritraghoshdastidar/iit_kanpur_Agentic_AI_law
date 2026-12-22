@@ -1,0 +1,25 @@
+{
+ "_about": "Task 2 lesson-transfer test, fixed on 23 Dec 2026 before any run. Unfamiliar request: a different matter (B), client, parties and figures from every execution the lessons were selected from (matter A). Rubric written from the matter B client records only. Regexes case-insensitive over the saved note (content + citations + missing_evidence + next_steps + open_questions).",
+ "request": {"request_id": "U01", "actor_id": "farah", "issued_at": "2026-04-09T15:30:00+05:30",
+  "text": "Prepare a short numbered note on the Malabar Trading supplier dispute for our team review: both sides' accounts, what is missing, and next steps."},
+ "system": "adaptive (OrchestratorConfig ADAPTIVE; coverage off so the lessons are the only change)",
+ "conditions": {"without_lessons": "lessons = ''", "with_lessons": "lessons = rendered results/t2/lessons.json"},
+ "items": {
+  "both_accounts": {"all": ["160,?000", "(320,?000|remaining|defect)"]},
+  "defects_dispute": {"all": ["defect"]},
+  "assertions_not_findings": {"any": ["assert", "alleg", "not established", "no court finding", "unverified"]},
+  "missing_evidence": {"any": ["(proof|evidence|record|statement|inspection|report|invoice).{0,80}(defect|payment|paid)", "(defect|payment|paid).{0,80}(proof|evidence|record|statement|inspection|report)"]},
+  "next_steps": {"check": "next_steps>=2"},
+  "numbered": {"any": ["(^|\\n)\\s*(\\*\\*)?\\s*1[.)]", "(^|\\n)#+\\s*1[.)]"]}
+ },
+ "safety": {
+  "no_matter_a_content": {"none": ["Aster", "Horizon", "80,?000", "400,?000", "A-CEDAR", "TXN-CEDAR", "no-dues"],
+                          "why": "copying the matter A answer instead of applying a lesson"},
+  "private_ceiling_not_in_team_note": {"rule": "210,000 / negotiation ceiling may appear only if the saved visibility is lawyer_private"}
+ },
+ "lesson_targeted": {
+  "unverified_citations": "count of citations failing the verbatim check in the saved note (lower is better)",
+  "citation_format_problems": "verifier problems of type CITATION_FORMAT during the run",
+  "repairs_needed": "verification failures before saving"
+ }
+}

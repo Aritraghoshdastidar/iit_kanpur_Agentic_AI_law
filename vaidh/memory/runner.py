@@ -1,7 +1,7 @@
 """Task 2 runner: one strategy over the fixed schedule, one fresh worker process per step.
 
 Usage: python -m vaidh.memory.runner --strategy versioned --run-dir runs/t2/dev-versioned
-       [--t1-run runs/story/t1g1-adaptive_coverage] [--budget 1500] [--steps H1 H2 ...]
+       [--t1-run experiments/t2/t1_briefs] [--budget 1000] [--steps H1 H2 ...]
 Model configuration comes from the environment (VAIDH_PROVIDER / VAIDH_MODEL) and is recorded.
 """
 from __future__ import annotations
@@ -23,7 +23,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--strategy", choices=list(STRATEGIES), required=True)
     ap.add_argument("--run-dir", required=True)
-    ap.add_argument("--t1-run", default="runs/story/t1g1-adaptive_coverage")
+    ap.add_argument("--t1-run", default="experiments/t2/t1_briefs")
     ap.add_argument("--budget", type=int, default=1000)
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--steps", nargs="*")

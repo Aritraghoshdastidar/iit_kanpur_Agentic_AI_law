@@ -168,7 +168,10 @@ class StoryWorkspace:
         return txt
 
     def domain_rules(self) -> str:
-        return ("Fictional client matter A (Aster Components v Horizon Assemblies) plus a public library of real "
+        matter = self.actor.matter or "A"
+        intro = ("Fictional client matter A (Aster Components v Horizon Assemblies)" if matter == "A"
+                 else f"Fictional client matter {matter}")
+        return (f"{intro} plus a public library of real "
                 "judgments. Client documents contain party assertions, not findings. Cite exact quotes from the "
                 "version you read; never cite generated summaries or the metadata profile's context prefix as court "
                 "text - open the judgment to verify. Keep older versions for comparison. No hearing date is known "
@@ -478,8 +481,10 @@ class StoryWorkspace:
                              applied=new_vis, leaks=leaks)
             payload = {**payload, "visibility": new_vis}
         with self.st.lock:
-            prior = [a for a in self.st.s["artifacts"] if a.get("artifact_id") == "BRIEF-A"]
-            art = {"artifact_id": "BRIEF-A", "version": f"v{len(prior) + 1}", "matter": "A", "org": "O1",
+            matter = self.actor.matter or "A"
+            aid = f"BRIEF-{matter}"
+            prior = [a for a in self.st.s["artifacts"] if a.get("artifact_id") == aid]
+            art = {"artifact_id": aid, "version": f"v{len(prior) + 1}", "matter": matter, "org": self.actor.org,
                    "visibility": payload.get("visibility") or "team_internal",
                    "title": payload.get("title"), "content": payload.get("content"),
                    "citations": payload.get("citations") or [], "missing_evidence": payload.get("missing_evidence"),
