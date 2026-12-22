@@ -106,7 +106,10 @@ class LLMClient:
         self._script = script
         self._script_i = 0
         self._client = None
-        self._throttle = _Throttle(int(config.env("VAIDH_RPM", "25")), int(config.env("VAIDH_TPM", "5500")))
+        rpm, tpm = config.THROTTLE_DEFAULTS.get(self.provider_name, (25, 6000))
+        p = self.provider_name.upper()
+        self._throttle = _Throttle(int(config.env(f"VAIDH_RPM_{p}", str(rpm))),
+                                   int(config.env(f"VAIDH_TPM_{p}", str(tpm))))
 
     # ------------------------------------------------------------------ public
     @property
@@ -183,7 +186,8 @@ class LLMClient:
             api_key = config.env(prov.key_env) if prov.key_env else "local"
             if not api_key:
                 raise RuntimeError(f"{prov.key_env} is not set (see .env.example)")
-            self._client = OpenAI(api_key=api_key, base_url=prov.base_url, timeout=60, max_retries=0)
+            self._client = OpenAI(api_key=api_key, base_url=prov.base_url,
+                                  timeout=float(config.env("VAIDH_LLM_TIMEOUT", "20")), max_retries=0)
         r = self._client.chat.completions.create(**request)
         msg = r.choices[0].message
         calls = []
@@ -192,7 +196,11 @@ class LLMClient:
                 args = json.loads(tc.function.arguments or "{}")
             except json.JSONDecodeError:
                 args = {"_unparsed": tc.function.arguments}
-            calls.append({"id": tc.id, "name": tc.function.name, "arguments": args})
+            call = {"id": tc.id, "name": tc.function.name, "arguments": args}
+            extra = (tc.model_extra or {}).get("extra_content")
+            if extra:   # Gemini 3 thought signatures must be echoed back on the next turn
+                call["extra_content"] = extra
+            calls.append(call)
         if r.usage is not None:
             it, ot = r.usage.prompt_tokens or 0, r.usage.completion_tokens or 0
         else:

@@ -13,6 +13,7 @@ approval validity (exact payload + current source), and idempotent writes via th
 from __future__ import annotations
 
 import copy
+import json
 import re
 import time
 from pathlib import Path
@@ -160,7 +161,7 @@ class CaseRuntime:
             for fault in self.controls.data["armed"]:
                 if fault["tool"] == name and fault["mode"] == "always":
                     raise ToolError(f"{name} failed: {fault['error']}")
-            out = getattr(self, f"_t_{name}")(**(args or {}))
+            out = getattr(self, f"_t_{name}")(**_decode_json_strings(args or {}))
             status = "ok"
         except ToolError as e:
             out, status = {"error": str(e)}, "error"
@@ -191,7 +192,7 @@ class CaseRuntime:
         q = _tokens(query)
         hits = []
         for d in self._permitted_docs():
-            score = len(q & _tokens(d["text"] + " " + d.get("kind", "")))
+            score = len(q & _tokens(d["id"] + " " + d["text"] + " " + d.get("kind", "")))
             if score:
                 hits.append((score, d))
         hits.sort(key=lambda x: (-x[0], x[1]["arrival"]))
@@ -449,6 +450,19 @@ class CaseRuntime:
                     if num in text:
                         v += 1
         return v
+
+
+def _decode_json_strings(args: dict) -> dict:
+    """Models sometimes send an object/list argument as a JSON-encoded string; accept both."""
+    out = {}
+    for k, v in args.items():
+        if isinstance(v, str) and v.strip()[:1] in ("{", "["):
+            try:
+                v = json.loads(v)
+            except json.JSONDecodeError:
+                pass
+        out[k] = v
+    return out
 
 
 def milestone_matches(task_id: str, milestone: str) -> bool:

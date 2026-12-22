@@ -174,3 +174,10 @@ def test_e2e_memory_survives_restart(tmp_path):
     assert r["state"]["memory"] == {"responsible": "Priya", "format": "numbered memo"}
     assert r["facts"]["responsible"] == "Priya"
     assert r["usage"]["model_calls"] >= 3
+
+
+def test_json_string_arguments_are_accepted(tmp_path):
+    rt = rt_for(tmp_path, "C05")
+    out = rt.call_tool("write_memory", {"key": "summary", "namespace": "artifact",
+                                        "value": '{"hearing": "2027-03-11"}', "evidence_ids": ["new"]})
+    assert out["saved"] and rt.s["artifacts"]["summary"]["hearing"] == "2027-03-11"

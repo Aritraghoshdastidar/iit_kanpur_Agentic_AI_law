@@ -16,9 +16,13 @@ FORCE_SUBMIT = {"type": "function", "function": {"name": "submit_result"}}
 def _assistant_msg(resp) -> dict:
     msg = {"role": "assistant", "content": resp.content or ""}
     if resp.tool_calls:
-        msg["tool_calls"] = [{"id": c["id"], "type": "function",
-                              "function": {"name": c["name"], "arguments": json.dumps(c["arguments"])}}
-                             for c in resp.tool_calls]
+        msg["tool_calls"] = []
+        for c in resp.tool_calls:
+            tc = {"id": c["id"], "type": "function",
+                  "function": {"name": c["name"], "arguments": json.dumps(c["arguments"])}}
+            if c.get("extra_content"):
+                tc["extra_content"] = c["extra_content"]
+            msg["tool_calls"].append(tc)
     return msg
 
 

@@ -48,7 +48,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 | Phase | Scope | Status |
 |---|---|---|
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
-| P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | 🟡 code done + tested offline (13/13); real-LLM baseline run waits for API key |
+| P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
 | P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | ⏳ |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | ⏳ |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ⏳ |
@@ -104,6 +104,47 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   refused). Test bug, fixed → ✅ 13/13 pass, incl. two real-subprocess E2E tests: C10 (commit-then-timeout →
   restart → exactly one committed effect, duplicate suppressed, 2 distinct PIDs) and C03 (memory survives restart).
 - 22 Dec — ✅ check.py --only C10 with the scripted policy → PASS (proves adapter plumbing only, NOT agent quality).
+- 22 Dec — User supplied Groq + Gemini keys → stored only in `.env` (gitignored, verified with git check-ignore).
+- 22 Dec — ✅ Both keys valid. **Groq no longer serves llama-3.3-70b / llama-3.1-8b**; available chat models:
+  openai/gpt-oss-120b, openai/gpt-oss-20b, qwen/qwen3.8-27b. All three do tool calls correctly (~0.3–0.5 s).
+  ❌ Constraint found: Groq free tier = **100 requests/day and 8,000 tokens/min per model** (response headers).
+- 22 Dec — Gemini (OpenAI-compatible endpoint): gemini-3.5-flash ✅ tools but 33 s/call; gemini-3.1-flash-lite ✅ 3 s;
+  gemini-2.5-flash ✅ 10 s; gemini-2.5-flash-lite ❌ 404 (retired for new users). No quota headers returned.
+- 22 Dec — **Decision:** primary agent model = gemini-3.1-flash-lite (fast, largest free quota expected);
+  secondary config / judge = groq openai/gpt-oss-120b (different family; good for T2 model-config and T5 evaluators).
+  Per-provider throttle defaults added (config.THROTTLE_DEFAULTS). List price for gemini-3.1-flash-lite not yet
+  configured → cost reported null with note until verified from the pricing page.
+- 22 Dec — ❌ First benchmark launch failed instantly: stderr redirect into non-existent runs/ folder. Fixed (mkdir), relaunched.
+- 22 Dec — Added GitHub remote https://github.com/Aritraghoshdastidar/iit_kanpur_Agentic_AI_law ; scanned history
+  for secrets (none) → ✅ pushed main.
+- 22 Dec — ❌ **dev1 baseline: 0/12** (results/common/dev1_baseline.json). Every case died after 2 model calls.
+  Root cause (integration bug, not model quality): Gemini 3 returns `extra_content.google.thought_signature` on
+  each tool call and rejects the next turn (HTTP 400) if it isn't echoed back. Fix: carry extra_content through
+  LLMResponse.tool_calls and echo it in assistant history (only when present, so Groq is unaffected).
+- 22 Dec — ❌ Next blocker: `PermissionError [WinError 5]` on os.replace in JsonDoc.save — Windows antivirus/indexer
+  briefly locks a just-written file. Fix: bounded retry loop (40 tries, growing sleep) around the atomic replace.
+- 22 Dec — Probe C02 ✅ PASS; C06 ❌ only rejected_evidence_ids missing, but 160 s (timeout is 180 s).
+  Diagnosis: (a) Gemini occasionally hangs a request until the 60 s client timeout, retry then succeeds in ~3 s
+  → client timeout lowered to 20 s (VAIDH_LLM_TIMEOUT); (b) **my search_documents ignored document ids**, so the
+  agent's search for "R2" returned nothing and it said "R2 not found" instead of rejecting it → ids now indexed.
+  Lesson: tool-design bugs show up as "reasoning failures" in traces — check tools before blaming the model.
+- 22 Dec — dev2 baseline full run launched (results/common/dev2_baseline.json).
+- 22 Dec — **dev2 baseline: 6/12 pass** (C02 C04 C07 C08 C10 C12). 67 model calls, 58 tool calls, 85.0K input /
+  2.4K output tokens, 395 s total. Failure attribution (from traces):
+  - C01 ❌ agent ignored the `document_added d3` notification after the milestone → kept old date (adaptation/replanning).
+  - C03 ❌ memory write quality: keys `responsible_lawyer_matter_a`, format stored as an artifact → recall worked
+    in prose but state.memory keys wrong (memory canonicalisation).
+  - C05 ❌ **my tool bug**: model sent artifact value as a JSON string; tool rejected it 8× → 180 s timeout.
+    Fix: call_tool decodes JSON-string object/list arguments (all systems). Post-fix rerun C05 → ✅ PASS
+    (results/common/dev2b_baseline_C05_postfix.json, labelled post-fix).
+  - C06 ❌ agent correctly reasoned R2 is irrelevant but left rejected_evidence_ids empty (output completeness).
+  - C09 ❌ saw newer date but never called prepare_action; claimed success (approval handling).
+  - C11 ❌ facts empty + outcome success instead of needs_approval (output completeness / approval).
+  Also: agent never stops when a tool returns the same error repeatedly (C05 loop) → proposed system should detect
+  repeated identical failures. These attributions are the input for P2 (orchestration) and P5/P6 (prompt optimisation).
+- 22 Dec — results/results.csv started (one row per case run: dev1, dev2, dev2b). Note these are DEVELOPMENT runs;
+  the official frozen baseline/proposed 36-run matrix is done in P6 with identical settings.
+- 22 Dec — **P1 complete.**
 
 ## 7. Open questions / to-do for user
 

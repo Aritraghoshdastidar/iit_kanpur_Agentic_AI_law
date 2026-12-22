@@ -57,6 +57,11 @@ PROVIDERS = {
     "scripted": Provider("scripted", None, None),
 }
 
+# Client-side throttle (requests/min, tokens/min) kept just under observed free-tier limits.
+# Groq headers (22 Dec 2026): 100 requests/day and 8,000 tokens/min per model.
+THROTTLE_DEFAULTS = {"groq": (25, 7500), "gemini": (14, 200_000), "cerebras": (25, 50_000),
+                     "openrouter": (15, 50_000)}
+
 # Reference list prices (USD per 1M tokens: input, output) used ONLY to estimate what the
 # same token volume would cost on a paid tier. Actual API spend on free tiers is 0.
 # Source: provider public pricing pages; verify and date these before reporting.

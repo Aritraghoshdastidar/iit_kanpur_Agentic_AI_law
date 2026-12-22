@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import os
+import time
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +21,15 @@ class JsonDoc:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         tmp = self.path.with_suffix(self.path.suffix + ".tmp")
         tmp.write_text(json.dumps(self.data, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
-        os.replace(tmp, self.path)
+        # Windows: antivirus/indexer can briefly lock a just-written file; retry the atomic swap.
+        for attempt in range(40):
+            try:
+                os.replace(tmp, self.path)
+                return
+            except PermissionError:
+                if attempt == 39:
+                    raise
+                time.sleep(0.025 * (attempt + 1))
 
     def exists(self) -> bool:
         return self.path.exists()
