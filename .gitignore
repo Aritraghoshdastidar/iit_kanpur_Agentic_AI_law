@@ -1,0 +1,15 @@
+# secrets
+.env
+*.key
+
+# supplied data pack (110 MB, distributed separately; place it beside this README)
+VAIDH_Agentic_AI_Data_230/
+Agentic_AI_Assignment.pdf
+
+# runtime state and caches (results/ is committed; runs/ holds bulky raw per-run dirs)
+runs/
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.vscode/

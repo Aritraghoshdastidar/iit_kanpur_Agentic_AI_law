@@ -1,0 +1,7 @@
+numpy>=1.24
+openai>=1.40
+pytest>=8
+# query encoder for new retrieval questions (BAAI/bge-m3, CPU or GPU)
+sentence-transformers>=3.0
+# UI (phase 7)
+streamlit>=1.35
