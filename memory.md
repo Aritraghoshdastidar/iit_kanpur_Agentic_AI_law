@@ -49,7 +49,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 |---|---|---|
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
-| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 in progress (23 Dec): engine + bench done; story next |
+| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | ✅ done (23 Dec) — see P2 log + T1 summary |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | ⏳ |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ⏳ |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ⏳ |
@@ -205,9 +205,43 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   bypassed the cache). Fix: recon goes through the orchestrator's call cache.
 - 23 Dec — Task 1 comparison launched (experiments/t1/run.sh t1a): single vs plan_execute vs adaptive on S01+S02
   and C01+C02, same model/tools/budget.
+- 23 Dec — t1a results (original, kept): story required items single 8/9 + 6/8, plan_execute 8/9 + 6/8,
+  adaptive 8/9 + 7/8. Common C01+C02: baseline 1/2, plan_execute 0/2, adaptive 2/2.
+- 23 Dec — ❌ Adaptive S02 lost the client-meeting note (positional truncation of recon) → ✅ fair-share
+  pack_recon (newly arrived docs first). ❌ Leak guard false positive on TXN-CEDAR-17 (identifier also present in
+  open records) → ✅ only text absent from records at/below target visibility counts as a leak. Re-run = t1b.
+- 23 Dec — ❌ Template `{s1.results[0].document_id}` failed to resolve; citation id "doc:v1" rejected → ✅ loose
+  refs + tolerant ids. Re-run = t1c (post-fix, all three systems): single 8/9 + 6/8 (3+4 calls), plan_execute
+  8/9 + 7/8 (4+3 calls), adaptive 8/9 + 6/8 (4+5 calls, 0 unverified citations, the only system with none).
+- 23 Dec — ❌ t1c adaptive C01 crashed: replanner emitted a step without `kind` → ✅ Step.from_dict infers kind
+  (tool/foreach/finish/llm) and marks purpose "[kind inferred]". t1d (2 trials) → C01 1/2, C02 2/2.
+- 23 Dec — ❌ t1d C01 trial 1: worker rc=1, adapter fallback "no_result" although the agent had submitted the
+  correct answer. Root cause: Tracer.emit had no lock; two parallel report_task_done steps appended to
+  trace.jsonl at the same time on Windows → seq 39 torn into a fragment line → build_result → read_all raised
+  JSONDecodeError outside the try block → no result.json. ✅ Fix: threading.Lock around seq+write; read_all skips
+  and counts damaged lines (adds a trace_malformed_lines warning); worker falls back to a failed result with state
+  if build_result raises; JsonDoc tmp names are per pid/thread. tests/test_trace.py (400 parallel emits, damaged
+  line) → 25/25 pass. Replaying the damaged run now yields the submitted answer (success, 2027-01-17).
+- 23 Dec — t1e (post-fix, adaptive, 2 trials): C01 2/2, C02 2/2 (5 + 2 model calls, 0 plan errors, 0 repeats).
+- 23 Dec — Unavailable-resource demo (adaptive S01, read_judgment + units conclusions/abstractive_summaries
+  disabled): plan valid, 0 plan errors, no disabled tool used, 8/9 required, 6 calls, verifier caught 3
+  non-verbatim quotes → 1 repair (3 still unverified after the single repair). results/t1/t1-unavail-*.json.
+
+### T1 summary (for report Q-answers and README)
+- Approaches (same model gemini-3.1-flash-lite, tools, budget 20 model / 40 tool calls): (1) single tool-using
+  agent; (2) static plan-and-execute (one plan, parallel waves, no replan); (3) adaptive orchestrator (recon →
+  validated plan → monitor triggers → replan → verify + 1 repair) = proposed.
+- Story (S01 high complexity, S02 medium), post-fix t1c: required items equal on S01 (8/9 for all); S02 best
+  plan_execute 7/8. Adaptive is the only one with 0 unverified citations. All miss hearing_date_unknown;
+  S02 all miss research_note_by_11_april.
+- Common C01+C02 over all rounds: baseline 3/6, plan_execute 0/6 (static plan never re-reads after the court
+  order → stale hearing), adaptive 12/14 — both failures were engineering crashes (missing kind, trace race),
+  now fixed and 4/4 since.
+- Honest negatives: parallel saving ≈ 0 s (expensive LLM steps are sequential; parallelism only on cheap tool
+  steps); adaptive costs 1–3 more model calls than single on story requests; plan errors 0 in every round,
+  so the validator's value shows only as prevented crashes (missing kind/args), not as a measured rate.
 
 ## 7. Open questions / to-do for user
 
-- Which LLM: free-tier API (which provider/key?) vs local model on the RTX 4050?
-- OK to `git init` the project for versioned history?
+- (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.
 - User personally records demo video and writes handwritten report (I prepare outlines + evidence).

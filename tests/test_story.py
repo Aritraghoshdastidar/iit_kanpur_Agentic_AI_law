@@ -63,3 +63,26 @@ def test_citation_id_with_version_suffix(tmp_path):
     st, ws = ws_for(tmp_path, "S01")
     c = {"source": "client", "document_id": "matter-a-petition:v1", "quote": "It says INR 400,000 remains unpaid."}
     assert ws.check_citation(c) is None
+
+
+def test_public_identifier_is_not_a_leak(tmp_path):
+    st, ws = ws_for(tmp_path, "S01")
+    st.s["artifacts"].append({"artifact_id": "BRIEF-A", "matter": "A", "org": "O1", "visibility": "team_internal",
+                              "content": "Horizon cites TXN-CEDAR-17."})
+    assert ws.restricted_leaks("Payment reference TXN-CEDAR-17.", "matter_shared") == []
+    assert ws.restricted_leaks("A-DRAFT-482", "matter_shared")       # internal-only identifier still caught
+
+
+def test_pack_recon_keeps_every_source():
+    from vaidh.orchestration.planned import pack_recon
+    recon = {"read": [{"document_id": f"d{i}", "text": "x" * 5000} for i in range(4)],
+             "notifications": [{"document_id": "d3"}], "memory": {"m": "y" * 5000}}
+    packed = pack_recon(recon, 6000)
+    assert all(f"[read d{i}" in packed for i in range(4)) and packed.index("d3 NEW") < packed.index("[read d0")
+
+
+def test_malformed_planner_step_does_not_crash():
+    from vaidh.orchestration.engine import Plan
+    plan = Plan.from_json({"steps": [{"id": "s1", "tool": "read_document", "args": {"id": "d"}},
+                                     {"id": "finish", "depends_on": ["s1"]}]})
+    assert [st.kind for st in plan.steps] == ["tool", "finish"]

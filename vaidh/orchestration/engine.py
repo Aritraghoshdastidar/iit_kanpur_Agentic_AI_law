@@ -50,6 +50,10 @@ class Step:
         if known.get("over") and known["over"] not in known["depends_on"]:
             known["depends_on"].append(known["over"])
         known["id"] = str(known.get("id"))
+        if not known.get("kind"):   # malformed planner output: infer, and let validation report it
+            known["kind"] = "tool" if known.get("tool") and not known.get("over") else \
+                "foreach" if known.get("over") else "finish" if "finish" in known["id"] else "llm"
+            known["purpose"] = (known.get("purpose") or "") + " [kind inferred]"
         known["args"] = known.get("args") or {}
         return cls(**known)
 

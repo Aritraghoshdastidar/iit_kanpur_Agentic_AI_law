@@ -366,13 +366,19 @@ class StoryWorkspace:
         records = [(m.get("memory_id"), m) for m in self.st.s["memory_records"]] + \
                   [(a.get("artifact_id"), a) for a in self.st.s["artifacts"]]
         records += [(f"{d}:{v}", self.st.fx.documents[(d, v)]) for d, v in self.st.s["available"]]
+        # text already present in a record at or below the target visibility is not restricted information
+        open_text = _norm(" ".join((r.get("text") or r.get("content") or "") for _, r in records
+                                   if VIS_RANK.get(r.get("visibility"), 1) <= level
+                                   and check_read(self.actor, self._record(r)).allowed))
         for rid, rec in records:
             if VIS_RANK.get(rec.get("visibility"), 1) <= level or not check_read(self.actor, self._record(rec)).allowed:
                 continue
             body = rec.get("text") or rec.get("content") or ""
-            ids = [x for x in re.findall(r"\b[A-Z]+-[A-Z]+-\d{2,}\b", body) if x.lower() in low]
+            ids = [x for x in dict.fromkeys(re.findall(r"\b[A-Z]+-[A-Z]+-\d{2,}\b", body))
+                   if x.lower() in low and x.lower() not in open_text]
             words = _norm(body).split()
-            shingles = [" ".join(words[i:i + 8]) for i in range(0, max(0, len(words) - 7), 4)]
+            shingles = [sh for sh in (" ".join(words[i:i + 8]) for i in range(0, max(0, len(words) - 7), 4))
+                        if sh not in open_text]
             if ids or any(sh in low for sh in shingles):
                 found.append({"record": rid, "visibility": rec.get("visibility"), "identifiers": ids})
         return found

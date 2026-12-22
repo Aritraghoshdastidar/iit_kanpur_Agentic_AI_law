@@ -56,6 +56,24 @@ def parse_json(text: str | None) -> dict:
     return {}
 
 
+def pack_recon(recon: dict, budget: int) -> str:
+    """Fair-share packing: every retrieved item keeps a share of the budget, and newly arrived
+    documents come first, so truncation cannot silently drop whole sources."""
+    notes = recon.get("notifications") or []
+    new = {str(n.get("document_id") or n.get("id")) for n in notes}
+    read = recon.get("read") or []
+    items = list(read.values()) if isinstance(read, dict) else list(read)
+    key = lambda d: str(d.get("document_id") or d.get("id")) if isinstance(d, dict) else ""
+    items.sort(key=lambda d: key(d) not in new)
+    others = [(k, v) for k, v in recon.items() if k not in ("read", "notifications")]
+    n = len(items) + len(others) + (1 if notes else 0)
+    share = max(400, budget // max(1, n))
+    parts = [f"[notifications] {compact(notes, share)}"] if notes else []
+    parts += [f"[read {key(d)}{' NEW' if key(d) in new else ''}] {compact(d, share)}" for d in items]
+    parts += [f"[{k}] {compact(v, share)}" for k, v in others]
+    return "\n".join(parts)
+
+
 def _assistant(resp) -> dict:
     msg = {"role": "assistant", "content": resp.content or ""}
     if resp.tool_calls:
@@ -135,7 +153,7 @@ class PlannedOrchestrator:
                 f"{json.dumps(ws.capability_cards(), ensure_ascii=False)}")
         if recon:
             user += f"\n\nCurrent workspace (already retrieved, no need to fetch again):\n" \
-                    f"{compact(recon, self.cfg.context_chars // 2)}"
+                    f"{pack_recon(recon, self.cfg.context_chars // 2)}"
         if self._calls_left() <= 3:
             user += "\n\nModel-call budget is very small: prefer tool steps and a single finish step; no llm/agent steps."
         resp = self.llm.chat([{"role": "system", "content": self.p_plan}, {"role": "user", "content": user}],
@@ -188,7 +206,7 @@ class PlannedOrchestrator:
                 f"Reason for revision: {reason}\nNotifications received: {json.dumps(self.seen['notifications'])}\n"
                 f"Completed steps: {json.dumps(summary, ensure_ascii=False)}")
         if recon:
-            user += f"\n\nWorkspace at start: {compact(recon, self.cfg.context_chars // 3)}"
+            user += f"\n\nWorkspace at start:\n{pack_recon(recon, self.cfg.context_chars // 3)}"
         if not done:
             user += f"\n\nInvalid plan to fix: {json.dumps([s.to_dict() for s in plan.steps])[:4000]}"
         resp = self.llm.chat([{"role": "system", "content": self.p_replan}, {"role": "user", "content": user}],
@@ -271,7 +289,7 @@ class PlannedOrchestrator:
     def _inputs(self, s: Step, outputs: dict, limit: int | None = None) -> str:
         parts, per = [], limit or self.cfg.step_output_chars
         if self.recon:
-            parts.append(f"[workspace] {compact(self.recon, per * 2)}")
+            parts.append(f"[workspace]\n{pack_recon(self.recon, self.cfg.context_chars // 2)}")
         for d in s.depends_on:
             if d in outputs:
                 parts.append(f"[{d}] {compact(outputs[d], per)}")
@@ -315,7 +333,7 @@ class PlannedOrchestrator:
                 f"Notifications received: {json.dumps(self.seen['notifications'])}\n\n"
                 f"Results of executed steps:\n{compact(results, self.cfg.context_chars)}")
         if recon:
-            user += f"\n\nWorkspace retrieved at start:\n{compact(recon, self.cfg.context_chars // 2)}"
+            user += f"\n\nWorkspace retrieved at start:\n{pack_recon(recon, self.cfg.context_chars // 2)}"
         if problems:
             user += (f"\n\nYour previous answer {compact(previous, 2000)} failed these checks: {problems}. "
                      f"Fix them (read what is missing) and answer again.")

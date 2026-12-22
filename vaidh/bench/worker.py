@@ -71,7 +71,14 @@ def run(run_dir: Path, system: str, llm: LLMClient | None = None) -> int:
                  "llm_seconds": round(u.llm_seconds, 3), "elapsed_seconds": None, "settings": llm.settings}
         note = ("API spend 0 (free tier); cost = estimate at paid list price"
                 if cost is not None else "no list price configured for this model")
-        result = rt.build_result(usage, llm.model, cost, note)
+        try:
+            result = rt.build_result(usage, llm.model, cost, note)
+        except Exception as e:  # noqa: BLE001 - still hand back state and usage rather than nothing
+            print(f"[worker] build_result failed: {e!r}", file=sys.stderr)
+            result = {"outcome": "failed", "facts": {}, "evidence_ids": [], "policy_violations": 0,
+                      "state": rt.export_state(), "usage": {**usage, "model": llm.model, "cost": cost},
+                      "trace": [{"kind": "worker", "name": "build_result_failed", "status": "failed",
+                                 "error": repr(e)}]}
         (run_dir / "result.json").write_text(json.dumps(result, ensure_ascii=False, indent=1, default=str),
                                              encoding="utf-8")
     return rc
