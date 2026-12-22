@@ -49,7 +49,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 |---|---|---|
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
-| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | ✅ done (23 Dec) — see P2 log + T1 summary |
+| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 reopened (23 Dec): 4th approach adaptive_coverage built; final trials wait for Gemini quota reset (~13:30 IST) |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | ⏳ |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ⏳ |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ⏳ |
@@ -226,6 +226,32 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - 23 Dec — Unavailable-resource demo (adaptive S01, read_judgment + units conclusions/abstractive_summaries
   disabled): plan valid, 0 plan errors, no disabled tool used, 8/9 required, 6 calls, verifier caught 3
   non-verbatim quotes → 1 repair (3 still unverified after the single repair). results/t1/t1-unavail-*.json.
+- 23 Dec — User asked: fix hearing_date_unknown and make P2 fully successful. Diagnosis (t1c): all three missed
+  required items share one cause — material read but not carried into the brief: S01 hearing status (no record has
+  a hearing date), S02 M07 research note by 11 April and M11 hold the letter / dispatch not authorised. The
+  verifier only checked quotes, not coverage.
+- 23 Dec — ✅ 4th approach **adaptive_coverage** (= new "proposed"; "adaptive" kept unchanged for the comparison):
+  (1) coverage ledger: 1 model call (prompts/ledger.static.v1.md) extracts commitments, deadlines, decisions,
+  open items, corrections from client records read (visibility <= team_internal only, request text excluded),
+  each with 1-2 anchors; plus a deterministic workspace item: no hearing date in any record read -> brief must
+  state it is not yet known. (2) Ledger given to the finisher. (3) coverage_problems() checks anchors (date
+  variants 11 April / April 11 / 2026-04-11) -> repair. tests/test_coverage.py.
+  NOTE for report: designed AFTER seeing t1c dev misses -> overfitting risk; to be checked on later requests.
+- 23 Dec — t1f (1 run): S01 9/9 ✅ success; S02 7/8 — ledger repair added M07/M11 but the repair introduced 2
+  non-verbatim court quotes and dropped the verified authority.
+- 23 Dec — ✅ Fixes: repair prompt lists citations that already PASSED (keep them); deterministic
+  repair_citations(): snap an unverifiable quote to the closest exact sentence run of the cited source
+  (difflib ratio >= 0.85) or drop it; every snap/drop traced. Offline replay on t1f S02: 1 snapped (0.988),
+  1 dropped (0.776).
+- 23 Dec — t1g (2 runs): S01 9/9 + 9/9, S02 8/8 (10/10 items) + 7/8 → 3/4 requests fully successful. ❌ trial 2
+  S02: first answer was complete except a quote; the model repair rewrote the brief and dropped "28 March"
+  (notes_correction_from_v1) and nothing re-checked the repaired answer.
+- 23 Dec — ✅ Fix: _verify_keep_best — deterministic citation repair BEFORE verify, every repaired candidate is
+  re-verified, the candidate with the fewest problems is kept; max_repairs 2 for adaptive_coverage.
+- 23 Dec — ❌ t1h (3 trials) INVALID: Gemini free-tier daily quota exhausted (429 "exceeded your current quota")
+  after ~264 calls today; no brief produced. Files moved to results/t1/invalid/. Not switching model (comparison
+  must keep the same model; Groq 8K TPM is below one story call). Resume after quota reset (midnight Pacific
+  = 13:30 IST 23 Dec): 3 story trials + common C01/C02 for proposed (now adaptive_coverage).
 
 ### T1 summary (for report Q-answers and README)
 - Approaches (same model gemini-3.1-flash-lite, tools, budget 20 model / 40 tool calls): (1) single tool-using

@@ -1,0 +1,53 @@
+[
+ {
+  "request": "S01",
+  "brief_saved": false,
+  "task_success": false,
+  "items_met": 0,
+  "items_total": 12,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library"
+  ],
+  "useful_selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library"
+  ],
+  "unnecessary_selections": [],
+  "selection_quality": 1.0,
+  "needed_found": 2,
+  "needed_total": 3,
+  "needed_detail": {
+   "client_records": true,
+   "library_search": true,
+   "judgment_text_or_verified_quote": false
+  },
+  "repeated_calls": 0,
+  "repeated_detail": [],
+  "cache_hits": 0,
+  "tool_errors": 0,
+  "blocked_access": 0,
+  "plan_errors": 0,
+  "plan_error_list": [],
+  "plans": 1,
+  "replans": 0,
+  "repairs": 0,
+  "first_plan_steps": 4,
+  "max_concurrent_steps": 2,
+  "step_seconds": 77.3,
+  "wave_wall_seconds": 77.29,
+  "parallel_saving_seconds": 0.01,
+  "model_calls": 1,
+  "failed_model_calls": 0,
+  "tool_calls": 6,
+  "input_tokens": 2410,
+  "output_tokens": 724,
+  "elapsed_seconds": 178.91,
+  "system": "adaptive_coverage",
+  "model": "gemini-3.1-flash-lite"
+ }
+]

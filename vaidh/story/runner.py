@@ -21,7 +21,8 @@ from ..orchestration import planned
 from ..orchestration.single import SingleLoop
 from .workspace import StoryState, StoryWorkspace
 
-SYSTEMS = {"single": None, "plan_execute": planned.PLAN_EXECUTE, "adaptive": planned.ADAPTIVE}
+SYSTEMS = {"single": None, "plan_execute": planned.PLAN_EXECUTE, "adaptive": planned.ADAPTIVE,
+           "adaptive_coverage": planned.ADAPTIVE_COVERAGE}
 
 
 def make_orchestrator(system: str, llm: LLMClient):

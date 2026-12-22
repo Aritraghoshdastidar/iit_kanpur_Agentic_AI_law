@@ -4,6 +4,8 @@ PlanExecute (static): one planning call, parallel DAG execution, one finishing c
 Adaptive (proposed):   + deterministic reconnaissance before planning, replanning on
                        failures / new input / invalid plans, a read-only call cache that
                        prevents repeated work, and checked verification before finishing.
+Adaptive+coverage:    + a coverage ledger (commitments, deadlines, decisions, open items) extracted
+                       from the records read, given to the finisher and checked in the answer.
 Both are the same class; OrchestratorConfig switches the mechanisms so that each
 comparison changes a named component only.
 """
@@ -33,10 +35,49 @@ class OrchestratorConfig:
     agent_step_calls: int = 4
     finish_calls: int = 3
     prompt_condition: str = "static.v1"
+    coverage: bool = False
 
 
 PLAN_EXECUTE = OrchestratorConfig("plan_execute")
 ADAPTIVE = OrchestratorConfig("adaptive", recon=True, replan=True, verify=True, dedupe=True)
+ADAPTIVE_COVERAGE = OrchestratorConfig("adaptive_coverage", recon=True, replan=True, verify=True, dedupe=True,
+                                       coverage=True, max_repairs=2)
+
+_MONTHS = "january february march april may june july august september october november december".split()
+
+
+def _norm_text(t: str) -> str:
+    t = t.lower().replace("\u2019", "'").replace("\u00a0", " ")
+    return re.sub(r"\s+", " ", t)
+
+
+def _anchor_patterns(anchor: str) -> list[str]:
+    """An anchor matches as written, and a day-month date also in month-day or ISO form."""
+    a = _norm_text(anchor).strip(" .,'\"")
+    pats = [re.escape(a)]
+    m = re.fullmatch(r"(\d{1,2})(?:st|nd|rd|th)? ([a-z]+)(?: (\d{4}))?", a)
+    if m and m.group(2) in _MONTHS:
+        d, mon = int(m.group(1)), m.group(2)
+        pats += [rf"\b0?{d}(st|nd|rd|th)? {mon}\b", rf"\b{mon} 0?{d}\b",
+                 rf"\d{{4}}-{_MONTHS.index(mon) + 1:02d}-{d:02d}"]
+    return pats
+
+
+def coverage_problems(payload: dict, items: list[dict]) -> list[str]:
+    """Each ledger item must be mentioned: every anchor (or the item's own regex) found in the answer."""
+    text = _norm_text(json.dumps(payload, ensure_ascii=False))
+    out = []
+    for it in items:
+        if it.get("pattern"):
+            ok = re.search(it["pattern"], text, re.I | re.S) is not None
+        else:
+            ok = all(any(re.search(p, text) for p in _anchor_patterns(a)) for a in it.get("anchors") or [])
+        if not ok:
+            due = f" (due {it['due']})" if it.get("due") else ""
+            out.append(f"coverage: {it.get('kind', 'item')} from {it.get('source', '?')} is missing - "
+                       f"{it.get('who', '')}: {it.get('what', '')}{due}; status {it.get('status', '')}. "
+                       f"Mention it with {it.get('anchors') or it.get('must_state')} in content or next_steps.")
+    return out
 
 
 def parse_json(text: str | None) -> dict:
@@ -95,6 +136,9 @@ class PlannedOrchestrator:
         self.p_replan, _ = load(f"replanner.{c}")
         self.p_worker, _ = load(f"worker.{c}")
         self.p_finish, self.sha_finish = load(f"finisher.{c}")
+        self.p_ledger, _ = load(f"ledger.{c}") if cfg.coverage else ("", None)
+        self.ledger: list[dict] = []
+        self._repairs = 0
         self.cache: dict[str, dict] = {}
         self.cache_hits = 0
         self.seen: dict = {"notifications": []}
@@ -128,9 +172,14 @@ class PlannedOrchestrator:
                 plan = self._replan(ws, plan, outputs, recon, tool_names, reason)
                 continue
             break
+        if self.cfg.coverage and hasattr(ws, "coverage_sources"):
+            self.ledger = self._build_ledger(ws)
         payload = self._finish(ws, plan, outputs, recon)
         repairs = 0
-        while self.cfg.verify and payload is not None and repairs < self.cfg.max_repairs:
+        if self.cfg.coverage:
+            payload = self._verify_keep_best(ws, plan, outputs, recon, payload)
+            repairs = self._repairs
+        while not self.cfg.coverage and self.cfg.verify and payload is not None and repairs < self.cfg.max_repairs:
             problems = ws.verify(payload, self.seen)
             tr.emit("plan", "verification", status="pass" if not problems else "fail", problems=problems)
             if not problems or self._calls_left() < 1:
@@ -143,6 +192,63 @@ class PlannedOrchestrator:
         result = ws.finish(payload)
         tr.emit("plan", "finished", replans=replans, repairs=repairs, cache_hits=self.cache_hits)
         return result
+
+    def _check(self, ws, payload: dict) -> tuple[dict, list[str]]:
+        """Deterministic part first (snap/drop unverifiable quotes), then all checks incl. coverage."""
+        if hasattr(ws, "repair_citations"):
+            payload = ws.repair_citations(payload)
+        return payload, ws.verify(payload, self.seen) + coverage_problems(payload, self.ledger)
+
+    def _verify_keep_best(self, ws, plan: Plan, outputs: dict, recon: dict, payload: dict | None) -> dict | None:
+        """Every candidate (first answer and each model repair) is re-checked; the one with the fewest
+        problems is kept, so a repair that fixes one point but breaks another cannot win."""
+        self._repairs = 0
+        if payload is None:
+            return None
+        payload, problems = self._check(ws, payload)
+        best, best_problems = payload, problems
+        ws.tracer.emit("plan", "verification", status="pass" if not problems else "fail", problems=problems,
+                       candidate=0)
+        while best_problems and self._repairs < self.cfg.max_repairs and self._calls_left() >= 1:
+            self._repairs += 1
+            cand = self._finish(ws, plan, outputs, recon, problems=best_problems, previous=best)
+            if cand is None or cand is best:
+                break
+            cand, problems = self._check(ws, cand)
+            ws.tracer.emit("plan", "verification", status="pass" if not problems else "fail", problems=problems,
+                           candidate=self._repairs)
+            if len(problems) < len(best_problems):
+                best, best_problems = cand, problems
+        ws.tracer.emit("plan", "candidate_kept", status="pass" if not best_problems else "fail",
+                       remaining=best_problems)
+        return best
+
+    def _build_ledger(self, ws) -> list[dict]:
+        """One model call over the client records read so far + deterministic workspace items."""
+        fixed = list(ws.coverage_fixed_items()) if hasattr(ws, "coverage_fixed_items") else []
+        sources = ws.coverage_sources()
+        items: list[dict] = []
+        if sources and self._calls_left() >= 3:
+            user = (f"{ws.request()}\n\nRecords read:\n"
+                    + compact(sources, self.cfg.context_chars))
+            try:
+                resp = self.llm.chat([{"role": "system", "content": self.p_ledger},
+                                      {"role": "user", "content": user}],
+                                     json_mode=True, purpose="ledger", max_tokens=2048)
+                raw = parse_json(resp.content).get("items") or []
+            except BudgetExceeded:
+                raw = []
+            for it in raw[:15]:
+                if not isinstance(it, dict) or "request" in str(it.get("source", "")).lower():
+                    continue        # the request itself is not a record to cover
+                anchors = [a for a in (it.get("anchors") or []) if isinstance(a, str)
+                           and 0 < len(a.split()) <= 4][:2]
+                if anchors:
+                    items.append({k: it.get(k) for k in ("kind", "who", "what", "due", "status", "source")}
+                                 | {"anchors": anchors})
+        items = fixed + items
+        ws.tracer.emit("plan", "coverage_ledger", items=items, fixed=len(fixed))
+        return items
 
     def _calls_left(self) -> int:
         return (self.llm.max_calls - self.llm.usage.model_calls) if self.llm.max_calls else 99
@@ -334,6 +440,16 @@ class PlannedOrchestrator:
                 f"Results of executed steps:\n{compact(results, self.cfg.context_chars)}")
         if recon:
             user += f"\n\nWorkspace retrieved at start:\n{pack_recon(recon, self.cfg.context_chars // 2)}"
+        if self.ledger:
+            user += ("\n\nCoverage checklist (extracted from the records; the answer is checked against it). "
+                     "Mention EVERY item with its anchor terms, date and status - commitments and deadlines in "
+                     "next_steps, decisions/holds and unknowns in content or open_questions:\n"
+                     + json.dumps(self.ledger, ensure_ascii=False))
+        if problems and previous and hasattr(ws, "check_citation"):
+            good = [c for c in previous.get("citations") or [] if not ws.check_citation(c)]
+            if good:
+                user += ("\n\nThese citations of your previous answer PASSED verification; keep them exactly "
+                         f"(same document_id, version and quote): {json.dumps(good, ensure_ascii=False)}")
         if problems:
             user += (f"\n\nYour previous answer {compact(previous, 2000)} failed these checks: {problems}. "
                      f"Fix them (read what is missing) and answer again.")

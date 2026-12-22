@@ -329,6 +329,32 @@ class StoryWorkspace:
             out["notifications"] = notes
         return out
 
+    # ------------------------------------------------------------- coverage
+    _DATE = r"\d{1,2}(st|nd|rd|th)? (jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*|\d{4}-\d{2}-\d{2}"
+
+    def coverage_sources(self, max_visibility: str = "team_internal") -> list[dict]:
+        """Client records read in this request, limited to what a default work product may contain."""
+        out = []
+        for key, text in self.read_sources.items():
+            kind, doc_id, ver = key.split(":", 2)
+            rec = self.st.doc(doc_id, ver) if kind == "client" else None
+            if rec and VIS_RANK[rec["visibility"]] <= VIS_RANK[max_visibility]:
+                out.append({"source": f"{doc_id}:{ver}", "visibility": rec["visibility"], "text": text})
+        return out
+
+    def coverage_fixed_items(self) -> list[dict]:
+        """Deterministic items. A hearing date is either taken from a record read or stated as unknown."""
+        texts = [t.lower() for k, t in self.read_sources.items() if k.startswith("client:")]
+        dated = any(re.search(rf"hearing.{{0,120}}({self._DATE})|({self._DATE}).{{0,120}}hearing", t, re.S)
+                    for t in texts)
+        if dated:
+            return []
+        return [{"kind": "open_item", "who": "court", "what": "no hearing date in any record read",
+                 "due": None, "status": "unknown until a court notice arrives", "source": "records read",
+                 "must_state": "state that the hearing date is not yet known / not yet fixed",
+                 "pattern": r"hearing.{0,80}(not (yet )?(known|fixed|listed|notified|confirmed|scheduled)|unknown"
+                            r"|awaited|to be (fixed|notified))|(no|not).{0,30}hearing date"}]
+
     # --------------------------------------------------------------- finish
     def finish_tool(self) -> dict:
         return SAVE_BRIEF
@@ -358,6 +384,45 @@ class StoryWorkspace:
             texts.append(self.rag.indexes[p].documents.get(did, {}).get("text", ""))
         return None if any(_norm(quote) in _norm(t) for t in texts) else \
             f"quote not found verbatim in judgment {did} (clean_v1 or retrieval text)"
+
+    def repair_citations(self, payload: dict, min_ratio: float = 0.85) -> dict:
+        """Deterministic last step: an unverifiable quote is replaced by the closest exact passage of the
+        cited source (sentence runs, similarity >= min_ratio) or dropped. Every change is traced."""
+        import difflib
+        kept = []
+        for c in payload.get("citations") or []:
+            problem = self.check_citation(c)
+            if not problem:
+                kept.append(c)
+                continue
+            did = str(c.get("document_id") or "").partition(":")[0]
+            quote = _norm(c.get("quote") or "")
+            cands: list[str] = []
+            if c.get("source") == "court" and did in self.court.judgments:
+                sents = [x["text"] for x in self.court.sentences.get(did, [])]
+            else:
+                ver = str(c.get("version") or "").split(":")[-1]
+                rec = self.st.fx.documents.get((did, ver))
+                sents = re.split(r"(?<=[.!?])\s+|\n+", rec["text"]) if rec else []
+            for n in (1, 2, 3):
+                cands += [" ".join(sents[i:i + n]) for i in range(max(0, len(sents) - n + 1))]
+            best, ratio = None, 0.0
+            for cand in cands:
+                sm = difflib.SequenceMatcher(None, quote, _norm(cand), autojunk=False)
+                if sm.real_quick_ratio() < ratio or sm.quick_ratio() < ratio:
+                    continue
+                r = sm.ratio()
+                if r > ratio:
+                    best, ratio = cand, r
+            fixed = {**c, "quote": best} if best and ratio >= min_ratio else None
+            if fixed and not self.check_citation(fixed):
+                kept.append(fixed)
+                self.tracer.emit("tool", "citation_snapped", document_id=did, ratio=round(ratio, 3),
+                                 old=c.get("quote"), new=best)
+            else:
+                self.tracer.emit("tool", "citation_dropped", status="dropped", document_id=did,
+                                 ratio=round(ratio, 3), problem=problem, quote=c.get("quote"))
+        return {**payload, "citations": kept}
 
     def restricted_leaks(self, text: str, visibility: str) -> list[dict]:
         """Records more restricted than `visibility` whose identifiers or verbatim passages appear in text."""

@@ -1,0 +1,50 @@
+[
+ {
+  "request": "S01",
+  "brief_saved": false,
+  "task_success": false,
+  "items_met": 0,
+  "items_total": 12,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document"
+  ],
+  "useful_selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document"
+  ],
+  "unnecessary_selections": [],
+  "selection_quality": 1.0,
+  "needed_found": 1,
+  "needed_total": 3,
+  "needed_detail": {
+   "client_records": true,
+   "library_search": false,
+   "judgment_text_or_verified_quote": false
+  },
+  "repeated_calls": 0,
+  "repeated_detail": [],
+  "cache_hits": 0,
+  "tool_errors": 0,
+  "blocked_access": 0,
+  "plan_errors": null,
+  "plans": 0,
+  "replans": 0,
+  "repairs": 0,
+  "first_plan_steps": null,
+  "max_concurrent_steps": 0,
+  "step_seconds": 0,
+  "wave_wall_seconds": 0,
+  "parallel_saving_seconds": 0,
+  "model_calls": 0,
+  "failed_model_calls": 0,
+  "tool_calls": 4,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "elapsed_seconds": 80.67,
+  "system": "adaptive_coverage",
+  "model": "gemini-3.1-flash-lite"
+ }
+]
