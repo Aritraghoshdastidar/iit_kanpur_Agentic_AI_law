@@ -15,7 +15,7 @@ class Workspace(Protocol):
     def tools(self) -> list[dict]: ...                 # tool schemas (finish excluded)
     def capability_cards(self) -> list[dict]: ...      # discovery: name, what, cost, read_only
     def call_tool(self, name: str, args: dict) -> dict: ...
-    def recon(self) -> dict: ...                       # cheap deterministic context (tool calls, no model)
+    def recon(self, call=None) -> dict: ...            # cheap deterministic context via call(name, args)
     def finish_tool(self) -> dict: ...                 # schema of the final payload
     def finish(self, payload: dict) -> dict: ...
     def verify(self, payload: dict, seen: dict) -> list[str]: ...   # checked problems before finishing

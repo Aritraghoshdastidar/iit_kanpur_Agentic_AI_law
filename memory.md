@@ -181,6 +181,30 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
     probe5 C09 ✅ (4 calls).
   Lessons for report (Q2): most "reasoning" failures were context/interface defects — missing arg schemas, missing
   recon, ambiguous field names, a budget spent on low-value replanning.
+- 23 Dec — Story side built: vaidh/story/{fixture,workspace,runner}.py. StoryState = persisted sandbox for a whole
+  replay (event cursor + clock in controls.json, snapshots at milestones); StoryWorkspace = one request's view
+  under the trusted actor (matter AND visibility on every read). Tools: list/read matter docs (versioned),
+  search_library (plain|metadata|bm25), library_unit (8 units, compacted; rhetorical_roles filtered by label),
+  read_judgment (clean_v1 window with exact offsets), read_memory, list_work, ask_clarification; finish =
+  save_brief with citations checked verbatim against the cited version. Generic SingleLoop = story baseline.
+- 23 Dec — bge-m3 encoder downloaded once (473 s, ~2 GB, CPU); now cached.
+- 23 Dec — adaptive story dev run (runs/story/t1-adaptive-dev1): ✅ initial_brief_ready + updated_brief_ready.
+  S01: 6 calls, 7 verified citations, authorities Kalathia (no-due certificate), National Insurance v Boghara
+  (routine insistence on no-due vouchers), Inder Singh Rekhi; verifier caught a misquoted petition line → repair
+  fixed it. S02: 5 calls; ❌ 2 problems survived the single repair (model wrote version "matter-a-response:v1";
+  no court citation carried forward).
+- 23 Dec — ❌ **Confidentiality defect found**: brief v1 (team_internal) quoted Nisha's lawyer_private note
+  A-COUNSEL-739 → Arjun (no lawyer_private access) then read it in S02 = derived-output leak. Fix: leak guard in
+  StoryWorkspace (restricted record identifiers or 8-word verbatim shingles in a less-restricted artifact) →
+  verifier problem (repair), and on save the artifact visibility is raised to the most restrictive leaked source
+  (enforced in code, logged as access/artifact_visibility_raised). Tests added (tests/test_story.py, 18/18 pass).
+  Also tolerant version parsing ("doc:v1" → "v1").
+- 23 Dec — Task 1 labels/rubric FIXED before comparison: experiments/t1/labels.json (S01 12 items/9 required,
+  S02 10/8, selection-quality sets, needed resources, metric definitions). Scorer vaidh/eval/t1.py.
+- 23 Dec — ❌ Scorer revealed repeated work in ADAPTIVE: planner re-read documents already fetched by recon (recon
+  bypassed the cache). Fix: recon goes through the orchestrator's call cache.
+- 23 Dec — Task 1 comparison launched (experiments/t1/run.sh t1a): single vs plan_execute vs adaptive on S01+S02
+  and C01+C02, same model/tools/budget.
 
 ## 7. Open questions / to-do for user
 

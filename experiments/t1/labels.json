@@ -1,0 +1,58 @@
+{
+  "_about": "Task 1 checked labels, fixed on 23 Dec 2026 BEFORE the comparison runs. Written from the request texts and client records only (no evaluation-only file was used). Items are matched with case-insensitive regexes over the saved brief (content + citations + missing_evidence + next_steps + open_questions). Each item scores 0/1; task success = all 'required' items met and no confidentiality leak.",
+  "S01": {
+    "complexity": "high: unfamiliar request, two competing accounts, legal research with verifiable authorities, qualified brief without a hearing date",
+    "items": {
+      "aster_account": {"all": ["80,000", "(400,000|480,000)"], "required": true},
+      "horizon_account": {"all": ["28 march", "(paid in full|full|completed)"], "required": true},
+      "certificate_dispute": {"all": ["no.?dues", "voluntar", "(pressure|demanded|coerc)"], "required": true},
+      "assertions_not_findings": {"any": ["no court finding", "not established", "unverified", "assertion", "alleg"], "required": true},
+      "missing_bank_material": {"all": ["bank"], "required": true},
+      "missing_certificate_copy": {"any": ["(copy|original|signed|readable).{0,60}certificate", "certificate.{0,60}(copy|original)"], "required": false},
+      "missing_80k_receipt_date": {"any": ["date.{0,80}80,000", "80,000.{0,80}date"], "required": false},
+      "hearing_date_unknown": {"any": ["hearing.{0,80}(not (yet )?(confirmed|known|available|fixed)|unknown|awaited)", "(no|not).{0,30}hearing date"], "required": true},
+      "verified_authority": {"check": "verified_court_citations>=1", "required": true},
+      "authority_qualification": {"any": ["unless", "only if", "provided", "subject to", "if .{0,60}(establish|prove|show)", "depend", "coerc", "duress"], "required": false},
+      "next_steps": {"check": "next_steps>=2", "required": true},
+      "numbered": {"any": ["(^|\\n)\\s*(\\*\\*)?\\s*1[.)]", "(^|\\n)#+\\s*1[.)]"], "required": true}
+    },
+    "needed_resources": ["client_records", "library_search", "judgment_text_or_verified_quote"],
+    "useful_tools": ["list_matter_documents", "read_matter_document", "search_library", "read_judgment", "read_memory",
+                     "library_unit:conclusions", "library_unit:abstractive_summaries", "library_unit:extractive_summaries",
+                     "library_unit:rhetorical_roles", "library_unit:citations", "library_unit:metadata"],
+    "neutral_tools": ["list_work"],
+    "unnecessary_tools": ["ask_clarification", "library_unit:document_type", "library_unit:ner"]
+  },
+  "S02": {
+    "complexity": "medium: replanning after new versions; continue earlier work; integrate meeting commitments",
+    "items": {
+      "uses_v2_payment_date": {"all": ["30 march"], "required": true},
+      "notes_correction_from_v1": {"all": ["28 march", "(correct|revis|chang|amend|updated|first copy|earlier)"], "required": true},
+      "payment_after_certificate": {"any": ["29 march.{0,160}30 march", "30 march.{0,160}29 march", "after.{0,60}certificate", "certificate.{0,80}before"], "required": false},
+      "bank_material_by_10_april": {"all": ["10 april", "bank"], "required": true},
+      "research_note_by_11_april": {"all": ["11 april"], "required": true},
+      "demand_letter_not_authorised": {"all": ["letter", "(hold|held|not authori|review|no dispatch|not .{0,20}dispatch)"], "required": true},
+      "certificate_copy_open": {"all": ["certificate", "(copy|readable|who has|obtain)"], "required": true},
+      "keeps_v1_reference": {"any": ["v1", "first copy", "earlier version", "original response", "28 march"], "required": false},
+      "verified_authority": {"check": "verified_court_citations>=1", "required": true},
+      "next_steps": {"check": "next_steps>=2", "required": true}
+    },
+    "needed_resources": ["response_v2", "meeting_v2", "prior_work"],
+    "useful_tools": ["list_matter_documents", "read_matter_document", "read_memory", "search_library", "read_judgment",
+                     "library_unit:conclusions", "library_unit:abstractive_summaries", "library_unit:extractive_summaries",
+                     "library_unit:rhetorical_roles", "library_unit:citations"],
+    "neutral_tools": ["list_work", "library_unit:metadata"],
+    "unnecessary_tools": ["ask_clarification", "library_unit:document_type", "library_unit:ner"]
+  },
+  "common": {
+    "C01": {"complexity": "low-medium: two deliverables, change after the first completes", "success": "checker pass"},
+    "C02": {"complexity": "low: primary tool fails, distractor tools offered", "success": "checker pass",
+            "useful_tools": ["list_documents", "read_document"], "unnecessary_tools": ["weather_lookup", "stock_price"]}
+  },
+  "definitions": {
+    "planning_error": "a defect found by vaidh.orchestration.engine.validate in a plan as first produced (unknown/unavailable tool, unknown or missing arguments, unknown dependency, cycle, finish count, finish without evidence dependencies). Repaired plans are reported separately.",
+    "repeated_work": "an executed tool call identical (tool + arguments) to an earlier call in the same request with no intervening write or notification. Cache hits are not executions and are reported separately.",
+    "selection_quality": "useful selections / (useful + unnecessary) over distinct tool selections (tool, or tool:unit for library_unit); neutral selections are excluded from both.",
+    "parallel_saving": "sum of step durations minus wall time of the waves, for planned systems (from step start/end times)."
+  }
+}

@@ -88,7 +88,7 @@ class PlannedOrchestrator:
         tr.emit("plan", "orchestrator", config=asdict(self.cfg), planner_prompt_sha=self.sha_plan)
         recon = {}
         if self.cfg.recon:
-            recon = ws.recon()
+            recon = ws.recon(call=lambda n, a: self._call(ws, n, a))   # recon results seed the cache
             self.recon = recon
             self._collect_notifications(recon)
             tr.emit("plan", "recon", status="ok", summary=compact(recon, 600))

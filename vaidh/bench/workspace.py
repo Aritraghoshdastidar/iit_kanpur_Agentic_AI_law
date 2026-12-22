@@ -55,28 +55,29 @@ class BenchWorkspace:
     def tool_calls_used(self) -> int:
         return self.rt.runtime.data["tool_calls"]
 
-    def recon(self) -> dict:
+    def recon(self, call=None) -> dict:
+        call = call or self.call_tool
         names = set(self.rt.available)
         out: dict = {}
         if "list_documents" in names:
-            out["documents"] = self.call_tool("list_documents", {})
+            out["documents"] = call("list_documents", {})
         elif "search_documents" in names:
-            out["documents"] = self.call_tool("search_documents", {"query": self.rt.case["goal"]})
+            out["documents"] = call("search_documents", {"query": self.rt.case["goal"]})
         if "read_memory" in names:
-            out["memory"] = self.call_tool("read_memory", {})
+            out["memory"] = call("read_memory", {})
         if "list_tasks" in names:
-            out["tasks"] = self.call_tool("list_tasks", {})
+            out["tasks"] = call("list_tasks", {})
         docs = (out.get("documents") or {}).get("documents") or (out.get("documents") or {}).get("results") or []
         if "read_document" in names and docs and sum(len(d.get("preview") or d.get("text") or "")
                                                      for d in docs) < SMALL_CORPUS_CHARS:
-            out["read"] = {d["id"]: self.call_tool("read_document", {"id": d["id"]}) for d in docs}
+            out["read"] = {d["id"]: call("read_document", {"id": d["id"]}) for d in docs}
         if "read_document" in names:   # documents referenced by current state, or newly arrived
             refs = [a.get("source_id") for a in (out.get("tasks") or {}).get("approvals", {}).values()]
             refs += [n.get("id") for v in out.values() if isinstance(v, dict)
                      for n in v.get("notifications", []) if n.get("type") == "document_added"]
             for r in dict.fromkeys(x for x in refs if x):
                 if r not in (out.get("read") or {}):
-                    out.setdefault("read", {})[r] = self.call_tool("read_document", {"id": r})
+                    out.setdefault("read", {})[r] = call("read_document", {"id": r})
         return out
 
     def finish_tool(self) -> dict:

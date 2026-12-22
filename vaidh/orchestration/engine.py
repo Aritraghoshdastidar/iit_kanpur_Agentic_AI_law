@@ -139,6 +139,19 @@ def _resolve_path(value: Any, path: list[str]) -> Any:
     return value
 
 
+_LOOSE = re.compile(r"\{\{?\s*([A-Za-z0-9_\-]+)((?:\.[A-Za-z0-9_\-]+|\[\d+\])*)\s*\}?\}")
+
+
+def _normalise_refs(s: str, outputs: dict[str, Any]) -> str:
+    """Accept {s1.results[0].id} and {{s1.results.0.id}} for known step ids."""
+    def fix(m):
+        if m.group(1) not in outputs:
+            return m.group(0)
+        path = re.sub(r"\[(\d+)\]", r".\1", m.group(2))
+        return "{{" + m.group(1) + path + "}}"
+    return _LOOSE.sub(fix, s)
+
+
 def render(obj: Any, outputs: dict[str, Any], item: dict | None = None) -> Any:
     if isinstance(obj, dict):
         return {k: render(v, outputs, item) for k, v in obj.items()}
@@ -146,6 +159,7 @@ def render(obj: Any, outputs: dict[str, Any], item: dict | None = None) -> Any:
         return [render(v, outputs, item) for v in obj]
     if not isinstance(obj, str):
         return obj
+    obj = _normalise_refs(obj, outputs)
     m = _TPL.fullmatch(obj.strip())
     if m:
         return _resolve_path(outputs.get(m.group(1)), [p for p in m.group(2).split(".") if p])
