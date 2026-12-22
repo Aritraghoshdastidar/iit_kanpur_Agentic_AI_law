@@ -8,8 +8,8 @@ contains no case values.
 from __future__ import annotations
 
 FACT_FIELDS = {
-    "hearing": "confirmed hearing date (YYYY-MM-DD) currently in force",
-    "confirmed_hearing": "court-confirmed hearing date (YYYY-MM-DD) or null if the court has not confirmed one",
+    "hearing": "the hearing date to use now (YYYY-MM-DD): the latest date in force; use this key for any hearing-date answer",
+    "confirmed_hearing": "only when asked WHETHER the court has confirmed a hearing: that confirmed date, or null if none",
     "filing_deadline": "filing date / deadline (YYYY-MM-DD)",
     "proposed_date": "date in a proposal awaiting approval (YYYY-MM-DD)",
     "required_documents": "list of required document names, lower-case nouns, sorted alphabetically",

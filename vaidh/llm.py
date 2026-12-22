@@ -103,6 +103,7 @@ class LLMClient:
         self.call_log = call_log
         self.max_calls = max_calls
         self.usage = Usage()
+        self._lock = threading.Lock()   # parallel steps share one client
         self._script = script
         self._script_i = 0
         self._client = None
@@ -118,11 +119,10 @@ class LLMClient:
                 "max_tokens": self.max_tokens, "label": self.label}
 
     def chat(self, messages: list[dict], tools: list[dict] | None = None,
-             tool_choice: Any = None, json_mode: bool = False, purpose: str = "") -> LLMResponse:
-        if self.max_calls is not None and self.usage.model_calls >= self.max_calls:
-            raise BudgetExceeded(f"model call budget {self.max_calls} reached")
+             tool_choice: Any = None, json_mode: bool = False, purpose: str = "",
+             max_tokens: int | None = None) -> LLMResponse:
         request = {"model": self.model, "messages": messages, "temperature": self.temperature,
-                   "max_tokens": self.max_tokens}
+                   "max_tokens": max_tokens or self.max_tokens}
         if tools:
             request["tools"] = tools
             if tool_choice is not None:
@@ -135,7 +135,8 @@ class LLMClient:
         if self.cache_enabled:
             hit = self._cache_get(key)
             if hit is not None:
-                self.usage.cache_hits += 1
+                with self._lock:
+                    self.usage.cache_hits += 1
                 resp = LLMResponse(**hit, cached=True)
                 self._log(purpose, request, resp, 0.0, cached=True)
                 return resp
@@ -143,9 +144,10 @@ class LLMClient:
         t0 = time.monotonic()
         resp = self._send_with_retries(request)
         dt = time.monotonic() - t0
-        self.usage.llm_seconds += dt
-        self.usage.input_tokens += resp.input_tokens
-        self.usage.output_tokens += resp.output_tokens
+        with self._lock:
+            self.usage.llm_seconds += dt
+            self.usage.input_tokens += resp.input_tokens
+            self.usage.output_tokens += resp.output_tokens
         if self.cache_enabled:
             self._cache_put(key, resp)
         self._log(purpose, request, resp, dt)
@@ -157,17 +159,22 @@ class LLMClient:
         for attempt in range(attempts):
             if self.provider_name != "scripted":
                 self._throttle.wait(estimate_tokens(request["messages"]) + request["max_tokens"] // 4)
-            try:
+            with self._lock:   # reserve a call slot atomically so parallel steps respect the budget
+                if self.max_calls is not None and self.usage.model_calls >= self.max_calls:
+                    raise BudgetExceeded(f"model call budget {self.max_calls} reached")
                 self.usage.model_calls += 1
+            try:
                 return self._send(request)
             except Exception as exc:  # noqa: BLE001 - provider errors vary by SDK
                 status = getattr(exc, "status_code", None)
                 if status == 429:
-                    self.usage.model_calls -= 1          # rejected before inference
-                    self.usage.rate_limit_rejections += 1
+                    with self._lock:
+                        self.usage.model_calls -= 1          # rejected before inference
+                        self.usage.rate_limit_rejections += 1
                     wait = _retry_after(exc) or min(60, 5 * 2 ** attempt)
                 else:
-                    self.usage.failed_calls += 1
+                    with self._lock:
+                        self.usage.failed_calls += 1
                     if status is not None and 400 <= status < 500 and status != 408:
                         raise
                     wait = min(30, 2 * 2 ** attempt)

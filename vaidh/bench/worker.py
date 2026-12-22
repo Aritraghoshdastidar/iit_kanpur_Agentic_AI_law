@@ -20,6 +20,11 @@ def make_agent(system: str, llm: LLMClient):
     if system == "baseline":
         from ..agents.single import SingleToolAgent
         return SingleToolAgent(llm)
+    from ..agents.orchestrated import OrchestratedAgent
+    from ..orchestration import planned
+    configs = {"plan_execute": planned.PLAN_EXECUTE, "adaptive": planned.ADAPTIVE, "proposed": planned.ADAPTIVE}
+    if system in configs:
+        return OrchestratedAgent(llm, configs[system])
     raise SystemExit(f"unknown system {system}")
 
 

@@ -49,7 +49,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 |---|---|---|
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
-| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | ⏳ |
+| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 in progress (23 Dec): engine + bench done; story next |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | ⏳ |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ⏳ |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ⏳ |
@@ -145,6 +145,42 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - 22 Dec — results/results.csv started (one row per case run: dev1, dev2, dev2b). Note these are DEVELOPMENT runs;
   the official frozen baseline/proposed 36-run matrix is done in P6 with identical settings.
 - 22 Dec — **P1 complete.**
+
+### P2 log
+- 22–23 Dec — Built orchestration engine (vaidh/orchestration/engine.py): plan DAG (tool | foreach | llm | agent |
+  finish), validation = automatic planning-error detection (unknown tool, bad/missing args, unknown dependency,
+  cycle, finish count, finish without evidence deps), parallel wave executor with per-step start/end times.
+- PlannedOrchestrator with config flags: PLAN_EXECUTE (static: plan once, parallel execute, finish) vs ADAPTIVE
+  (+ recon, replan on failure/new input/blocked action/invalid plan, read-only call cache, verifier + 1 repair).
+  Same class → each comparison changes named mechanisms only. Workspace interface so the same orchestrators run on
+  common cases (BenchWorkspace) and the story (StoryWorkspace, next). agent.py = adaptive; plan_execute.py adapter.
+- Restart policy for orchestrators: new worker rebuilds context from persisted sandbox via recon (no history replay).
+- Sessions (C03) for orchestrated agents: one JSON extraction call → write_memory with canonical keys.
+- Made LLM client thread-safe (lock around counters; budget slot reserved atomically before each request).
+- Development iterations of ADAPTIVE on public common cases (⚠️ public cases inspected → these are dev scores,
+  not evidence of generalisation; frozen runs later):
+  - probe1 (C01 C02 C09 C11): 2/4. ❌ Planner guessed tool argument names (`content`, `report`, `type`) because
+    **capability cards lacked parameter schemas** → repeated bad-argument errors and replans. Also an llm step with
+    no deps never saw recon data ("please provide d1 and d2").
+  - Fix: cards include exact args + required; validator checks args before execution (planning error → repair);
+    llm/agent steps receive recon context.
+  - probe2: 2/4, but C02 needs only 2 model calls (baseline 5), C11 2 calls. ❌ C01: right reasoning (replanned
+    on d3 notification, used 2027-01-17) but put it under `confirmed_hearing` and didn't cite d2. ❌ C09: re-proposed
+    the stale action and said `failed`.
+  - Fix (generic): clearer fact-key descriptions; verifier checks citation completeness (each fact value must appear
+    in a cited source); blocked actions (needs_approval/not_executed with problems) trigger replanning.
+  - probe3 all 12: **8/12, 45 model calls** (baseline dev2: 6/12, 67 calls). Tool calls higher (103 vs 58) because
+    recon reads cheaply instead of spending model calls. Fails: C06 rejected ids, C07 outcome, C09 proposed_date,
+    C11 facts empty (verifier caught it but the 3-call budget was spent on a replan → no repair call left).
+  - Fix: replan only if ≥3 calls left; "no approval record" isn't informative (expected when nothing approved) →
+    no replan; contract checks: null fact ⇒ abstained, pending proposal ⇒ report proposed_date, cited source that
+    supports no fact ⇒ move to rejected_evidence_ids.
+  - probe4 (C01 C06 C07 C09 C11): 4/5. ❌ C09: planner fixed the proposal date before reading the new document —
+    recon never read it (no list_documents in C09, goal-text search matched nothing).
+  - Fix: recon also reads documents referenced by state (approval source ids) and newly arrived documents.
+    probe5 C09 ✅ (4 calls).
+  Lessons for report (Q2): most "reasoning" failures were context/interface defects — missing arg schemas, missing
+  recon, ambiguous field names, a budget spent on low-value replanning.
 
 ## 7. Open questions / to-do for user
 

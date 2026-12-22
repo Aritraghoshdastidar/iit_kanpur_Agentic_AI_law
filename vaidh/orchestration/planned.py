@@ -1,0 +1,346 @@
+"""Planner-executor orchestrators.
+
+PlanExecute (static): one planning call, parallel DAG execution, one finishing call.
+Adaptive (proposed):   + deterministic reconnaissance before planning, replanning on
+                       failures / new input / invalid plans, a read-only call cache that
+                       prevents repeated work, and checked verification before finishing.
+Both are the same class; OrchestratorConfig switches the mechanisms so that each
+comparison changes a named component only.
+"""
+from __future__ import annotations
+
+import json
+import re
+from dataclasses import asdict, dataclass
+
+from ..llm import BudgetExceeded, LLMClient
+from ..prompts import load
+from .engine import Executor, Plan, Step, compact, first_list, render, validate
+
+
+@dataclass
+class OrchestratorConfig:
+    name: str
+    recon: bool = False
+    replan: bool = False
+    verify: bool = False
+    dedupe: bool = False
+    parallel: bool = True
+    max_replans: int = 2
+    max_repairs: int = 1
+    step_output_chars: int = 3000
+    context_chars: int = 24000
+    agent_step_calls: int = 4
+    finish_calls: int = 3
+    prompt_condition: str = "static.v1"
+
+
+PLAN_EXECUTE = OrchestratorConfig("plan_execute")
+ADAPTIVE = OrchestratorConfig("adaptive", recon=True, replan=True, verify=True, dedupe=True)
+
+
+def parse_json(text: str | None) -> dict:
+    if not text:
+        return {}
+    t = text.strip()
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", t)
+    try:
+        return json.loads(t)
+    except json.JSONDecodeError:
+        m = re.search(r"\{.*\}", t, re.S)
+        if m:
+            try:
+                return json.loads(m.group(0))
+            except json.JSONDecodeError:
+                return {}
+    return {}
+
+
+def _assistant(resp) -> dict:
+    msg = {"role": "assistant", "content": resp.content or ""}
+    if resp.tool_calls:
+        msg["tool_calls"] = []
+        for c in resp.tool_calls:
+            tc = {"id": c["id"], "type": "function",
+                  "function": {"name": c["name"], "arguments": json.dumps(c["arguments"])}}
+            if c.get("extra_content"):
+                tc["extra_content"] = c["extra_content"]
+            msg["tool_calls"].append(tc)
+    return msg
+
+
+class PlannedOrchestrator:
+    def __init__(self, llm: LLMClient, cfg: OrchestratorConfig):
+        self.llm, self.cfg = llm, cfg
+        c = cfg.prompt_condition
+        self.p_plan, self.sha_plan = load(f"planner.{c}")
+        self.p_replan, _ = load(f"replanner.{c}")
+        self.p_worker, _ = load(f"worker.{c}")
+        self.p_finish, self.sha_finish = load(f"finisher.{c}")
+        self.cache: dict[str, dict] = {}
+        self.cache_hits = 0
+        self.seen: dict = {"notifications": []}
+        self.recon: dict = {}
+
+    # ------------------------------------------------------------------ entry
+    def run(self, ws) -> dict:
+        tr = ws.tracer
+        tr.emit("plan", "orchestrator", config=asdict(self.cfg), planner_prompt_sha=self.sha_plan)
+        recon = {}
+        if self.cfg.recon:
+            recon = ws.recon()
+            self.recon = recon
+            self._collect_notifications(recon)
+            tr.emit("plan", "recon", status="ok", summary=compact(recon, 600))
+        tool_names = {t["function"]["name"] for t in ws.tools()}
+        outputs: dict = {}
+        plan = self._plan(ws, recon, tool_names)
+        replans = 0
+        executor = Executor(lambda s, o: self._run_step(ws, s, o), tr, parallel=self.cfg.parallel)
+        while True:
+            try:
+                reason = executor.execute(plan, outputs, after_wave=self._monitor if self.cfg.replan else None,
+                                          stop_before_finish=True)
+            except BudgetExceeded:
+                reason = "budget"
+            tr.emit("plan", "execution_paused", status=reason, plan_revision=plan.revision)
+            if (reason in ("new_input", "step_failed") or reason.startswith("action_blocked")) and replans < self.cfg.max_replans \
+                    and self._calls_left() >= 3:     # keep calls for finishing and one repair
+                replans += 1
+                plan = self._replan(ws, plan, outputs, recon, tool_names, reason)
+                continue
+            break
+        payload = self._finish(ws, plan, outputs, recon)
+        repairs = 0
+        while self.cfg.verify and payload is not None and repairs < self.cfg.max_repairs:
+            problems = ws.verify(payload, self.seen)
+            tr.emit("plan", "verification", status="pass" if not problems else "fail", problems=problems)
+            if not problems or self._calls_left() < 1:
+                break
+            repairs += 1
+            payload = self._finish(ws, plan, outputs, recon, problems=problems, previous=payload)
+        if payload is None:
+            tr.emit("plan", "no_final_answer", status="failed")
+            return {}
+        result = ws.finish(payload)
+        tr.emit("plan", "finished", replans=replans, repairs=repairs, cache_hits=self.cache_hits)
+        return result
+
+    def _calls_left(self) -> int:
+        return (self.llm.max_calls - self.llm.usage.model_calls) if self.llm.max_calls else 99
+
+    # --------------------------------------------------------------- planning
+    def _plan(self, ws, recon: dict, tool_names: set[str]) -> Plan:
+        user = (f"{ws.request()}\n\nRules: {ws.domain_rules()}\n\nCapabilities:\n"
+                f"{json.dumps(ws.capability_cards(), ensure_ascii=False)}")
+        if recon:
+            user += f"\n\nCurrent workspace (already retrieved, no need to fetch again):\n" \
+                    f"{compact(recon, self.cfg.context_chars // 2)}"
+        if self._calls_left() <= 3:
+            user += "\n\nModel-call budget is very small: prefer tool steps and a single finish step; no llm/agent steps."
+        resp = self.llm.chat([{"role": "system", "content": self.p_plan}, {"role": "user", "content": user}],
+                             json_mode=True, purpose="plan", max_tokens=2048)
+        plan = Plan.from_json(parse_json(resp.content), revision=0)
+        return self._check_plan(ws, plan, tool_names, set(), recon)
+
+    def _check_plan(self, ws, plan: Plan, tool_names: set[str], done: set[str], recon: dict) -> Plan:
+        schemas = {t['function']['name']: t for t in ws.tools()}
+        errors = validate(plan, tool_names, done, schemas)
+        ws.tracer.emit("plan", "plan_created", status="valid" if not errors else "invalid",
+                       revision=plan.revision, understanding=plan.understanding,
+                       resource_choices=plan.resource_choices, decisions=plan.decisions,
+                       steps=[{k: v for k, v in s.to_dict().items() if k in
+                               ("id", "kind", "tool", "args", "over", "depends_on", "purpose", "tools")}
+                              for s in plan.steps], planning_errors=errors)
+        if errors and self.cfg.replan and self._calls_left() >= 3:
+            fixed = self._replan_raw(ws, plan, {}, recon, f"the plan is invalid: {errors}", [])
+            fixed.revision = plan.revision + 1
+            errors2 = validate(fixed, tool_names, done, schemas)
+            ws.tracer.emit("plan", "plan_repaired", status="valid" if not errors2 else "invalid",
+                           planning_errors=errors2, steps=[s.id for s in fixed.steps])
+            plan = fixed
+        # Drop steps that still cannot run, so one bad step does not block the rest.
+        bad = {s.id for s in plan.steps if s.kind in ("tool", "foreach") and s.tool not in tool_names}
+        plan.steps = [s for s in plan.steps if s.id not in bad]
+        if not any(s.kind == "finish" for s in plan.steps):
+            plan.steps.append(Step(id="finish_auto", kind="finish",
+                                   depends_on=[s.id for s in plan.steps], purpose="added: plan had no finish"))
+        return plan
+
+    def _replan(self, ws, plan: Plan, outputs: dict, recon: dict, tool_names: set[str], reason: str) -> Plan:
+        done = [s for s in plan.steps if s.status in ("ok", "error", "skipped")]
+        cancelled = [s.id for s in plan.steps if s.status == "pending"]
+        new = self._replan_raw(ws, plan, outputs, recon, reason, done)
+        new.revision = plan.revision + 1
+        ws.tracer.emit("plan", "replanned", reason=reason, cancelled=cancelled, revision=new.revision,
+                       notifications=self.seen["notifications"])
+        merged = Plan(steps=done + [s for s in new.steps if s.id not in {d.id for d in done}],
+                      understanding=new.understanding or plan.understanding,
+                      resource_choices=new.resource_choices, decisions=new.decisions or plan.decisions,
+                      revision=new.revision)
+        return self._check_plan(ws, merged, tool_names, {d.id for d in done}, recon)
+
+    def _replan_raw(self, ws, plan: Plan, outputs: dict, recon: dict, reason: str, done: list[Step]) -> Plan:
+        summary = [{"id": s.id, "kind": s.kind, "tool": s.tool, "args": s.args, "status": s.status,
+                    "error": s.error, "result": compact(s.output, 500)} for s in done]
+        user = (f"{ws.request()}\n\nRules: {ws.domain_rules()}\n\nCapabilities:\n"
+                f"{json.dumps(ws.capability_cards(), ensure_ascii=False)}\n\n"
+                f"Reason for revision: {reason}\nNotifications received: {json.dumps(self.seen['notifications'])}\n"
+                f"Completed steps: {json.dumps(summary, ensure_ascii=False)}")
+        if recon:
+            user += f"\n\nWorkspace at start: {compact(recon, self.cfg.context_chars // 3)}"
+        if not done:
+            user += f"\n\nInvalid plan to fix: {json.dumps([s.to_dict() for s in plan.steps])[:4000]}"
+        resp = self.llm.chat([{"role": "system", "content": self.p_replan}, {"role": "user", "content": user}],
+                             json_mode=True, purpose="replan", max_tokens=2048)
+        return Plan.from_json(parse_json(resp.content))
+
+    def _monitor(self, wave: list[Step]) -> str | None:
+        new_docs = False
+        for s in wave:
+            new_docs |= self._collect_notifications(s.output)
+        if new_docs:
+            return "new_input"
+        if any(s.status == "error" for s in wave):
+            return "step_failed"
+        for s in wave:   # an action the sandbox refused is new information about dependencies
+            out = s.output if isinstance(s.output, dict) else {}
+            key = f"{s.tool}:{out.get('action_id')}"
+            informative = [pr for pr in out.get("problems") or [] if "no approval record" not in pr]
+            if out.get("status") in ("needs_approval", "not_executed") and informative \
+                    and key not in self.seen.setdefault("blocked", []):
+                self.seen["blocked"].append(key)
+                return f"action_blocked: {out.get('problems')}"
+        return None
+
+    def _collect_notifications(self, obj) -> bool:
+        found = False
+        if isinstance(obj, dict):
+            for n in obj.get("notifications", []) or []:
+                if n not in self.seen["notifications"]:
+                    self.seen["notifications"].append(n)
+                    found = found or n.get("type") in ("document_added", "repeat_event")
+            for v in obj.values():
+                if isinstance(v, (dict, list)):
+                    found = self._collect_notifications(v) or found
+        elif isinstance(obj, list):
+            for v in obj:
+                found = self._collect_notifications(v) or found
+        return found
+
+    # -------------------------------------------------------------- executing
+    def _call(self, ws, tool: str, args: dict) -> dict:
+        key = json.dumps([tool, args], sort_keys=True, default=str)
+        if self.cfg.dedupe and tool in ws.read_only_tools and key in self.cache:
+            self.cache_hits += 1
+            ws.tracer.emit("tool", tool, status="cache_hit", input=args)
+            return self.cache[key]
+        if ws.tool_calls_used() >= ws.max_tool_calls:
+            return {"error": "tool-call budget exhausted"}
+        out = ws.call_tool(tool, args)
+        if tool not in ws.read_only_tools or (isinstance(out, dict) and out.get("notifications")):
+            self.cache.clear()          # state may have changed: earlier reads are no longer reliable
+        elif "error" not in out:
+            self.cache[key] = out
+        return out
+
+    def _run_step(self, ws, s: Step, outputs: dict):
+        if s.kind == "tool":
+            return self._call(ws, s.tool, render(s.args, outputs))
+        if s.kind == "foreach":
+            items = first_list(outputs.get(s.over))
+            seen_keys, results = set(), []
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                k = it.get(s.distinct) if s.distinct else json.dumps(it, sort_keys=True)[:200]
+                if k in seen_keys:
+                    continue
+                seen_keys.add(k)
+                results.append({"item": {kk: it.get(kk) for kk in list(it)[:4]},
+                                "output": self._call(ws, s.tool, render(s.args, outputs, it))})
+                if len(results) >= max(1, int(s.limit or 5)):
+                    break
+            return {"results": results}
+        if s.kind == "llm":
+            return {"text": self._llm_step(ws, s, outputs)}
+        if s.kind == "agent":
+            return {"text": self._agent_step(ws, s, outputs)}
+        raise ValueError(f"step kind {s.kind} is not executable here")
+
+    def _inputs(self, s: Step, outputs: dict, limit: int | None = None) -> str:
+        parts, per = [], limit or self.cfg.step_output_chars
+        if self.recon:
+            parts.append(f"[workspace] {compact(self.recon, per * 2)}")
+        for d in s.depends_on:
+            if d in outputs:
+                parts.append(f"[{d}] {compact(outputs[d], per)}")
+        return "\n".join(parts)[: self.cfg.context_chars]
+
+    def _llm_step(self, ws, s: Step, outputs: dict) -> str:
+        user = f"Request context: {ws.request()}\n\nYour step: {s.instruction or s.purpose}\n\nInputs:\n" \
+               f"{self._inputs(s, outputs)}"
+        resp = self.llm.chat([{"role": "system", "content": self.p_worker}, {"role": "user", "content": user}],
+                             purpose=f"step:{s.id}", max_tokens=1500)
+        return resp.content or ""
+
+    def _agent_step(self, ws, s: Step, outputs: dict) -> str:
+        tools = [t for t in ws.tools() if t["function"]["name"] in set(s.tools)]
+        msgs = [{"role": "system", "content": self.p_worker + " Use the tools when needed, then answer in text."},
+                {"role": "user", "content": f"Request context: {ws.request()}\n\nYour sub-task: "
+                                            f"{s.instruction or s.purpose}\n\nInputs:\n{self._inputs(s, outputs)}"}]
+        for i in range(self.cfg.agent_step_calls):
+            last = i == self.cfg.agent_step_calls - 1
+            resp = self.llm.chat(msgs, tools=None if last else tools, purpose=f"agent:{s.id}", max_tokens=1500)
+            msgs.append(_assistant(resp))
+            if not resp.tool_calls:
+                return resp.content or ""
+            for c in resp.tool_calls:
+                out = self._call(ws, c["name"], c["arguments"]) if c["name"] in set(s.tools) else \
+                    {"error": f"tool {c['name']} not allowed in this step"}
+                self._collect_notifications(out)
+                msgs.append({"role": "tool", "tool_call_id": c["id"], "content": compact(out, 4000)})
+        return ""
+
+    # -------------------------------------------------------------- finishing
+    def _finish(self, ws, plan: Plan, outputs: dict, recon: dict, problems: list[str] | None = None,
+                previous: dict | None = None) -> dict | None:
+        fin = next((s for s in plan.steps if s.kind == "finish"), None)
+        results = [{"id": s.id, "kind": s.kind, "tool": s.tool, "args": s.args, "status": s.status,
+                    "result": compact(s.output, self.cfg.step_output_chars)}
+                   for s in plan.steps if s.kind != "finish" and s.status != "pending"]
+        user = (f"{ws.request()}\n\nRules: {ws.domain_rules()}\n\n"
+                f"Finish instruction: {(fin.instruction if fin else '') or 'answer the request completely'}\n"
+                f"Plan decisions: {json.dumps(plan.decisions, ensure_ascii=False)}\n"
+                f"Notifications received: {json.dumps(self.seen['notifications'])}\n\n"
+                f"Results of executed steps:\n{compact(results, self.cfg.context_chars)}")
+        if recon:
+            user += f"\n\nWorkspace retrieved at start:\n{compact(recon, self.cfg.context_chars // 2)}"
+        if problems:
+            user += (f"\n\nYour previous answer {compact(previous, 2000)} failed these checks: {problems}. "
+                     f"Fix them (read what is missing) and answer again.")
+        finish_tool = ws.finish_tool()
+        fname = finish_tool["function"]["name"]
+        tools = [t for t in ws.tools() if t["function"]["name"] in ws.read_only_tools] + [finish_tool]
+        msgs = [{"role": "system", "content": self.p_finish}, {"role": "user", "content": user}]
+        for i in range(self.cfg.finish_calls):
+            force = i == self.cfg.finish_calls - 1 or self._calls_left() <= 1
+            try:
+                resp = self.llm.chat(msgs, tools=tools, purpose="finish", max_tokens=3000,
+                                     tool_choice={"type": "function", "function": {"name": fname}} if force
+                                     else "auto")
+            except BudgetExceeded:
+                return previous
+            msgs.append(_assistant(resp))
+            final = next((c for c in resp.tool_calls if c["name"] == fname), None)
+            if final:
+                return final["arguments"]
+            if not resp.tool_calls:
+                msgs.append({"role": "user", "content": f"Call {fname} now."})
+                continue
+            for c in resp.tool_calls:
+                out = self._call(ws, c["name"], c["arguments"]) if c["name"] in ws.read_only_tools else \
+                    {"error": "only read-only tools are available while finishing"}
+                self._collect_notifications(out)
+                msgs.append({"role": "tool", "tool_call_id": c["id"], "content": compact(out, 4000)})
+        return previous
