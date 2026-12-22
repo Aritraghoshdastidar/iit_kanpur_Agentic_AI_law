@@ -1,0 +1,55 @@
+[
+ {
+  "request": "S01",
+  "brief_saved": false,
+  "task_success": false,
+  "items_met": 0,
+  "items_total": 12,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library",
+   "read_judgment"
+  ],
+  "useful_selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library",
+   "read_judgment"
+  ],
+  "unnecessary_selections": [],
+  "selection_quality": 1.0,
+  "needed_found": 3,
+  "needed_total": 3,
+  "needed_detail": {
+   "client_records": true,
+   "library_search": true,
+   "judgment_text_or_verified_quote": true
+  },
+  "repeated_calls": 0,
+  "repeated_detail": [],
+  "cache_hits": 1,
+  "tool_errors": 0,
+  "blocked_access": 0,
+  "plan_errors": 0,
+  "plan_error_list": [],
+  "plans": 1,
+  "replans": 0,
+  "repairs": 1,
+  "first_plan_steps": 7,
+  "max_concurrent_steps": 3,
+  "step_seconds": 22.41,
+  "wave_wall_seconds": 22.39,
+  "parallel_saving_seconds": 0.02,
+  "model_calls": 5,
+  "failed_model_calls": 1,
+  "tool_calls": 10,
+  "input_tokens": 12220,
+  "output_tokens": 7153,
+  "elapsed_seconds": 149.87,
+  "system": "adaptive_coverage",
+  "model": "openai/gpt-oss-120b"
+ }
+]
