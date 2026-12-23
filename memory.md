@@ -407,6 +407,21 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   14 calls, 0 failed, 9 client-side throttle waits (8K TPM), 194 s LLM time, 18.5K in / 13.8K out tokens.
   vs config A (Gemini flash-lite, t2a versioned): 15/21, 19/24, 10/11, 22/23, 1 stale, 5/6. => the stronger
   reasoning model extracts more items (41 vs 23 writes) and keeps memory cleaner; costs ~4x output tokens.
+- 23 Dec — T3 trial 1 (t3a, gemini flash-lite, all saved, 0 crashes), results/t3/t3a.json:
+  | strategy | R01 issues | R01 evidence | R02 issues | R02 evidence | verified court cits R01/R02 | unlocatable | FA | FR(R02) | calls R01/R02 |
+  | single_verify | 0/3 | 0/6 | 1/3 | 1/6 | 2/4 | 2/0 | 0 | 1/2 | 9/8 |
+  | retrieve_read_plain | 2/3 | 2/6 | 0/3 | 0/6 | 3/3 | 1/0 | 0 | 2/2 | 2/2 |
+  | retrieve_read_metadata | 1/3 | 1/6 | 0/3 | 0/6 | 4/4 | 0/0 | 0 | 2/2 | 2/2 |
+  | iterative | 1/3 | 1/6 | 0/3 | 0/6 | 2/1 | 2/1 | 0 | 1/2 | 7/5 |
+  | adversarial | 0/3 | 0/6 | 0/3 | 0/6 | 2/3 | 1/0 | 0 | 1/2 | 9/11 |
+  Citation edges 0 everywhere; reopen 0. No false acceptances anywhere; false rejections mostly
+  "uncertain/not addressed". Published-support 0 accepted claims (agents are cautious).
+- 23 Dec — ❌? Evidence coverage looked broken -> checked the SCORER only (ids/offsets, no content into the agent):
+  same coordinate system; e.g. adversarial R01 cited the right judgment sc-efbf.. at 14966-15330 while the needed
+  span is 14452-14632 (adjacent paragraph, no overlap); third quote not verbatim. => scorer correct; coverage is
+  genuinely low (agents cite 2-4 passages vs 6 needed across 4 judgments). NOT tuning against the reference
+  (would be evaluation leakage). Possible generic improvement for later: more passages per issue / read more
+  candidate judgments within the budget.
 
 ## 7. Open questions / to-do for user
 
