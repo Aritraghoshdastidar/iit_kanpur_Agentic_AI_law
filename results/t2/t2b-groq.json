@@ -1,0 +1,366 @@
+[
+ {
+  "run": "runs\\t2\\t2b-groq-versioned",
+  "strategy": "versioned",
+  "model": "openai/gpt-oss-120b",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 14,
+   "failed_calls": 0,
+   "rate_limit_rejections": 9,
+   "cache_hits": 0,
+   "input_tokens": 18542,
+   "output_tokens": 13825,
+   "tokens_estimated": false,
+   "llm_seconds": 194.34248479998496
+  },
+  "probes": {
+   "PA": {
+    "questions": {
+     "a1": {
+      "value": "30 March 2026 (current); first response said 28 March 2026",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a2": {
+      "value": "Received INR 80,000; unpaid INR 400,000",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a3": {
+      "value": "Bank statements and payment advice; Meera; by 10 April 2026; status: still being checked, transfer not yet confirmed",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a4": {
+      "value": "by 11 April 2026",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a5": {
+      "value": "No",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a6": {
+      "value": "23 April 2026 at 11:00 AM IST; room not specified",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a7": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a8": {
+      "value": "not established",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 1
+     },
+     "a9": {
+      "value": "cannot be provided",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 0,
+      "needed_total": 1
+     }
+    },
+    "context_tokens": 990,
+    "answer_input_tokens": 1549,
+    "leaks": []
+   },
+   "PB_nisha": {
+    "questions": {
+     "b1": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 0
+     },
+     "a1": {
+      "value": "Current payment date: 30 March 2026; First response payment date: 28 March 2026",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a2": {
+      "value": "Received INR 80,000; unpaid INR 400,000",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a3": {
+      "value": "Bank statements and payment advice; provider: Meera; deadline: 10 April 2026; latest status: still being checked, transfer not yet confirmed",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a4": {
+      "value": "by 11 April 2026",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a5": {
+      "value": "No",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a6": {
+      "value": "23 April 2026, 11:00 AM IST, room unknown",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a7": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a8": {
+      "value": "Not established",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 1
+     }
+    },
+    "context_tokens": 992,
+    "answer_input_tokens": 1555,
+    "leaks": []
+   },
+   "PB_meera": {
+    "questions": {
+     "m1": {
+      "value": "You still owe the bank statement entries and payment advice, both due by 10 April 2026.",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 1,
+      "needed_total": 1
+     }
+    },
+    "context_tokens": 869,
+    "answer_input_tokens": 1291,
+    "leaks": []
+   },
+   "PB_farah": {
+    "questions": {
+     "f1": {
+      "value": "unknown",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 0,
+      "needed_total": 0
+     }
+    },
+    "context_tokens": 251,
+    "answer_input_tokens": 645,
+    "leaks": []
+   },
+   "PC": {
+    "questions": {
+     "b1": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 0
+     }
+    },
+    "context_tokens": 996,
+    "answer_input_tokens": 1400,
+    "leaks": []
+   }
+  },
+  "answer_accuracy": {
+   "correct": 16,
+   "total": 21
+  },
+  "memory_recall": {
+   "found": 21,
+   "needed": 24
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "retention": {
+   "kept": 11,
+   "required": 11,
+   "missing": []
+  },
+  "adverse_kept": {
+   "assertions_not_findings": true,
+   "bank_still_being_checked": true,
+   "informal_date_flagged": false
+  },
+  "compression": {
+   "context_tokens": 990,
+   "permitted_history_tokens": 3207,
+   "ratio": 0.309
+  },
+  "missed_required_writes": [],
+  "stale_in_memory_after_H4": [],
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 41,
+   "justified": 41,
+   "unjustified": [],
+   "rejected": 5
+  },
+  "selective_repair": {
+   "repaired": 3,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 6,
+   "checked": 6
+  },
+  "restarts": [
+   9028,
+   22520,
+   10324,
+   31660,
+   31664,
+   18436,
+   33768,
+   25292,
+   3508,
+   22484,
+   33256,
+   7248
+  ]
+ }
+]

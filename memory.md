@@ -402,6 +402,11 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   matter B, which no shared B document mentions (a matter-A pattern carried over) - in both conditions.
 - 23 Dec — Lesson harvest had included the invalid t1h traces -> added --exclude (default t1h). Checked: category
   counts identical with/without them, so the selected lessons are unchanged; no rerun needed.
+- 23 Dec — T2 model config B (t2b-groq, openai/gpt-oss-120b, policy fixed = versioned): 16/21 correct, recall
+  21/24, retention 11/11, writes 41/41, stale in memory 0, deletion honoured, repair 3/4, preservation 6/6, 0 leaks;
+  14 calls, 0 failed, 9 client-side throttle waits (8K TPM), 194 s LLM time, 18.5K in / 13.8K out tokens.
+  vs config A (Gemini flash-lite, t2a versioned): 15/21, 19/24, 10/11, 22/23, 1 stale, 5/6. => the stronger
+  reasoning model extracts more items (41 vs 23 writes) and keeps memory cleaner; costs ~4x output tokens.
 
 ## 7. Open questions / to-do for user
 
