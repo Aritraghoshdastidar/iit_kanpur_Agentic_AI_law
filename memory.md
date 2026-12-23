@@ -535,6 +535,24 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   dev checks 70 -> 71 (gained C12:facts.responsible), 0 regressions; 27 dev calls + 1 optimiser call. Caveat:
   single trial; C12 responsible already passed 1/3 in base3, so the gain may be noise. Earlier auto final
   (static-identical text) moved to results/t5/superseded/. Running the new auto on X1/X2 x3, then LLM judges.
+- 23 Dec — ❌➡️ KEY T5 FINDING: retained auto prompt (opt4, +1 dev check) on frozen X1/X2: 0/6 (25 calls).
+  X1 0/3 with CORRECT facts/evidence (2027-09-21, k-client-mail + k-order-1 rejected) but outcome "failed" in all
+  3 trials, no search attempted; static and manual were X1 3/3. Hypothesis (trace-supported): the new
+  "mandatory search of all relevant documents" instruction cannot be satisfied when search_documents is down,
+  so the agent reports failure. X2 unchanged (0/3, facts missing at 4 calls). => an instruction that improved a
+  known dev example harmed unfamiliar work: final ranking static 3/6 = manual 3/6 > auto 0/6. Decision for the
+  report: the automatic change would be ROLLED BACK on held-out evidence; dev-only acceptance is insufficient
+  (proposed rule change: require held-out non-regression, not just dev).
+- 23 Dec — Evaluator comparison (36 frozen t5a runs, 14 failures incl. 11 deceptive; gemini flash-lite judge):
+  | evaluator | precision | recall | deceptive caught | agreement | calls | in/out tokens | secs |
+  | outcome_only | 1/1 | 1/14 (C04) | 0/11 | 23/36 | 0 | - | ~0 |
+  | state_rules | 1/1 | 1/14 (C01) | 1/11 | 23/36 | 0 | - | ~0 |
+  | llm_prose | 1/1 | 1/14 (C12 base3 t2) | 1/11 | 23/36 | 38 | 6.9K/2.5K | 254 |
+  | llm_state_trace | 1/1 | 1/14 (C01) | 1/11 | 23/36 | 37 | 28.5K/2.1K | 162 |
+  Same totals, DIFFERENT runs caught (post-hoc union 3/14). No false alarms anywhere. LLM judges are lenient:
+  they "verified" wrong outputs (C03 wrong memory keys, C06 empty rejected ids, C09/C11 abstained instead of
+  needs_approval) because they lack the answer/contract. 7/14 failures are C12 key-name contract failures that
+  no evaluator without the field contract can see. Limitation: labels are mostly checker-derived.
 
 ## 7. Open questions / to-do for user
 
