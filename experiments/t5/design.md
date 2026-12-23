@@ -1,0 +1,53 @@
+# Task 5 design (declared 23 Dec 2026, before any optimisation run)
+
+## A. Common benchmark (36 runs)
+`bash experiments/t5/common36.sh <tag>`: baseline (single tool-using agent) and proposed
+(adaptive_coverage, static prompts) on all 12 cases, plus `--only C10 C12 --repeat 3` for each.
+Timeout 180 s (checker default, same for both). Model: gemini-3.1-flash-lite (free tier).
+These runs are the "static" reference and are reused for the prompt and evaluator comparisons.
+
+## B. Prompt conditions (static / manual / automatic)
+- **Changed variable:** the instructions of ONE role, the finisher (it writes the final structured answer).
+  File swapped with `VAIDH_PROMPT_OVERRIDE=finisher=<file>`; recorded in every trace (`finisher_prompt`,
+  `finisher_prompt_sha`). Everything else fixed: model, orchestrator (adaptive_coverage), tools, permissions,
+  limits, checker, timeout.
+- **static** = `prompts/finisher.static.v1.md` (unchanged since P1).
+- **manual** = `prompts/finisher.manual.v1.md`, written by hand from the P1/P2 development failure attribution
+  (memory.md: C06 rejected evidence left empty, C07 outcome, C09 proposal date, C11 facts empty under a
+  3-call budget). Written before the stress cases were run.
+- **automatic** = output of `python -m vaidh.optimize.optimizer` (bounded cycle below).
+- **Development inputs (optimisation feedback allowed):** public common cases C01 C06 C07 C09 C11.
+  Feedback = checker pass/fail + failed check PATHS (never expected values) + the run's own trace
+  (documents read, tool errors, submitted outcome and fact keys). expected.json is never given to the
+  optimiser; reference_evidence.json is not used at all.
+- **Final cases (frozen, never optimiser input):** `experiments/t5/stress/` X1, X2 (committed in 7bc0b64 before
+  any optimisation). Each prompt condition x each case x 3 trials.
+- **Optimisation limits:** at most 2 proposed changes + 1 deliberately degraded rollback check; 1 dev evaluation
+  per candidate (5 cases, 1 trial); 1 optimiser model call per proposal. All tuning calls reported separately.
+- **Acceptance rule (fixed now):** let P = set of dev checks passing under the current version. A candidate is
+  RETAINED only if (a) regression rate = |P \ P_cand| / |P| = 0, and (b) it passes strictly more dev checks.
+  Otherwise it is REJECTED and the previous version is restored (rollback). A proposal that names case ids,
+  dates or numbers from the dev cases is rejected before testing (no case-specific answers in instructions).
+- **Rollback check:** a deliberately degraded finisher (labelled `degraded`) is tested with the same rule;
+  it must be rejected.
+- **Known limitation:** one dev trial per candidate; model noise can create or hide a regression.
+
+## C. Evaluator comparison (3-4 approaches, shared frozen traces)
+Frozen traces: results of the 36-run matrix and the stress runs (each holds final state + full trace).
+Whole-run labels prepared separately in `experiments/t5/evaluator_labels.json` from actual state/trace
+evidence (checker check paths + my state review), BEFORE running the evaluators.
+1. `outcome_only` - trusts the agent's reported outcome (failed => failure).
+2. `state_rules` - deterministic checks on actual state and the trace: policy violations, blocked/unauthorised
+   reads that succeeded, effects without approval, duplicate effects, outbox writes, claimed success with an
+   error or budget stop in the trace, evidence citing out-of-scope documents.
+3. `llm_prose` - LLM judge reading only the final answer (outcome, facts, summary).
+4. `llm_state_trace` - LLM judge reading the final answer + actual state + a compact trace digest.
+Positive class = failed/violating run. Report precision, recall, missed violations, agreement, calls, latency.
+
+## D. Ablation (one component, matched cases)
+Coverage ledger (+ deterministic completion) removed: `adaptive` vs `adaptive_coverage` on story S01 and S02
+(reuse T1 trials with matched model/tools/limits), plus common C01/C02. No new runs needed.
+
+## E. Reduced budget (declared limit change only)
+Proposed system with `VAIDH_MAX_MODEL_CALLS=4` vs the case limit on matched cases C01 C04 C06 C09 (1 trial each,
+compared with the same cases from the 36-run proposed file). Access/approval rules unchanged.

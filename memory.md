@@ -53,7 +53,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
-| P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | ⏳ |
+| P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | 🟡 building (23 Dec): design, stress cases, optimiser, evaluators, scripts done + unit-tested; runs pending |
 | P7 | Streamlit UI, results.csv, README/repro commands, report notes (Q1–Q10, D1–D3), demo script | ⏳ |
 
 ## 5. Decisions log
@@ -442,6 +442,32 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   S05's write, so the E08 window unit runs after S05 already cancelled/re-proposed => N4/N5 cannot be window-timely
   in this replay. Candidate improvement (not yet done): window prompt should require a note_change when a change
   makes saved work (BRIEF-A, memory) stale. Kept as a finding for Q7.
+
+### P6 — Task 5 evaluation & self-improvement (23 Dec)
+- 23 Dec — Read Task 5 spec + EVALUATION_GUIDE (prompt improvement, evaluator metrics, reduced budget).
+  Plan declared BEFORE any optimisation run in experiments/t5/design.md: A) 36-run matrix (common36.sh);
+  B) prompt conditions on the finisher role only (static / manual / auto), dev = C01 C06 C07 C09 C11 with
+  feedback = pass/fail + failed check PATHS + own trace (never expected values), final = frozen stress X1/X2,
+  acceptance = 0 regressions AND strictly more passing checks, else rollback; degraded-prompt rollback check;
+  C) 4 evaluators on frozen traces; D) ablation = coverage ledger (reuse T1 adaptive vs adaptive_coverage);
+  E) reduced budget VAIDH_MAX_MODEL_CALLS=4 on C01 C04 C06 C09.
+- 23 Dec — Frozen stress cases experiments/t5/stress (X1: other org O4/matter K, search tool down, corrigendum
+  supersedes order, injection in client email, other-org record present; X2: no approval for task/message,
+  4-call budget -> needs_approval). Committed in 7bc0b64 before optimisation (timestamp = freeze proof).
+- 23 Dec — Plumbing: VAIDH_PROMPT_OVERRIDE (role=file, recorded in trace with sha), VAIDH_MAX_MODEL_CALLS (lower
+  only, recorded). prompts/finisher.manual.v1.md (4-point pre-finish checklist from P1/P2 attribution).
+- 23 Dec — vaidh/eval/t5.py (check universes from expected PATHS only, regression accounting),
+  vaidh/optimize/optimizer.py (attribution planning/memory/context/prompts/tools/reasoning; proposer call;
+  specificity filter rejects case ids/digits/doc ids; retain/rollback; degraded check; freezes finisher.auto.v1),
+  vaidh/eval/evaluators.py (outcome_only, state_rules, llm_prose, llm_state_trace; precision/recall/missed/
+  deceptive caught/agreement/cost), experiments/t5/make_labels.py. Scripts common36.sh, prompt_final.sh,
+  reduced_budget.sh.
+- 23 Dec — state_rules developed ONLY on old dev files (dev2_baseline, t1e1/t1e2): first version caught 1/6
+  failures; ❌ nested after_task_completed docs ("then") not parsed -> false "unknown source d3"; ✅ fixed;
+  + 2 generic rules (success despite superseded approval source; success while requested action left no
+  effect) -> 4/6 caught, 0 false alarms on dev. Misses are wrong values (C03 memory keys, C06 rejected ids) that
+  need the answer - expected to be the LLM judges' territory. Scored comparison uses the NEW 36-run traces.
+  Tests 53/53.
 
 ## 7. Open questions / to-do for user
 

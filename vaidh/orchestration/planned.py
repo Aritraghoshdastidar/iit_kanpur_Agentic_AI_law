@@ -16,7 +16,7 @@ import re
 from dataclasses import asdict, dataclass
 
 from ..llm import BudgetExceeded, LLMClient
-from ..prompts import load
+from ..prompts import load, override
 from .engine import Executor, Plan, Step, compact, first_list, render, validate
 
 
@@ -157,7 +157,8 @@ class PlannedOrchestrator:
     # ------------------------------------------------------------------ entry
     def run(self, ws) -> dict:
         tr = ws.tracer
-        tr.emit("plan", "orchestrator", config=asdict(self.cfg), planner_prompt_sha=self.sha_plan)
+        tr.emit("plan", "orchestrator", config=asdict(self.cfg), planner_prompt_sha=self.sha_plan,
+                finisher_prompt_sha=self.sha_finish, finisher_prompt=override(f"finisher.{self.cfg.prompt_condition}"))
         recon = {}
         if self.cfg.recon:
             recon = ws.recon(call=lambda n, a: self._call(ws, n, a))   # recon results seed the cache

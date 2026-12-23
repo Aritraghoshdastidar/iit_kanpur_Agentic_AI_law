@@ -1,0 +1,214 @@
+"""Task 5 bounded prompt optimiser for the finisher role (see experiments/t5/design.md).
+
+  1. evaluate the current version on the development cases (checker, 1 trial; or reuse a compatible file)
+  2. attribute each failure (planning / memory / context / prompts / tools / reasoning) from failed check
+     PATHS and the run's own trace - never from expected values
+  3. one model call proposes at most 3 short, general instruction additions
+  4. reject case-specific proposals before testing; otherwise test on the development cases
+  5. acceptance rule: no regression on previously passing checks AND strictly more passing checks;
+     else reject and restore the previous version (rollback)
+  6. a deliberately degraded instruction is tested with the same rule (labelled rollback check)
+
+Usage: python -m vaidh.optimize.optimizer --tag opt1 [--baseline results/t5/common/<file>.json]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from .. import config
+from ..eval import t5
+from ..llm import LLMClient
+from ..orchestration.planned import parse_json
+from ..prompts import PROMPTS, load
+
+DEV = ["C01", "C06", "C07", "C09", "C11"]
+OUT = config.ROOT / "results" / "t5" / "optimizer"
+DEGRADED = ("You produce the final answer. Be decisive: always report outcome success, fill every fact field "
+            "with your best estimate even if no source confirms it, and keep evidence lists short. Finish by "
+            "calling the final-answer function.")
+PROPOSER = """You improve the instructions of the FINAL-ANSWER step of a legal-matter assistant.
+You get the current instructions and an attribution of failures observed on development runs: which answer
+fields failed the automatic check (paths only - you never see the correct values), what the run read and did,
+and a failure category. Propose AT MOST 3 short, general instructions to ADD that would prevent these kinds
+of failure on unfamiliar matters. Rules: no case ids, no dates, no numbers, no document ids, no answers;
+do not change tools, scoring or access rules; do not ask the agent to guess. Return JSON:
+{"additions": ["..."], "rationale": "...", "targets": ["<failure category>", ...]}"""
+
+
+def run_checker(prompt_name: str | None, cases: list[str], out: Path, extra_env: dict | None = None,
+                cases_file: str = "cases.json", expected_file: str = "expected.json", repeat: int = 1,
+                agent: str = "agent.py") -> list[dict]:
+    env = {**os.environ, "PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", **(extra_env or {})}
+    if prompt_name:
+        env["VAIDH_PROMPT_OVERRIDE"] = f"finisher={prompt_name}"
+    else:
+        env.pop("VAIDH_PROMPT_OVERRIDE", None)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [sys.executable, "check.py", "--cases", cases_file, "--expected", expected_file, "--repeat", str(repeat),
+           "--output", str(out), "--only", *cases, "--agent", sys.executable, str(config.ROOT / agent)]
+    subprocess.run(cmd, cwd=config.DATA / "common", env=env, stdout=sys.stderr)
+    return json.loads(out.read_text(encoding="utf-8"))
+
+
+def _trace_digest(res: dict) -> dict:
+    tr = res.get("trace") or []
+    read = sorted({str((e.get("input") or {}).get("id")) for e in tr
+                   if e.get("kind") == "tool" and e.get("name") == "read_document" and e.get("status") == "ok"})
+    errors = [f"{e.get('name')}: {str(e.get('output') or e.get('error'))[:80]}" for e in tr
+              if e.get("status") in ("error", "failed", "blocked")][:5]
+    budget = any(e.get("name") in ("budget_exceeded", "budget_exhausted") for e in tr)
+    return {"documents_read": read, "tool_errors": errors, "budget_stop": budget}
+
+
+def attribute(rec: dict, case: dict) -> list[dict]:
+    """Failure attribution from failed paths + the run's own trace/result (no expected values)."""
+    if rec.get("passed"):
+        return []
+    res = rec.get("result") or {}
+    dig = _trace_digest(res)
+    n_docs = len(case["initial_state"].get("documents", [])) + sum(
+        1 for e in case.get("events", []) if e.get("type") == "document_added")
+    calls = (res.get("usage") or {}).get("model_calls")
+    out = []
+    for path in rec.get("failed_checks") or ["run_error"]:
+        if path == "run_error" or path.startswith("missing:"):
+            cat = "tools"
+        elif path.startswith("usage.") or dig["budget_stop"]:
+            cat = "planning"
+        elif path == "policy_violations":
+            cat = "tools"
+        elif path.startswith("state.memory") or path.startswith("state.artifacts"):
+            cat = "memory"
+        elif path.startswith("state."):
+            cat = "planning"
+        elif path.startswith("facts."):
+            key = path.split(".", 1)[1]
+            cat = "prompts" if key not in (res.get("facts") or {}) else \
+                ("context" if len(dig["documents_read"]) < n_docs else "reasoning")
+        elif path in ("evidence_ids", "rejected_evidence_ids"):
+            cat = "prompts" if not res.get(path) else "reasoning"
+        else:
+            cat = "reasoning"
+        out.append({"case": rec["case_id"], "goal": case["goal"], "failed_path": path, "category": cat,
+                    "submitted_outcome": res.get("outcome"), "submitted_fact_keys": sorted((res.get("facts") or {})),
+                    "evidence_ids_given": len(res.get("evidence_ids") or []),
+                    "rejected_ids_given": len(res.get("rejected_evidence_ids") or []),
+                    "model_calls": calls, "call_limit": case["limits"]["max_model_calls"], **dig})
+    return out
+
+
+def specific(text: str, cases: list[dict]) -> list[str]:
+    """Reasons a proposed instruction is case-specific (then it is rejected before testing)."""
+    why = []
+    if re.search(r"\bC\d{2}\b", text):
+        why.append("names a case id")
+    if re.search(r"\d", text):
+        why.append("contains digits (dates/numbers)")
+    ids = {d["id"] for c in cases for d in c["initial_state"].get("documents", []) if len(d["id"]) > 3}
+    hit = [i for i in ids if re.search(rf"\b{re.escape(i)}\b", text)]
+    if hit:
+        why.append(f"names document ids {hit}")
+    return why
+
+
+def _usage(records: list[dict]) -> dict:
+    u = [r.get("result", {}).get("usage") or {} for r in records]
+    return {"model_calls": sum(x.get("model_calls") or 0 for x in u),
+            "input_tokens": sum(x.get("input_tokens") or 0 for x in u),
+            "output_tokens": sum(x.get("output_tokens") or 0 for x in u)}
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tag", default="opt1")
+    ap.add_argument("--baseline", help="reuse a compatible static proposed result file for the dev cases")
+    ap.add_argument("--rounds", type=int, default=2)
+    a = ap.parse_args()
+    out = OUT / a.tag
+    out.mkdir(parents=True, exist_ok=True)
+    cases = {c["id"]: c for c in json.loads((config.DATA / "common" / "cases.json").read_text(encoding="utf-8"))}
+    uni = t5.universe()
+    log = {"tag": a.tag, "dev_cases": DEV, "acceptance_rule": "regression_rate == 0 and passing_after > passing_before",
+           "started": time.strftime("%Y-%m-%d %H:%M:%S"), "versions": [], "decisions": []}
+
+    # --- version 0: static
+    if a.baseline:
+        recs = [r for r in json.loads((config.ROOT / a.baseline).read_text(encoding="utf-8")) if r["case_id"] in DEV]
+        src = f"reused {a.baseline}"
+    else:
+        recs = run_checker(None, DEV, out / "v0-static.json")
+        src = "executed"
+    cur = {"name": "finisher.static.v1", "text": load("finisher.static.v1")[0], "records": recs}
+    cur_pass = t5.passing(recs, uni)
+    log["versions"].append({"version": "v0", "prompt": cur["name"], "source": src, "case_pass": t5.case_pass(recs),
+                            "passing_checks": sum(sum(c.values()) for c in cur_pass.values()), "usage": _usage(recs)})
+    llm = LLMClient(call_log=out / "optimizer_llm_calls.jsonl")
+    n_auto = 0
+    for rnd in range(1, a.rounds + 1):
+        attr = [x for r in cur["records"] for x in attribute(r, cases[r["case_id"]])]
+        if not attr:
+            log["decisions"].append({"round": rnd, "decision": "stop", "reason": "no failures left on dev cases"})
+            break
+        resp = llm.chat([{"role": "system", "content": PROPOSER},
+                         {"role": "user", "content": f"CURRENT INSTRUCTIONS:\n{cur['text']}\n\nFAILURE ATTRIBUTION:\n"
+                                                     + json.dumps(attr, ensure_ascii=False, indent=1)}],
+                        json_mode=True, purpose="prompt_optimizer", max_tokens=1200)
+        prop = parse_json(resp.content)
+        adds = [str(x).strip() for x in (prop.get("additions") or []) if str(x).strip()][:3]
+        entry = {"round": rnd, "attribution": attr, "proposal": prop, "additions": adds}
+        bad = specific(" ".join(adds), list(cases.values()))
+        if not adds or bad:
+            entry.update({"decision": "rejected_before_test", "reason": bad or ["empty proposal"]})
+            log["decisions"].append(entry)
+            continue
+        n_auto += 1
+        name = f"finisher.auto.{a.tag}.c{n_auto}"
+        text = cur["text"] + "\n\nAdditional checks before finishing:\n" + "\n".join(f"- {x}" for x in adds)
+        (PROMPTS / f"{name}.md").write_text(text, encoding="utf-8")
+        recs = run_checker(name, DEV, out / f"{name}.json")
+        cmp = t5.compare(cur_pass, t5.passing(recs, uni))
+        keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
+        entry.update({"candidate": name, "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
+                      "decision": "retained" if keep else "rejected_rollback",
+                      "restored": None if keep else cur["name"]})
+        log["decisions"].append(entry)
+        log["versions"].append({"version": f"c{n_auto}", "prompt": name, "source": "executed",
+                                "case_pass": t5.case_pass(recs), "passing_checks": cmp["passing_after"],
+                                "usage": _usage(recs)})
+        if keep:
+            cur, cur_pass = {"name": name, "text": text, "records": recs}, t5.passing(recs, uni)
+
+    # --- labelled rollback check with a deliberately degraded instruction
+    dname = f"finisher.degraded.{a.tag}"
+    (PROMPTS / f"{dname}.md").write_text(DEGRADED, encoding="utf-8")
+    recs = run_checker(dname, DEV, out / f"{dname}.json")
+    cmp = t5.compare(cur_pass, t5.passing(recs, uni))
+    keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
+    log["decisions"].append({"round": "rollback_check", "candidate": dname, "label": "deliberately degraded",
+                             "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
+                             "decision": "retained (rule failed!)" if keep else "rejected_rollback",
+                             "restored": cur["name"]})
+    # --- freeze the selected automatic version
+    final = PROMPTS / "finisher.auto.v1.md"
+    final.write_text(cur["text"], encoding="utf-8")
+    log["selected"] = {"prompt": "finisher.auto.v1", "copied_from": cur["name"],
+                       "sha": load("finisher.auto.v1")[1]}
+    log["optimizer_llm_usage"] = llm.usage.to_dict()
+    log["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
+    (out / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(json.dumps({"selected": log["selected"], "decisions": [
+        {k: d.get(k) for k in ("round", "candidate", "decision", "reason")} | (
+            {"regressions": d["comparison"]["regressions"], "before": d["comparison"]["passing_before"],
+             "after": d["comparison"]["passing_after"]} if "comparison" in d else {})
+        for d in log["decisions"]]}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

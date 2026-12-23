@@ -37,10 +37,15 @@ def run(run_dir: Path, system: str, llm: LLMClient | None = None) -> int:
     rt.runtime.data["workers"].append({"pid": os.getpid(), "index": n})
     prev = Usage.from_dict(rt.runtime.data.get("usage") or {})
     llm = llm or LLMClient(call_log=run_dir / "llm_calls.jsonl")
-    llm.max_calls = case["limits"]["max_model_calls"] - prev.model_calls
+    limit = case["limits"]["max_model_calls"]
+    declared = os.environ.get("VAIDH_MAX_MODEL_CALLS")      # Task 5 reduced-budget comparison (lower only)
+    if declared:
+        limit = min(limit, int(declared))
+    llm.max_calls = limit - prev.model_calls
     agent = make_agent(system, llm)
     rt.tracer.emit("worker", "started", pid=os.getpid(), index=n, system=system, llm=llm.settings,
-                   previous_model_calls=prev.model_calls)
+                   previous_model_calls=prev.model_calls, model_call_limit=limit,
+                   prompt_override=os.environ.get("VAIDH_PROMPT_OVERRIDE") or None)
     rc = 0
     try:
         rt.process_events(lambda text: agent.run_session(rt, text))
