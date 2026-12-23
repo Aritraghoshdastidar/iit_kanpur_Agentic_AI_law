@@ -32,6 +32,21 @@ Trial t2a (gemini, 1000-token budget, 21 probes):
 | vector_notes | 14/21 | 9/11 | 1 | yes | 4/6 |
 | **versioned** | **15/21** | **10/11** | 1 | yes | **5/6** |
 
+**t2e (memory prompts v2 + value rendering, same model and budget; t2c/t2d invalid, quota):**
+
+| strategy | correct | recall | retention | preserve | calls |
+|---|---|---|---|---|---|
+| recent_history | 15/21 | 18/24 | 8/11 | 4/6 | 6 |
+| rolling_summary | 9/21 | 17/24 | 8/11 | 2/6 | 17 |
+| vector_notes | 17/21 | 20/24 | 10/11 | 5/6 | 19 |
+| **versioned** | **18/21** | **22/24** | **11/11** | 5/6 | 15 |
+
+The three remaining versioned misses come from how the rubric matches text:
+- Two answers were right but written as ISO dates (2026-04-11 and 2026-04-23), where the rubric looks for "11 april".
+- One said "cannot be provided" for the deleted phone number, where the rubric expects "deleted/unknown".
+
+The rubric was fixed before the runs and has not been changed after seeing results. There were 0 leaks.
+
 Model configuration B (groq gpt-oss-120b, t2b) on versioned: 16/21, retention 11/11, writes 41/41, preserve 6/6.
 Experiential lessons (matter B transfer): with lessons 5/6, without 5/6 — no measurable benefit, +44% input
 tokens; both carried one matter-A phrase ("no-dues certificate"), flagged as contamination risk.
@@ -71,7 +86,22 @@ Preservation was 1.0 for all, and each strategy made one unjustified duplicate p
 - tools now accept `doc:v1` ids;
 - unresolved dependencies are recorded by the check itself, labelled `identified_by=dependency_check`.
 
-The rerun, t4d, hit the daily API quota and is kept as invalid. It is still to be re-run.
+The first rerun, t4d, hit the daily API quota and is kept as invalid. The clean rerun is **t4e**:
+
+| strategy | action recall | window recall | precision | missed | N3/N7 | dup effects | recovery | calls |
+|---|---|---|---|---|---|---|---|---|
+| reactive | 0.6 | 0 | 1.0 | N2, N6 | yes | 0 | 3/3 | 34 |
+| **proactive** | **1.0** | **0.4** | **1.0** | none | yes | 0 | 3/3 | 45 |
+| adaptive | 0.6 | 0 | 0.6 | N2, N6 | yes | 0 | 3/3 | 41 |
+
+In proactive, both stale-fact notes, N2 at E05 and N6 at E08, were written by the model itself (`identified_by=model`).
+Adaptive shows two failures worth reporting:
+- At E05 it dismissed the dependency with a false claim ("BRIEF-A does not exist in the provided scope"). The check
+  accepts any dismissal that names the id, so this is a known gap.
+- At E08 it said "I have noted this change" but recorded no note: a claim without an effect.
+
+The system note recorded at E08 does not mention the v1 date, so it does not count as N6.
+Every strategy still made one duplicate proposal (P3). Preservation was 1.0 throughout.
 
 ## Task 5 — evaluation, optimisation, ablation
 
@@ -94,6 +124,8 @@ and it changes both systems, so all 36 runs were repeated.
 
 **Ablation (coverage ledger removed):** adaptive_coverage S01 9/9 ×2, S02 8/8 ×2; adaptive S01 8/9 ×2,
 S02 5/8 and 6/8.
+
+**Final proposed system on the frozen stress cases X1/X2** (current code, fix3): **6/6**.
 
 **Prompts on frozen unseen stress cases X1/X2, 3 trials each:**
 

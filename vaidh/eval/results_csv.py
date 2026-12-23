@@ -255,7 +255,7 @@ def t4_rows() -> list[dict]:
                         validity=valid, note=(("429 daily quota (no model calls)" if Path(f).stem == "t4d" else
                                                "malformed source_versions bug (fixed)") if valid == "invalid" else
                                               {"t4c": "saved-work dependency check v1",
-                                               "t4d": "dependency check + deterministic notes (identified_by recorded)"}
+                                               "t4e": "dependency check + deterministic notes (identified_by recorded)"}
                                               .get(Path(f).stem, "")))
             rows.append(row(base, note=(base["note"] + " missed " + ";".join(r["missed_changes"])).strip(),
                             metric="action_recall", value=r["action_recall"]))

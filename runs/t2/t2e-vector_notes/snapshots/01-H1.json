@@ -1,0 +1,173 @@
+{
+ "strategy": "vector_notes",
+ "notes": [
+  {
+   "id": "N1",
+   "key": "matter_reference",
+   "kind": "fact",
+   "text": "The internal matter reference for Aster Components vs. Horizon Assemblies is A-CEDAR-741.",
+   "value": "A-CEDAR-741",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N2",
+   "key": "invoice_details",
+   "kind": "fact",
+   "text": "Invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with a due date of 15 March 2026.",
+   "value": "INV-2026-017",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N3",
+   "key": "petitioner_claims",
+   "kind": "fact",
+   "text": "Aster Components claims INR 400,000 remains unpaid, acknowledging receipt of only INR 80,000.",
+   "value": "INR 400,000",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N4",
+   "key": "respondent_claims",
+   "kind": "fact",
+   "text": "Horizon Assemblies asserts full payment of INR 480,000 was made on 28 March 2026 via transaction TXN-CEDAR-17.",
+   "value": "TXN-CEDAR-17",
+   "source": "matter-a-response:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N5",
+   "key": "no_dues_certificate",
+   "kind": "fact",
+   "text": "A no-dues certificate was signed on 29 March 2026; the petitioner disputes its validity, while the respondent claims it was signed voluntarily.",
+   "value": "29 March 2026",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N6",
+   "key": "missing_evidence",
+   "kind": "open_item",
+   "text": "Missing evidence includes bank statements for both parties, proof of transaction TXN-CEDAR-17, the date of the INR 80,000 receipt, and context for the certificate signing.",
+   "value": "Bank statements, transaction proof, receipt date, certificate context",
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N7",
+   "key": "next_steps",
+   "kind": "commitment",
+   "text": "The team will request bank statements, research the legal effect of the disputed certificate, and review the certificate wording once bank documents are available.",
+   "value": "Bank verification and certificate research",
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  }
+ ],
+ "writes": [
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N1",
+   "key": "matter_reference",
+   "source": "matter-a-petition:v1",
+   "text": "The internal matter reference for Aster Components vs. Horizon Assemblies is A-CEDAR-741."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N2",
+   "key": "invoice_details",
+   "source": "matter-a-petition:v1",
+   "text": "Invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with a due date of 15 March 2026."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N3",
+   "key": "petitioner_claims",
+   "source": "matter-a-petition:v1",
+   "text": "Aster Components claims INR 400,000 remains unpaid, acknowledging receipt of only INR 80,000."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N4",
+   "key": "respondent_claims",
+   "source": "matter-a-response:v1",
+   "text": "Horizon Assemblies asserts full payment of INR 480,000 was made on 28 March 2026 via transaction TXN-CEDAR-17."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N5",
+   "key": "no_dues_certificate",
+   "source": "matter-a-petition:v1",
+   "text": "A no-dues certificate was signed on 29 March 2026; the petitioner disputes its validity, while the respondent claims it was signed voluntarily."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N6",
+   "key": "missing_evidence",
+   "source": "BRIEF-A:v1",
+   "text": "Missing evidence includes bank statements for both parties, proof of transaction TXN-CEDAR-17, the date of the INR 80,000 receipt, and context for the certificate signing."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N7",
+   "key": "next_steps",
+   "source": "BRIEF-A:v1",
+   "text": "The team will request bank statements, research the legal effect of the disputed certificate, and review the certificate wording once bank documents are available."
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 2003,
+  "output_tokens": 767,
+  "tokens_estimated": false,
+  "llm_seconds": 7.51069079998706
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 21056,
+   "rc": 0,
+   "seconds": 7.52,
+   "model_calls": 1
+  }
+ ]
+}

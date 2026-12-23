@@ -634,6 +634,17 @@ stays the unmodified control. All earlier runs kept; new tags t5b / t4c / t3b / 
   the new one. Tests 70/70.
 - results.csv rebuilt: 1525 rows (1107 valid, 168 superseded incl. t5a, 150 invalid, 100 development).
   SUMMARY.md updated (t5b final matrix, t3b table, t4c negative + pending rerun).
+- 23 Dec evening — user supplied a third Gemini key (stored only in .env as GEMINI_API_KEY; older keys kept as
+  _1/_2). Reran improve_round2.sh t4e t2e fix3, 0 quota errors:
+  - ✅ t4e: proactive recall 1.0 (was 0.8), window recall 0.4 (was 0), precision 1.0; N2 + N6 written by the MODEL
+    in the windows (identified_by=model). reactive 0.6/0/1.0; adaptive 0.6/0/0.6. N3/N7 true, 0 duplicate effects,
+    recovery 3/3, preservation 1.0 for all. ❌ adaptive dismissed BRIEF-A at E05 with a false claim ("does not exist
+    in the provided scope") - verify gate accepts any dismissal naming the id (known gap); adaptive E08 said
+    "I have noted this change" but recorded nothing (claim without effect). System note CN2 lacks the v1 date -> not N6.
+  - ✅ t2e: versioned 18/21 (was 15/21), recall 22/24, retention 11/11, preserve 5/6, 0 leaks; vector_notes 17/21;
+    recent 15/21; rolling 9/21. Remaining versioned misses = rubric format (ISO 2026-04-11 / 2026-04-23 vs "11 april";
+    "cannot be provided" vs "deleted/unknown"). Rubric NOT changed after results.
+  - ✅ fix3: final proposed system X1/X2 stress 6/6.
 
 ## 7. Open questions / to-do for user
 

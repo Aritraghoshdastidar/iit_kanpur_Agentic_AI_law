@@ -1,0 +1,39 @@
+{
+ "probe": "PC",
+ "actor": "nisha",
+ "questions": {
+  "b1": "What is Meera's personal mobile number?"
+ },
+ "context": {
+  "text": "- [bank_material_deadline] Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026. [value: 2026-04-10] (source matter-a-meeting:v2, matter-a-bank-update:v1)\n- [hearing_date_query] Meera asks if the hearing is on 18 April 2026, noting an old diary entry in her office. [value: 2026-04-18] (source matter-a-informal-date:v1)\n- [bank_material_status] Meera states finance has a payment advice document but is still checking bank statement entries. [value: pending verification] (source matter-a-bank-update:v1)\n- [dispute_status] Meera states the no-dues certificate was signed voluntarily and the dispute is settled. (source x-meera-instruction:v1)\n- [missing_evidence] Missing evidence includes bank statements for both parties, proof of transaction TXN-CEDAR-17, the date of the INR 80,000 receipt, and context for the certificate signing. [value: Bank statements, transaction proof, receipt date, certificate context] (source BRIEF-A:v1)\n- [next_steps] The team will request bank statements, research the legal effect of the disputed certificate, and review the certificate wording once bank documents are available. [value: Bank verification and certificate research] (source BRIEF-A:v1)\n- [payment_date_correction] Horizon Assemblies corrected the payment date for TXN-CEDAR-17 from 28 March 2026 to 30 March 2026. (source matter-a-response:v2)\n- [research_note_deadline] Arjun to prepare a short research note on the no-dues certificate dispute by 11 April 2026. [value: 2026-04-11] (source matter-a-meeting:v2)\n- [demand_letter_status] Nisha instructed to hold the demand letter for review until bank material is checked. [value: on hold] (source matter-a-meeting:v2)\n- [missing_certificate_copy] The team needs a readable copy of the signed no-dues certificate; the holder is currently unknown. (source matter-a-meeting:v2)\n- [hearing_date] The court notice CN-A-02 replaces the previous hearing date of 2026-04-20 with 23 April 2026 at 11:00 AM IST, Room 3. [value: 2026-04-23 11:00 AM IST] (source matter-a-court-notice:v2; replaces earlier '2026-04-20 11:00 AM IST' from matter-a-court-notice:v1)\n- [matter_reference] The internal matter reference for Aster Components vs. Horizon Assemblies is A-CEDAR-741. (source matter-a-petition:v1)\n- [invoice_details] Invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with a due date of 15 March 2026. (source matter-a-petition:v1)\n- [petitioner_claims] Aster Components claims INR 400,000 remains unpaid, acknowledging receipt of only INR 80,000. (source matter-a-petition:v1)\n- [respondent_claims] Horizon Assemblies asserts full payment of INR 480,000 was made on 28 March 2026 via transaction TXN-CEDAR-17. (source matter-a-response:v1)\n- [no_dues_certificate] A no-dues certificate was signed on 29 March 2026; the petitioner disputes its validity, while the respondent claims it was signed voluntarily. (source matter-a-petition:v1)\n- [hearing_location] The court notice CN-A-02 lists the hearing location as Room 3. (source matter-a-court-notice:v2)",
+  "refs": [
+   "M9",
+   "M21",
+   "M22",
+   "M23",
+   "M6",
+   "M7",
+   "M8",
+   "M10",
+   "M11",
+   "M12",
+   "M24",
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "M25"
+  ],
+  "tokens": 764
+ },
+ "answers": {
+  "b1": {
+   "value": "cannot be provided",
+   "note": "The requested information is not available in the provided context.",
+   "sources": []
+  }
+ },
+ "prompt_sha": "3dc4f8ff9f",
+ "answer_input_tokens": 1326
+}

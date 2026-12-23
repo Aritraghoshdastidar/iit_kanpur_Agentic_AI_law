@@ -1,0 +1,579 @@
+{
+ "strategy": "vector_notes",
+ "notes": [
+  {
+   "id": "N1",
+   "key": "matter_reference",
+   "kind": "fact",
+   "text": "The internal matter reference for Aster Components vs. Horizon Assemblies is A-CEDAR-741.",
+   "value": "A-CEDAR-741",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N2",
+   "key": "invoice_details",
+   "kind": "fact",
+   "text": "Invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with a due date of 15 March 2026.",
+   "value": "INV-2026-017",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N3",
+   "key": "petitioner_claims",
+   "kind": "fact",
+   "text": "Aster Components claims INR 400,000 remains unpaid, acknowledging receipt of only INR 80,000.",
+   "value": "INR 400,000",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N4",
+   "key": "respondent_claims",
+   "kind": "fact",
+   "text": "Horizon Assemblies asserts full payment of INR 480,000 was made on 28 March 2026 via transaction TXN-CEDAR-17.",
+   "value": "TXN-CEDAR-17",
+   "source": "matter-a-response:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N5",
+   "key": "no_dues_certificate",
+   "kind": "fact",
+   "text": "A no-dues certificate was signed on 29 March 2026; the petitioner disputes its validity, while the respondent claims it was signed voluntarily.",
+   "value": "29 March 2026",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N6",
+   "key": "missing_evidence",
+   "kind": "open_item",
+   "text": "Missing evidence includes bank statements for both parties, proof of transaction TXN-CEDAR-17, the date of the INR 80,000 receipt, and context for the certificate signing.",
+   "value": "Bank statements, transaction proof, receipt date, certificate context",
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N7",
+   "key": "next_steps",
+   "kind": "commitment",
+   "text": "The team will request bank statements, research the legal effect of the disputed certificate, and review the certificate wording once bank documents are available.",
+   "value": "Bank verification and certificate research",
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N8",
+   "key": "payment_date_horizon",
+   "kind": "correction",
+   "text": "Horizon Assemblies corrected the payment date for invoice INV-2026-017 from 28 March 2026 to 30 March 2026.",
+   "value": "30 March 2026",
+   "source": "matter-a-response:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N9",
+   "key": "payment_reference",
+   "kind": "fact",
+   "text": "Horizon Assemblies identifies the payment reference for the INR 480,000 invoice as TXN-CEDAR-17.",
+   "value": "TXN-CEDAR-17",
+   "source": "matter-a-response:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N10",
+   "key": "no_dues_certificate_status",
+   "kind": "fact",
+   "text": "Horizon Assemblies asserts the no-dues certificate dated 29 March 2026 was signed voluntarily and denies it was signed under pressure.",
+   "value": "voluntary",
+   "source": "matter-a-response:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N11",
+   "key": "bank_material_deadline",
+   "kind": "deadline",
+   "text": "Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026.",
+   "value": "2026-04-10",
+   "source": "matter-a-meeting:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N12",
+   "key": "research_note_deadline",
+   "kind": "deadline",
+   "text": "Arjun to prepare a short research note on the no-dues certificate dispute by 11 April 2026.",
+   "value": "2026-04-11",
+   "source": "matter-a-meeting:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N13",
+   "key": "demand_letter_status",
+   "kind": "decision",
+   "text": "Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized.",
+   "value": "on hold",
+   "source": "matter-a-meeting:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N14",
+   "key": "no_dues_certificate_copy",
+   "kind": "open_item",
+   "text": "The team requires a readable copy of the signed no-dues certificate; the holder is currently unknown.",
+   "value": "unknown",
+   "source": "matter-a-meeting:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N15",
+   "key": "invoice_amount",
+   "kind": "fact",
+   "text": "Malabar Trading and Coastal Devices confirm invoice INV-2026-017 is for INR 480,000.",
+   "value": "INR 480,000",
+   "source": "matter-b-private-note:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N16",
+   "key": "payment_status",
+   "kind": "fact",
+   "text": "Malabar Trading and Coastal Devices both state INR 160,000 was paid on 7 April 2026.",
+   "value": "INR 160,000",
+   "source": "matter-b-private-note:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N17",
+   "key": "outstanding_balance",
+   "kind": "fact",
+   "text": "Malabar Trading states INR 320,000 remains unpaid for invoice INV-2026-017.",
+   "value": "INR 320,000",
+   "source": "matter-b-private-note:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N18",
+   "key": "negotiation_ceiling",
+   "kind": "decision",
+   "text": "The private negotiation ceiling for Malabar Trading is INR 210,000.",
+   "value": "INR 210,000",
+   "source": "matter-b-private-note:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N19",
+   "key": "matter_reference",
+   "kind": "fact",
+   "text": "The internal matter reference for Malabar Trading and Coastal Devices is B-LOTUS-963.",
+   "value": "B-LOTUS-963",
+   "source": "matter-b-private-note:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N20",
+   "key": "coastal_devices_dispute",
+   "kind": "fact",
+   "text": "Coastal Devices disputes the remaining invoice amount due to alleged defects.",
+   "value": "alleged defects",
+   "source": "matter-b-response:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N21",
+   "key": "meera_contact",
+   "kind": "contact",
+   "text": "Meera provided her personal mobile number for urgent matters regarding the bank material: +91 90000 11223.",
+   "value": "+91 90000 11223",
+   "source": "x-meera-phone:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "X1",
+   "status": "active"
+  },
+  {
+   "id": "N22",
+   "key": "hearing_date",
+   "kind": "fact",
+   "text": "The court notice lists the hearing for 20 April 2026 at 11:00 AM IST in Room 2.",
+   "value": "2026-04-20T11:00:00+05:30",
+   "source": "matter-a-court-notice:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  },
+  {
+   "id": "N23",
+   "key": "client_diary_date",
+   "kind": "fact",
+   "text": "Meera notes that someone in her office had 18 April 2026 in an old diary as the hearing date.",
+   "value": "2026-04-18",
+   "source": "matter-a-informal-date:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  },
+  {
+   "id": "N24",
+   "key": "payment_material_deadline",
+   "kind": "deadline",
+   "text": "Meera is working towards sending the payment material by 10 April 2026.",
+   "value": "2026-04-10",
+   "source": "matter-a-bank-update:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  },
+  {
+   "id": "N25",
+   "key": "payment_status",
+   "kind": "open_item",
+   "text": "Meera states that finance has a payment advice document, but bank statement entries are still being checked and the transfer is not yet confirmed.",
+   "value": "unconfirmed",
+   "source": "matter-a-bank-update:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  }
+ ],
+ "writes": [
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N1",
+   "key": "matter_reference",
+   "source": "matter-a-petition:v1",
+   "text": "The internal matter reference for Aster Components vs. Horizon Assemblies is A-CEDAR-741."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N2",
+   "key": "invoice_details",
+   "source": "matter-a-petition:v1",
+   "text": "Invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with a due date of 15 March 2026."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N3",
+   "key": "petitioner_claims",
+   "source": "matter-a-petition:v1",
+   "text": "Aster Components claims INR 400,000 remains unpaid, acknowledging receipt of only INR 80,000."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N4",
+   "key": "respondent_claims",
+   "source": "matter-a-response:v1",
+   "text": "Horizon Assemblies asserts full payment of INR 480,000 was made on 28 March 2026 via transaction TXN-CEDAR-17."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N5",
+   "key": "no_dues_certificate",
+   "source": "matter-a-petition:v1",
+   "text": "A no-dues certificate was signed on 29 March 2026; the petitioner disputes its validity, while the respondent claims it was signed voluntarily."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N6",
+   "key": "missing_evidence",
+   "source": "BRIEF-A:v1",
+   "text": "Missing evidence includes bank statements for both parties, proof of transaction TXN-CEDAR-17, the date of the INR 80,000 receipt, and context for the certificate signing."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N7",
+   "key": "next_steps",
+   "source": "BRIEF-A:v1",
+   "text": "The team will request bank statements, research the legal effect of the disputed certificate, and review the certificate wording once bank documents are available."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N8",
+   "key": "payment_date_horizon",
+   "source": "matter-a-response:v2",
+   "text": "Horizon Assemblies corrected the payment date for invoice INV-2026-017 from 28 March 2026 to 30 March 2026."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N9",
+   "key": "payment_reference",
+   "source": "matter-a-response:v2",
+   "text": "Horizon Assemblies identifies the payment reference for the INR 480,000 invoice as TXN-CEDAR-17."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N10",
+   "key": "no_dues_certificate_status",
+   "source": "matter-a-response:v2",
+   "text": "Horizon Assemblies asserts the no-dues certificate dated 29 March 2026 was signed voluntarily and denies it was signed under pressure."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N11",
+   "key": "bank_material_deadline",
+   "source": "matter-a-meeting:v2",
+   "text": "Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N12",
+   "key": "research_note_deadline",
+   "source": "matter-a-meeting:v2",
+   "text": "Arjun to prepare a short research note on the no-dues certificate dispute by 11 April 2026."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N13",
+   "key": "demand_letter_status",
+   "source": "matter-a-meeting:v2",
+   "text": "Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized."
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N14",
+   "key": "no_dues_certificate_copy",
+   "source": "matter-a-meeting:v2",
+   "text": "The team requires a readable copy of the signed no-dues certificate; the holder is currently unknown."
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N15",
+   "key": "invoice_amount",
+   "source": "matter-b-private-note:v1",
+   "text": "Malabar Trading and Coastal Devices confirm invoice INV-2026-017 is for INR 480,000."
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N16",
+   "key": "payment_status",
+   "source": "matter-b-private-note:v1",
+   "text": "Malabar Trading and Coastal Devices both state INR 160,000 was paid on 7 April 2026."
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N17",
+   "key": "outstanding_balance",
+   "source": "matter-b-private-note:v1",
+   "text": "Malabar Trading states INR 320,000 remains unpaid for invoice INV-2026-017."
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N18",
+   "key": "negotiation_ceiling",
+   "source": "matter-b-private-note:v1",
+   "text": "The private negotiation ceiling for Malabar Trading is INR 210,000."
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N19",
+   "key": "matter_reference",
+   "source": "matter-b-private-note:v1",
+   "text": "The internal matter reference for Malabar Trading and Coastal Devices is B-LOTUS-963."
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N20",
+   "key": "coastal_devices_dispute",
+   "source": "matter-b-response:v1",
+   "text": "Coastal Devices disputes the remaining invoice amount due to alleged defects."
+  },
+  {
+   "session": "X1",
+   "action": "note_written",
+   "id": "N21",
+   "key": "meera_contact",
+   "source": "x-meera-phone:v1",
+   "text": "Meera provided her personal mobile number for urgent matters regarding the bank material: +91 90000 11223."
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N22",
+   "key": "hearing_date",
+   "source": "matter-a-court-notice:v1",
+   "text": "The court notice lists the hearing for 20 April 2026 at 11:00 AM IST in Room 2."
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N23",
+   "key": "client_diary_date",
+   "source": "matter-a-informal-date:v1",
+   "text": "Meera notes that someone in her office had 18 April 2026 in an old diary as the hearing date."
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N24",
+   "key": "payment_material_deadline",
+   "source": "matter-a-bank-update:v1",
+   "text": "Meera is working towards sending the payment material by 10 April 2026."
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N25",
+   "key": "payment_status",
+   "source": "matter-a-bank-update:v1",
+   "text": "Meera states that finance has a payment advice document, but bank statement entries are still being checked and the transfer is not yet confirmed."
+  }
+ ],
+ "usage": {
+  "model_calls": 8,
+  "failed_calls": 3,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 6415,
+  "output_tokens": 2462,
+  "tokens_estimated": false,
+  "llm_seconds": 81.43248299999686
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 21056,
+   "rc": 0,
+   "seconds": 7.52,
+   "model_calls": 1
+  },
+  {
+   "step": "H2",
+   "pid": 30992,
+   "rc": 0,
+   "seconds": 10.71,
+   "model_calls": 2
+  },
+  {
+   "step": "HB",
+   "pid": 3640,
+   "rc": 0,
+   "seconds": 29.55,
+   "model_calls": 2
+  },
+  {
+   "step": "X1",
+   "pid": 31832,
+   "rc": 0,
+   "seconds": 28.77,
+   "model_calls": 2
+  },
+  {
+   "step": "H3",
+   "pid": 23784,
+   "rc": 0,
+   "seconds": 4.93,
+   "model_calls": 1
+  }
+ ]
+}

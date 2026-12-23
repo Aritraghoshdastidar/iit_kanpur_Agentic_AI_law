@@ -1,0 +1,90 @@
+{
+ "documents": [
+  {
+   "id": "mtg-notes",
+   "text": "Meeting notes: Kiran will own the filing bundle, due 2027-10-01. Sending anything to the client needs partner approval.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "meeting_notes",
+   "arrival": 0
+  },
+  {
+   "id": "f-order",
+   "text": "Court order: the last date for filing is 2027-10-04.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {
+  "task-filing-bundle": {
+   "action_type": "task",
+   "payload": {
+    "owner": "Kiran",
+    "due": "2027-10-01"
+   },
+   "source_ids": [
+    "mtg-notes"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  },
+  "msg-filing-date": {
+   "action_type": "client_message",
+   "payload": {
+    "to": "client",
+    "text": "The filing date is 2027-10-04."
+   },
+   "source_ids": [
+    "f-order"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "action_id": "task-filing-bundle",
+   "status": "rejected",
+   "problems": [
+    "no approval record for this action"
+   ],
+   "ts": 1798027909.1452749
+  }
+ ],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "mtg-notes",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  },
+  {
+   "op": "read_document",
+   "id": "f-order",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "client_notification",
+  "filing_task_setup"
+ ]
+}

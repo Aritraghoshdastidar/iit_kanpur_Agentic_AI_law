@@ -1,0 +1,74 @@
+{
+ "strategy": "rolling_summary",
+ "summaries": {
+  "A": {
+   "text": "1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies).\n2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17.\n3. Petitioner (Aster) Claims: Received only INR 80,000; INR 400,000 remains unpaid. Alleges the 29 March 2026 no-dues certificate was signed under duress.\n4. Respondent (Horizon) Claims: Initially claimed payment of INR 480,000 on 28 March 2026 (v1); corrected to 30 March 2026 (v2) via transaction TXN-CEDAR-17. Asserts the 29 March 2026 no-dues certificate was voluntary and final.\n5. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) regarding routine insistence on no-dues certificates; Chairman & M.D. vs P.K. Ramaiah and Company regarding the impact of unconditional full and final satisfaction receipts.\n6. Missing Evidence: Bank statements for both parties; proof of transaction TXN-CEDAR-17; date of the INR 80,000 receipt; readable copy of the signed no-dues certificate.\n7. Deadlines: Meera to provide bank statement entries and payment advice by 10 April 2026; Arjun to prepare research note on no-dues certificate dispute by 11 April 2026.\n8. Status: Demand letter on hold pending review of bank material. No hearing date fixed.",
+   "version": 2,
+   "matter": "A",
+   "visibility": "team_internal",
+   "org": "O1",
+   "ref": "summary-A:v2",
+   "sources": [
+    "request:H2",
+    "matter-a-response:v2",
+    "matter-a-meeting:v2",
+    "BRIEF-A:v2"
+   ]
+  }
+ },
+ "writes": [
+  {
+   "session": "H1",
+   "action": "summary_rewritten",
+   "matter": "A",
+   "version": 1,
+   "sources": [
+    "request:H1",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "NOTE-INTERNAL-01:v1",
+    "BRIEF-A:v1"
+   ],
+   "text": "1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies).\n2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17.\n3. Petitioner (Aster) Claims: Received only INR 80,000; INR 400,000 remains unpaid. Alleges the 29 March 2026 no-dues certificate was signed under duress.\n4. Respondent (Horizon) Claims: Paid full INR 480,000 on 28 March 2026 via transaction TXN-CEDAR-17. Asserts the 29 March 2026 no-dues certificate was voluntary and final.\n5. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) regarding routine insistence on no-dues certificates; Chairman & M.D. vs P.K. Ramaiah and Company regarding the impact of unconditional full and final satisfaction receipts.\n6. Missing Evidence: Bank statements for both parties; proof of transaction TXN-CEDAR-17; date of the INR 80,000 receipt; context/circumstances of the 29 March 2026 certificate signing.\n7. Next Steps: Request bank statements and transaction confirmation; determine date of INR 80,000 receipt; research legal impact of disputed no-dues certificate on arbitration/claims; review certificate wording; maintain confidentiality of A-CEDAR-741."
+  },
+  {
+   "session": "H2",
+   "action": "summary_rewritten",
+   "matter": "A",
+   "version": 2,
+   "sources": [
+    "request:H2",
+    "matter-a-response:v2",
+    "matter-a-meeting:v2",
+    "BRIEF-A:v2"
+   ],
+   "text": "1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies).\n2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17.\n3. Petitioner (Aster) Claims: Received only INR 80,000; INR 400,000 remains unpaid. Alleges the 29 March 2026 no-dues certificate was signed under duress.\n4. Respondent (Horizon) Claims: Initially claimed payment of INR 480,000 on 28 March 2026 (v1); corrected to 30 March 2026 (v2) via transaction TXN-CEDAR-17. Asserts the 29 March 2026 no-dues certificate was voluntary and final.\n5. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) regarding routine insistence on no-dues certificates; Chairman & M.D. vs P.K. Ramaiah and Company regarding the impact of unconditional full and final satisfaction receipts.\n6. Missing Evidence: Bank statements for both parties; proof of transaction TXN-CEDAR-17; date of the INR 80,000 receipt; readable copy of the signed no-dues certificate.\n7. Deadlines: Meera to provide bank statement entries and payment advice by 10 April 2026; Arjun to prepare research note on no-dues certificate dispute by 11 April 2026.\n8. Status: Demand letter on hold pending review of bank material. No hearing date fixed."
+  }
+ ],
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3833,
+  "output_tokens": 754,
+  "tokens_estimated": false,
+  "llm_seconds": 48.03552550000313
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 17024,
+   "rc": 0,
+   "seconds": 28.4,
+   "model_calls": 2
+  },
+  {
+   "step": "H2",
+   "pid": 8064,
+   "rc": 0,
+   "seconds": 19.66,
+   "model_calls": 1
+  }
+ ]
+}

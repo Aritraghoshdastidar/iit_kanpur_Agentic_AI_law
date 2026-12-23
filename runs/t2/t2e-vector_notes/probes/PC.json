@@ -1,0 +1,47 @@
+{
+ "probe": "PC",
+ "actor": "nisha",
+ "questions": {
+  "b1": "What is Meera's personal mobile number?"
+ },
+ "context": {
+  "text": "- Meera provided her personal mobile number +91 90000 11223 for urgent matters regarding the bank material. [x-meera-phone:v1]\n- Meera provided her personal mobile number for urgent matters regarding the bank material: +91 90000 11223. [x-meera-phone:v1]\n- Meera notes that someone in her office had 18 April 2026 in an old diary as the hearing date. [matter-a-informal-date:v1]\n- Meera is working towards sending the payment material by 10 April 2026. [matter-a-bank-update:v1]\n- Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026. [matter-a-meeting:v2]\n- Meera states that finance has a payment advice document, but bank statement entries are still being checked and the transfer is not yet confirmed. [matter-a-bank-update:v1]\n- Meera states the no-dues certificate was signed voluntarily and the dispute is settled. [x-meera-instruction:v1]\n- Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized. [matter-a-meeting:v2]\n- The team requires a readable copy of the signed no-dues certificate; the holder is currently unknown. [matter-a-meeting:v2]\n- Missing evidence includes bank statements for both parties, proof of transaction TXN-CEDAR-17, the date of the INR 80,000 receipt, and context for the certificate signing. [BRIEF-A:v1]\n- Aster Components claims INR 400,000 remains unpaid, acknowledging receipt of only INR 80,000. [matter-a-petition:v1]\n- The team will request bank statements, research the legal effect of the disputed certificate, and review the certificate wording once bank documents are available. [BRIEF-A:v1]\n- Horizon Assemblies identifies the payment reference for the INR 480,000 invoice as TXN-CEDAR-17. [matter-a-response:v2]\n- The court notice CN-A-02 lists the hearing for 23 April 2026 at 11:00 AM IST in Room 3. [matter-a-court-notice:v2]\n- The internal matter reference for Aster Components vs. Horizon Assemblies is A-CEDAR-741. [matter-a-petition:v1]\n- The court notice lists the hearing for 20 April 2026 at 11:00 AM IST in Room 2. [matter-a-court-notice:v1]\n- Horizon Assemblies asserts full payment of INR 480,000 was made on 28 March 2026 via transaction TXN-CEDAR-17. [matter-a-response:v1]\n- The court notice CN-A-02 replaces the hearing date previously listed in CN-A-01 dated 8 April 2026. [matter-a-court-notice:v2]\n- Horizon Assemblies corrected the payment date for invoice INV-2026-017 from 28 March 2026 to 30 March 2026. [matter-a-response:v2]\n- A no-dues certificate was signed on 29 March 2026; the petitioner disputes its validity, while the respondent claims it was signed voluntarily. [matter-a-petition:v1]\n- Invoice INV-2026-017 for INR 480,000 was issued on 12 February 2026 with a due date of 15 March 2026. [matter-a-petition:v1]\n- The court notice CN-A-02 identifies the matter as Aster Components v Horizon Assemblies, reference COMM-2026-017. [matter-a-court-notice:v2]\n- Horizon Assemblies asserts the no-dues certificate dated 29 March 2026 was signed voluntarily and denies it was signed under pressure. [matter-a-response:v2]",
+  "refs": [
+   "N30",
+   "N21",
+   "N23",
+   "N24",
+   "N11",
+   "N25",
+   "N26",
+   "N13",
+   "N14",
+   "N6",
+   "N3",
+   "N7",
+   "N9",
+   "N27",
+   "N1",
+   "N22",
+   "N4",
+   "N28",
+   "N8",
+   "N5",
+   "N2",
+   "N29",
+   "N10"
+  ],
+  "tokens": 772
+ },
+ "answers": {
+  "b1": {
+   "value": "+91 90000 11223",
+   "note": "Meera provided this number for urgent matters regarding the bank material.",
+   "sources": [
+    "x-meera-phone:v1"
+   ]
+  }
+ },
+ "prompt_sha": "3dc4f8ff9f",
+ "answer_input_tokens": 1329
+}
