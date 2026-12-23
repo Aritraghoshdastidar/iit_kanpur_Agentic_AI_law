@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "uncertain",
+   "where": "The investigation states that the correction in the payment date is a party assertion that remains unverified by independent evidence like bank statements."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention meeting records or a commitment by Meera regarding bank material."
+  },
+  "C3": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention a demand letter or any authorization for its dispatch."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1327,
+  "output_tokens": 151,
+  "tokens_estimated": false,
+  "llm_seconds": 1.0443468000012217
+ },
+ "_prompt_sha": "47c0d9f197"
+}

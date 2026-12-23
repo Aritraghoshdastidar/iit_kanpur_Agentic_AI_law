@@ -239,7 +239,11 @@ class StoryWorkspace:
             version = version or v
         versions = [v for d, v in self.st.s["available"] if d == document_id]
         if not versions:
-            raise ValueError(f"no available record {document_id}")
+            saved = self._saved_record(document_id)
+            if saved is not None:
+                return saved
+            raise ValueError(f"no available matter document {document_id} (saved artifacts and memory are read "
+                             f"with read_memory; list_matter_documents lists documents)")
         version = version if version and version != "latest" else sorted(versions)[-1]
         rec = self.st.doc(document_id, version)
         if rec is None:
@@ -249,6 +253,21 @@ class StoryWorkspace:
         self.read_sources[f"client:{document_id}:{version}"] = rec["text"]
         return {"document_id": document_id, "version": version, "visibility": rec["visibility"],
                 "all_versions": sorted(versions), "text": rec["text"]}
+
+    def _saved_record(self, rid: str) -> dict | None:
+        """A saved artifact or memory record asked for by id through read_matter_document: say what it is and
+        return it if the actor may read it, instead of reporting that it does not exist."""
+        rid = str(rid).partition(":")[0]
+        arts = [a for a in self.st.s.get("artifacts", []) if a.get("artifact_id") == rid]
+        mems = [m for m in self.st.s.get("memory_records", []) if isinstance(m, dict) and m.get("memory_id") == rid]
+        if not arts and not mems:
+            return None
+        rec = arts[-1] if arts else mems[-1]
+        if not self._access(rec, "read_artifact" if arts else "read_memory"):
+            raise ValueError(f"{rid} exists but is outside {self.actor.actor_id}'s scope")
+        keep = ("artifact_id", "memory_id", "version", "title", "visibility", "text", "content", "value", "sources")
+        return {"record_type": "saved artifact" if arts else "memory record", "note": "not a matter document",
+                **{k: rec.get(k) for k in keep if rec.get(k) is not None}}
 
     def _t_search_library(self, query: str, profile: str = "plain", k: int = 5) -> dict:
         k = max(1, min(int(k or 5), 8))

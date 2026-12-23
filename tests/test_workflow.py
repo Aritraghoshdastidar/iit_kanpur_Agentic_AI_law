@@ -157,3 +157,42 @@ def test_read_matter_document_accepts_citation_form(tmp_path):
     ws = WorkflowWorkspace(st, req, Engine(st), {"uid": "w", "event_id": "E05"}, mode="window")
     out = ws._t_read_matter_document("matter-a-court-notice:v1")
     assert out["document_id"] == "matter-a-court-notice" and out["version"] == "v1"
+
+
+def _window_ws(st, actor="dev"):
+    from vaidh.workflow.engine import Engine
+    from vaidh.workflow.workspace import WorkflowWorkspace
+    req = {"request_id": "window-E05", "actor_id": actor, "issued_at": st.controls.data["clock"], "text": ""}
+    return WorkflowWorkspace(st, req, Engine(st), {"uid": "w", "type": "window", "event_id": "E05",
+                                                   "documents": []}, mode="window")
+
+
+def test_read_matter_document_returns_saved_artifact_instead_of_saying_it_does_not_exist():
+    # t4e adaptive E05: read_matter_document("BRIEF-A:v2") answered "no available record BRIEF-A" and the model
+    # then dismissed BRIEF-A as non-existent
+    st = _seed_state()
+    out = _window_ws(st)._t_read_matter_document("BRIEF-A:v2")
+    assert out["record_type"] == "saved artifact" and out["artifact_id"] == "BRIEF-A"
+    with pytest.raises(ValueError, match="read_memory"):
+        _window_ws(st)._t_read_matter_document("NO-SUCH-ID")
+
+
+def test_window_gate_rejects_dismissal_that_denies_a_found_item_exists():
+    st = _seed_state()
+    ws = _window_ws(st)
+    ws.dependencies = [{"id": "BRIEF-A", "reason": "says the hearing is not known"}]
+    bad = ws.verify({"summary": "x", "no_action_reason": "The record BRIEF-A does not exist in the provided scope"}, {})
+    assert bad and "BRIEF-A exists" in bad[0]
+    assert ws.verify({"summary": "x", "no_action_reason": "BRIEF-A is already superseded"}, {}) == []
+
+
+def test_window_gate_rejects_claimed_effect_without_record():
+    st = _seed_state()
+    ws = _window_ws(st)
+    claim = {"summary": "AP-A-01 rests on the old notice. I have noted this change."}
+    assert any("note_change" in p for p in ws.verify(claim, {}))
+    assert any("cancel_proposal" in p for p in ws.verify({"summary": "I have cancelled P1."}, {}))
+    ws.finish(claim)                                       # still saved, but the false claim is flagged
+    assert st.s["replies"][-1]["unsupported_claims"]
+    ws._w_note_change(["AP-A-01"], "approval cites notice v1; v2 lists 23 April")
+    assert ws.verify(claim, {}) == []

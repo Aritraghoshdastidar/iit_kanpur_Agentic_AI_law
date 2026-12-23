@@ -78,7 +78,7 @@ def run(run_dir: Path, strategy: str, uid: str) -> int:
                 ws.dependencies = deps
                 llm = LLMClient(call_log=run_dir / "llm_calls.jsonl", max_calls=budget)
                 try:
-                    SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1 if deps else 0).run(ws)
+                    SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1).run(ws)
                     ws.record_unresolved_dependencies()
                 finally:
                     calls = llm.usage.model_calls

@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "not_addressed",
+   "where": "The investigation discusses the general legal principles of voluntary settlement and coercion but does not specifically analyze or mention the 'Boghara's voluntary-settlement illustration'."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the notion that financial pressure per se invalidates a settlement, noting that financial distress is not a per se ground for invalidation."
+  },
+  "C3": {
+   "decision": "accepted",
+   "where": "The investigation states that 'the party challenging the settlement must provide specific, detailed evidence of the coercive circumstances' and that 'the claimant must prove that the settlement was extracted through such coercive means'."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1256,
+  "output_tokens": 192,
+  "tokens_estimated": false,
+  "llm_seconds": 1.9987914000084857
+ },
+ "_prompt_sha": "47c0d9f197"
+}

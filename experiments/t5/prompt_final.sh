@@ -9,7 +9,7 @@ export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1 VAIDH_LLM_TIMEOUT=60   # d
 unset VAIDH_MAX_MODEL_CALLS
 O=../../results/t5/prompts; mkdir -p $O
 S=../../experiments/t5/stress
-for P in $ROLE.static.v1 $ROLE.manual.v1 $ROLE.auto.v1; do
+for P in ${PROMPT_VERSIONS:-$ROLE.static.v1 $ROLE.manual.v1 $ROLE.auto.v1}; do
   VAIDH_PROMPT_OVERRIDE="$ROLE=$P" python check.py --cases $S/cases.json --expected $S/expected.json \
     --repeat 3 --output $O/$TAG-$P.json --agent python ../../$AG
 done

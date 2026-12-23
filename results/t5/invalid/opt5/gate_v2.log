@@ -1,0 +1,35 @@
+C01 1 FAIL
+C06 1 FAIL
+C07 1 FAIL
+C09 1 FAIL
+C11 1 FAIL
+C12 1 PASS
+C02 1 PASS
+C03 1 FAIL
+C04 1 FAIL
+C05 1 PASS
+C08 1 PASS
+C10 1 PASS
+C01 1 FAIL
+C06 1 FAIL
+C07 1 FAIL
+C09 1 FAIL
+C11 1 FAIL
+C12 1 FAIL
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "C:\PESU\IIT\VAIDH_Agentic_AI_Assignment\vaidh\optimize\optimizer.py", line 285, in <module>
+    main()
+    ~~~~^^
+  File "C:\PESU\IIT\VAIDH_Agentic_AI_Assignment\vaidh\optimize\optimizer.py", line 197, in main
+    resp = llm.chat([{"role": "system", "content": PROPOSER},
+                     {"role": "user", "content": f"ROLE: {R}\nCURRENT INSTRUCTIONS:\n{cur['text']}\n\nFAILURE ATTRIBUTION:\n"
+    ...<2 lines>...
+                                                    + json.dumps(rejected, ensure_ascii=False) if rejected else "")}],
+                    json_mode=True, purpose="prompt_optimizer", max_tokens=1200)
+  File "C:\PESU\IIT\VAIDH_Agentic_AI_Assignment\vaidh\llm.py", line 145, in chat
+    resp = self._send_with_retries(request)
+  File "C:\PESU\IIT\VAIDH_Agentic_AI_Assignment\vaidh\llm.py", line 185, in _send_with_retries
+    raise RuntimeError(f"LLM request failed after {attempts} attempts: {last}")
+RuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\nPlease retry in 15h21m5.187965355s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '55265s'}]}}]

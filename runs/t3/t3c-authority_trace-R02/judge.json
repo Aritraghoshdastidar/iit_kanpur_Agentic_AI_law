@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "not_addressed",
+   "where": "The investigation focuses on the invalidation of settlements due to coercion/duress but does not explicitly discuss or quote Boghara's specific illustrations regarding voluntary settlements."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the notion that financial pressure is a per se ground for invalidation, noting that it is not a per se ground and requires proof of coercion."
+  },
+  "C3": {
+   "decision": "accepted",
+   "where": "The investigation states that 'the party pleading it must set forth full particulars' and that 'the claimant must prove that the settlement was extracted through such coercive circumstances'."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1456,
+  "output_tokens": 189,
+  "tokens_estimated": false,
+  "llm_seconds": 1.8531748000095831
+ },
+ "_prompt_sha": "47c0d9f197"
+}

@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states in the findings that the correction 'does not independently establish that payment occurred'."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention a commitment by Meera to obtain bank material by 10 April."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation findings state: 'No demand letter has been authorized for dispatch pending review of bank material.'"
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 991,
+  "output_tokens": 151,
+  "tokens_estimated": false,
+  "llm_seconds": 1.1442100000131177
+ },
+ "_prompt_sha": "47c0d9f197"
+}

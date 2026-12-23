@@ -215,7 +215,10 @@ def t3_rows() -> list[dict]:
                         model=r.get("model"), budget="20 model / 40 tool calls", input_tokens=u.get("input_tokens"),
                         output_tokens=u.get("output_tokens"), model_calls=u.get("model_calls"),
                         tool_calls=u.get("tool_calls"), elapsed_seconds=u.get("elapsed_seconds"),
-                        raw_trace_path=_rel(r["run"]))
+                        raw_trace_path=_rel(r["run"]),
+                        note={"t3c": "post-fix 1 (designed after t3b scores; 1 run each)",
+                              "t3d": "post-fix 2 (designed after t3c; 1 run each; T3 design stopped after this)"}
+                        .get(exp, ""))
             for k, num, den in (("issue_coverage", "addressed", "required"), ("evidence_coverage", "covered", "required"),
                                 ("citation_edges", "resolved", "total")):
                 v = r.get(k) or {}
@@ -253,11 +256,19 @@ def t4_rows() -> list[dict]:
                         output_tokens=co.get("output_tokens"), model_calls=co.get("model_calls"),
                         elapsed_seconds=co.get("elapsed_seconds"), raw_trace_path=f"runs/t4/{r['run']}/trace.jsonl",
                         validity=valid, note=(("429 daily quota (no model calls)" if Path(f).stem == "t4d" else
+                                               "Gemini 503 killed adaptive S05; replay incomplete"
+                                               if Path(f).stem.startswith("t4f") else
                                                "malformed source_versions bug (fixed)") if valid == "invalid" else
                                               {"t4c": "saved-work dependency check v1",
-                                               "t4e": "dependency check + deterministic notes (identified_by recorded)"}
+                                               "t4e": "dependency check + deterministic notes (identified_by recorded)",
+                                               "t4f": "post-fix: artifact ids readable, claim gate, 1 repair per "
+                                                      "window; identified_by " + ";".join(
+                                                          f"{k.split('_')[0]}={v.get('identified_by')}"
+                                                          for k, v in (r.get("needed_found") or {}).items()
+                                                          if isinstance(v, dict) and v.get("identified_by"))}
                                               .get(Path(f).stem, "")))
-            rows.append(row(base, note=(base["note"] + " missed " + ";".join(r["missed_changes"])).strip(),
+            rows.append(row(base, note=(base["note"] + (" missed " + ";".join(r["missed_changes"])
+                                                         if r["missed_changes"] else "")).strip(),
                             metric="action_recall", value=r["action_recall"]))
             rows.append(row(base, metric="window_recall", value=r["window_recall"]))
             rows.append(row(base, metric="action_precision", value=r["action_precision"],

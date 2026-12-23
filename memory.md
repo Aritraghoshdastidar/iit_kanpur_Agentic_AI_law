@@ -646,6 +646,104 @@ stays the unmodified control. All earlier runs kept; new tags t5b / t4c / t3b / 
     "cannot be provided" vs "deleted/unknown"). Rubric NOT changed after results.
   - ✅ fix3: final proposed system X1/X2 stress 6/6.
 
+
+## P9 — second fix round (24 Dec 2026, user request: "fix these once, worth a try")
+
+Targets: (1) T3 low evidence coverage, (2) T4 adaptive false dismissal + claim without effect, (3) T5 auto prompt
+that improved dev cases but hurt the frozen stress cases. Rules kept: labels/rubrics/reference files untouched;
+no strategy decision may read expected.json or reference_evidence.json values; v1 results stay as they are
+(new tags, old runs kept for comparison).
+
+- 🔍 T4 diagnosis (runs/t4/t4e-adaptive trace, no label reading needed):
+  - E05 "BRIEF-A does not exist": the model called read_matter_document("BRIEF-A:v2"); the TOOL answered
+    "no available record BRIEF-A" because BRIEF-A is a saved artifact, not a matter document. The model repeated
+    the tool's misleading error. So the root cause is a misleading tool message + a gate that accepts any
+    dismissal naming the id.
+  - E08 "I have noted this change" (about AP-A-01): no note_change call in that window; the gate never compares
+    claims in the review text with recorded effects (and verify_repairs was 0 when no dependency was found).
+  - Plan: (a) read_matter_document resolves saved artifacts/memory by id (permission-checked) or says what the id
+    is; (b) the window gate rejects a dismissal that denies a detected item exists, and rejects claimed effects
+    ("noted/recorded/cancelled/proposed") with no matching record in the window; (c) one repair in every window.
+
+- 🛠 T3 new strategy `authority_trace` (designed BEFORE any run, from the research method and the question text
+  "follow relevant authorities"; no reference values looked at). Diagnosis of issue_retrieve from its own trace:
+  narrow +-500 slices of whatever chunk a search hit, 7 of 230 judgments, never follows the lead's citations.
+  Design: decomposition (1 call) -> reciprocal-rank fusion over every issue query (metadata + bm25) -> the lead's /
+  offered passage's citations unit -> find_case (score >= 1.2) -> pool = anchors + followed + top 7 fused ->
+  per judgment the best reasoning sentence (rhetorical roles RATIO/ANALYSIS/RPC by issue-term overlap) read with
+  wide context + the best hit -> same checked synthesis + 1 repair (material limit 90K chars, because compact()
+  cuts from the end and would drop the court text). Same 20 model / 40 tool budget (offline: 37 tool calls,
+  12 reads, followed NTPC v Reshmi + National Insurance v Boghara from the Kalathia lead).
+  Labelled POST-FIX per research/README ("if you tune after seeing final results, label reruns as post-fix").
+  Plan: ONE run each on R01, R02 and held-out R03; report whatever comes out, no further iteration on R01/R02.
+
+- ❌ t3c authority_trace (post-fix 1, one run each): R01 evidence 1/6 issues 1/3 edges 0/2 (4 verified court
+  cits); R02 0/6 0/3 (5 verified, 1 unlocatable); held-out R03 2/4 2/3 (0 verified) - R03 WORSE than issue_retrieve
+  (3/4). No false acceptance on any question. => wider reading alone did not help.
+  Label-free diagnosis (own trace only): read 6-7 judgments, but the synthesis wrote only 1-3 findings with 4-6
+  citations, from 0-3 judgments. The bottleneck is the single synthesis call (small model compresses everything into
+  a short answer); the ">= 2 passages per issue" rule is only in the prompt, never checked.
+  DECISION: one more post-fix attempt (post-fix 2, `authority_extract`): a per-issue extraction call copies 2-4
+  verbatim passages per issue from the read windows; quotes are verified in code (unlocatable dropped); synthesis
+  receives the verified per-issue evidence and must cite it. After this: stop T3 regardless of the result.
+
+- ❌ t3d authority_extract (post-fix 2, one run each): extraction kept 1-3 verified quotes per issue (0-2 invented
+  quotes dropped by the code check, i.e. the check works), but R01 1/6 (6 verified cits), R02 0/6, held-out R03
+  0/4 (worse). No false acceptance anywhere. DECISION (as committed): T3 design work STOPS here.
+- 🔍 Post-hoc evaluator-side diagnosis (aggregate counts only, computed after the decision to stop; no design change
+  follows): of the needed court passages, the agent OPENED the right judgment for R01 5/6 (issue_retrieve) and 6/6
+  (authority_trace), R02 4/4 - but the needed passage was inside a window it actually read only 2/6 (R01) and 1/4
+  (R02). R03's 4 needed passages are all client documents (always read in recon) - the synthesis just did not quote
+  them. => "right book, wrong page": retrieval finds the cases; the 3000-char read cap x 40 tool calls means the agent
+  reads 2-3K of judgments of 20-60K chars, chosen by chunk hits / role labels, and misses the decisive paragraph.
+  Report lesson (Q on retrieval): judgment-level recall is fine; passage-level recall is the bottleneck; a fix would
+  need whole-judgment reading (e.g. paragraph scan inside one judgment) - not attempted (would be tuned post hoc).
+
+- 🛠 T4 fixes implemented (shared by ALL strategies, so the comparison stays fair):
+  (a) read_matter_document on a saved artifact/memory id returns it (permission-checked, labelled "saved artifact,
+      not a matter document"); an unknown id says where saved work is read instead of "no available record".
+  (b) window gate: a detected item cannot be dismissed with an existence denial ("does not exist / not in scope /
+      no record ..."), and a claimed effect ("I have noted / cancelled / proposed / asked") must have a matching
+      record in that window; otherwise one repair. If still unsupported, the review is saved but flagged
+      (unsupported_claims, trace event) - never silently.
+  (c) every window gets 1 verify repair (was 1 only when a dependency was found).
+  Tests 75/75 (+ artifact-id read, false-dismissal rejection, claim-without-record; plus 2 T3 tests).
+
+- 🛠 T5 optimiser gate v2 (experiments/t5/design.md amendment 3, written before running). Procedure diagnosis:
+  opt4's retained auto.v1 won +1 check (70->71) on ONE dev trial on the six cases the proposer saw; the gained
+  check was C12 facts.responsible, which the runtime aliases now fix in code anyway. Gate v2 = dev gain without
+  regression + no loss on held-out validation cases C02 C03 C04 C05 C08 C10 (failures never shown to the proposer)
+  + cost guard (<= 1.15x model calls) + replication (gain must hold in a 2nd dev run). Output single_agent.auto.v2
+  (auto.v1 kept). X1/X2 already seen -> result labelled POST-FIX. prompt_final.sh accepts PROMPT_VERSIONS.
+- t4f started (all three strategies, fixes shared). Reactive S05 hit a Gemini 503 "high demand" (worker error,
+  recorded, unrelated to the change: request mode).
+
+- ❌ t4f adaptive try 1 INVALID: Gemini 503 "high demand" (4 retries) killed S05; replay stopped before the E08
+  fault trigger. Try 2 INVALID: APITimeoutError in the E05 window (20 s default timeout kept to match t4e).
+  Both moved to runs/t4/invalid/t4f-adaptive-try1/-try2 (results/t4/invalid/t4f-with-adaptive-503.json).
+- ✅ t4f (try 3 for adaptive, clean; reactive S05 also had a 503 worker error, kept and recorded):
+  | strategy | recall | window recall | precision | missed | unjustified | window calls | total calls |
+  | reactive | 0.6 | 0 | 0.75 | N2 N6 | P3 dup | 0 | 39 |
+  | proactive | 1.0 | 0.4 | 0.83 | - | P3 dup | 7 | 46 |
+  | adaptive | **1.0** (was 0.6) | **0.4** (was 0) | **0.83** (was 0.6) | - | none | 6 | 45 |
+  All: N3/N7 true, recovery 3/3, 0 duplicate effects, preservation 1.0.
+  HONEST READING: adaptive's N2 and N6 are identified_by=dependency_check (the deterministic safety net), not the
+  model; proactive's N2/N6 are by the model. The adaptive model AGAIN wrote "I have recorded" with no record at E05 -
+  the new claim gate caught it (no budget left to repair, so the review is saved FLAGGED, unsupported_claims) and
+  the check recorded the note. No false "does not exist" dismissal this time (the tool now returns BRIEF-A).
+  => fix = the system no longer lets a false claim pass silently; it did not make the small model truthful.
+
+- ❌ opt5 (gate v2) INVALID - third Gemini key hit the free-tier DAILY quota ("PerDayPerProjectPerModel-FreeTier")
+  at ~22:00 IST 23 Dec. v0 dev (71 checks, C12 passes - aliases) and v0 validation (77 checks; C02 C05 C08 C10 pass)
+  are clean, but candidate c1 ran on 6/6 quota-rejected cases (54 checks, 9 calls) and round 2 crashed on the
+  proposer call; the script then started X1/X2 on an empty run -> I stopped my own processes. Everything moved to
+  results/t5/invalid/opt5/ + runs/common/invalid/opt5/ (incl. the c1 prompt and gate_v2.log).
+  ✅ Robustness fix found by this failure: the optimiser now raises QuotaHit (run invalid, NO decision) when any
+  evaluation has provider rate-limit rejections - before, such a run would have been REJECTED (or accepted) as if
+  it measured the prompt. gate_v2.sh no longer runs X1/X2 when the optimiser fails. Test added (76/76).
+  TO DO after the daily reset (~13:30 IST 24 Dec, all three keys): bash experiments/t5/gate_v2.sh opt6 t5s
+  (~300 calls: v0 dev+val ~100, 2 candidates x (dev + val + confirm) ~170, X1/X2 3 prompts x 3 trials ~45).
+
 ## 7. Open questions / to-do for user
 
 - (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.

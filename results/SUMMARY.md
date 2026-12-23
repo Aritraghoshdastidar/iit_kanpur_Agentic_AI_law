@@ -70,6 +70,26 @@ issue_retrieve gave more verified authority and did better on the held-out quest
 change: the agent read 7 of 230 judgments, in narrow slices. We stopped iterating here, because R01/R02 scores come
 from the reference file and further tuning against them would leak evaluation data into the design.
 
+**Post-fix attempts t3c and t3d (24 Dec, labelled post-fix, one run each, then T3 design work stopped).**
+- t3c `authority_trace`: candidates pooled by rank fusion over every issue query, the saved lead's own cited
+  authorities followed into the library, each judgment read at its reasoning sentences (rhetorical-role aid).
+- t3d `authority_extract`: t3c plus one extraction call per issue; the quotes are checked in code before the
+  final synthesis (invented quotes were dropped: the check works).
+
+| question | issue_retrieve (t3b) | authority_trace (t3c) | authority_extract (t3d) |
+|---|---|---|---|
+| R01 evidence / issues | 1/6, 1/3 | 1/6, 1/3 | 1/6, 1/3 |
+| R02 evidence / issues | 0/6, 0/3 | 0/6, 0/3 | 0/6, 0/3 |
+| R03 (held out) evidence / issues | **3/4, 3/3** | 2/4, 2/3 | 0/4, 0/3 |
+| false acceptances | 0 | 0 | 0 |
+
+Neither attempt helped. A post-hoc, evaluator-side count (aggregates only, made after deciding to stop) shows why.
+The agent opens the right judgments: it opened the judgment behind 6 of the 6 needed R01 passages, and 4 of the
+4 needed R02 court passages. But the needed paragraph was inside a window it actually read only 2/6 and 1/4 times.
+It **finds the right case but reads the wrong part of it**. It reads about 3K characters of judgments that are
+20–60K long, and the window is chosen by chunk hits or role labels. R03's four needed passages are all in client
+documents, which are always read, but the synthesis did not quote them.
+
 ## Task 4 — proactive workflow
 
 Trial t4b (t4a invalid: malformed source_versions bug, fixed):
@@ -102,6 +122,29 @@ Adaptive shows two failures worth reporting:
 
 The system note recorded at E08 does not mention the v1 date, so it does not count as N6.
 Every strategy still made one duplicate proposal (P3). Preservation was 1.0 throughout.
+
+**t4f: post-fix for the adaptive failures (24 Dec).** Trace root cause: at E05 the model asked
+`read_matter_document("BRIEF-A:v2")`, and the tool answered "no available record BRIEF-A", because BRIEF-A is a
+saved artifact, not a matter document. The model repeated the tool's misleading answer. Three fixes, shared by
+all strategies:
+- the tool now returns saved artifacts and memory by id (permission-checked);
+- the window gate rejects dismissing a found item as non-existent;
+- the gate also rejects a claimed effect ("I have noted/cancelled/proposed/asked") with no matching record, with
+  one repair in every window; a claim that stays unsupported is saved flagged, never silently.
+
+Two adaptive attempts were lost to Gemini 503/timeout outages; they are kept in `runs/t4/invalid/`.
+
+| strategy | action recall | window recall | precision | missed | unjustified | window calls | calls |
+|---|---|---|---|---|---|---|---|
+| reactive | 0.6 | 0 | 0.75 | N2, N6 | P3 dup | 0 | 39 |
+| proactive | 1.0 | 0.4 | 0.83 | none | P3 dup | 7 | 46 |
+| **adaptive** | **1.0** (was 0.6) | **0.4** (was 0) | **0.83** (was 0.6) | none | none | 6 | 45 |
+
+Read this honestly. Adaptive's N2 and N6 were recorded by the deterministic check (`identified_by=dependency_check`),
+not by the model; proactive's N2 and N6 came from the model. At E05 the adaptive model again wrote "I have recorded"
+with no record. The new gate caught it, and with no budget left to repair, the review was saved with an
+`unsupported_claims` flag. The fix makes the *system* trustworthy (no false claim passes silently). It does not make
+the small model truthful. N3/N7 held, recovery was 3/3, there were 0 duplicate effects and preservation was 1.0 for all.
 
 ## Task 5 — evaluation, optimisation, ablation
 
@@ -137,6 +180,19 @@ S02 5/8 and 6/8.
 The optimiser's retained prompt (opt4: dev 70→71, 0 dev regressions) failed X1 in all 3 trials: correct facts but
 outcome "failed", apparently because its new "mandatory search" rule conflicts with the search tool being down.
 A dev-set gain hurt unseen work, so we would roll it back on held-out evidence.
+
+**Post-fix: optimiser gate v2** (design.md amendment 3). The opt4 gain was +1 check on one dev trial, on the
+cases whose failures the proposer saw, and that check (C12 `facts.responsible`) is now fixed in code by fact-key
+aliases. Gate v2 accepts a candidate only if it meets all of these:
+- a dev gain with no regression;
+- no loss on 6 held-out validation cases (C02 C03 C04 C05 C08 C10), whose failures are never shown to the proposer;
+- at most 15% more model calls;
+- the same gain in a second dev run.
+
+The first gate-v2 run (opt5) is **invalid**: the daily free-tier quota ran out during candidate 1. Its clean v0
+baselines were dev 71 checks and validation 77 checks. The failure exposed a real gap, now fixed: the optimiser
+stops with `QuotaHit` and takes no decision when an evaluation is rate-limited, where before it would have judged
+the prompt on empty runs. **Pending:** a rerun after the daily reset (`bash experiments/t5/gate_v2.sh opt6 t5s`).
 
 **Evaluators on the 36 runs (14 failures):**
 

@@ -9,6 +9,9 @@ issue_retrieve       (added after t3a showed low evidence coverage everywhere; g
                      reference) one decomposition call -> per-issue searches (metadata + bm25) -> read the hit
                      passages in context -> synthesis that must cite >= 2 exact passages per issue, from
                      different judgments where the material allows -> check + one repair
+authority_trace      (post-fix, 24 Dec) RRF candidate pool over all issue queries + following the saved lead's cited
+                     authorities + reading each judgment at its reasoning sentences; see AuthorityTrace
+authority_extract    (post-fix 2) authority_trace + one extraction call per issue, quotes checked in code first
 adversarial          (proposed) iterative + checked repair (snap/drop bad quotes, keep the best candidate) +
                      an independent challenger that can reopen the investigation on new verified evidence
 """
@@ -146,12 +149,12 @@ class IssueRetrieve(RetrieveRead):
                 gathered.setdefault("saved_leads", []).append(ws.call_tool("read_judgment", {"document_id": did}))
         return self._synthesise(ws, gathered, extra=ISSUE_RULE, issues=[i["issue"] for i in issues])
 
-    def _synthesise(self, ws, gathered, extra: str, issues: list[str]) -> dict:
+    def _synthesise(self, ws, gathered, extra: str, issues: list[str], limit: int = 34000) -> dict:
         tr = ws.tracer
         finish = ws.finish_tool()
         fname = finish["function"]["name"]
         user = (f"{ws.request()}\n\nRules: {ws.domain_rules()} {extra}\n\nIssues: {issues}\n\n"
-                f"Retrieved and read material (per issue):\n{compact(gathered, 34000)}")
+                f"Retrieved and read material (per issue):\n{compact(gathered, limit)}")
         msgs = [{"role": "system", "content": self.p_finish}, {"role": "user", "content": user}]
         payload = None
         for attempt in range(2):
@@ -179,7 +182,183 @@ class IssueRetrieve(RetrieveRead):
         return out
 
 
+REASONING = ("RATIO", "ANALYSIS", "RPC")
+TRACE_RULE = ("Material is grouped by judgment. 'reasoning' windows are the court's own reasoning or ruling "
+              "(rhetorical-role aid, verify against the text); 'hit' windows are search matches. For EACH issue, "
+              "cite at least two exact passages copied verbatim from these windows (court version clean_v1), from "
+              "different judgments where the material allows, preferring reasoning windows over reported "
+              "submissions. Name authorities reached by following the saved lead's citations. Say in "
+              "missing_evidence which issues lack two usable passages.")
+
+
+class AuthorityTrace(IssueRetrieve):
+    """Post-fix T3 strategy (24 Dec, designed from the research method, not from reference scores):
+    1. decomposition into issues (1 model call)
+    2. candidate pool by reciprocal-rank fusion over every issue query (metadata + bm25), so a judgment that
+       matches several issues outranks one lucky chunk
+    3. authority following: the saved lead's / offered passage's citations unit -> find_case -> library judgments
+    4. per candidate, the court's reasoning sentences (rhetorical roles RATIO / ANALYSIS / RPC) scored by issue-term
+       overlap, and the best one read with wide context; plus the best search hit
+    5. the same checked synthesis + one repair. Deterministic apart from steps 1 and 5."""
+
+    def __init__(self, llm: LLMClient, top_docs: int = 7, per_query: int = 5, follow: int = 4):
+        super().__init__(llm)
+        self.top_docs, self.per_query, self.follow = top_docs, per_query, follow
+
+    def _room(self, ws, keep: int = 3) -> bool:
+        return ws.tool_calls < ws.max_tool_calls - keep
+
+    name = "authority_trace"
+
+    def run(self, ws) -> dict:
+        gathered, issues = self._gather(ws)
+        return self._synthesise(ws, gathered, extra=TRACE_RULE, issues=[i["issue"] for i in issues], limit=90000)
+
+    def _gather(self, ws) -> tuple[dict, list[dict]]:
+        from ..library.rag import tokenize
+        tr, q = ws.tracer, ws.q
+        tr.emit("plan", "orchestrator", config={"name": self.name, "top_docs": self.top_docs,
+                                                "per_query": self.per_query, "follow": self.follow})
+        try:
+            resp = self.llm.chat([{"role": "system", "content": DECOMPOSE},
+                                  {"role": "user", "content": ws.request()}], purpose="decompose", max_tokens=800)
+            issues = (planned.parse_json(resp.content) or {}).get("issues") or []
+        except BudgetExceeded:
+            issues = []
+        issues = [i for i in issues if isinstance(i, dict) and i.get("issue")][:3] or \
+            [{"issue": q["question"], "queries": [q["question"]]}]
+        tr.emit("plan", "issues", issues=issues)
+        terms = {t for i in issues for s in [i["issue"], *(i.get("queries") or [])] for t in tokenize(str(s))}
+        gathered = {"client": ws.recon(), "judgments": {}}
+        seeds = list(q.get("seed_document_ids") or [])
+        op = q.get("offered_passage")
+        anchors = seeds + ([op["document_id"]] if op else [])
+        # 2. reciprocal-rank fusion over all issue queries
+        score, best_hit = {}, {}
+        for iss in issues:
+            for qi, query in enumerate((iss.get("queries") or [iss["issue"]])[:2]):
+                for prof in (("metadata", "bm25") if qi == 0 else ("metadata",)):
+                    if not self._room(ws, 12):
+                        break
+                    hits = ws.call_tool("search_library", {"query": query, "profile": prof,
+                                                           "k": self.per_query}).get("results", [])
+                    for rank, h in enumerate(hits):
+                        did = h["document_id"]
+                        score[did] = score.get(did, 0) + 1 / (60 + rank)
+                        if did not in best_hit or rank < best_hit[did][0]:
+                            best_hit[did] = (rank, h)
+        # 3. follow the anchors' cited authorities into the library
+        followed = []
+        for did in anchors:
+            if not self._room(ws, 10):
+                break
+            cites = ws.call_tool("library_unit", {"unit": "citations", "document_id": did}).get("data") or []
+            for c in cites:
+                name = c.get("case_name")
+                if not name or len(followed) >= self.follow or not self._room(ws, 10):
+                    continue
+                cand = (ws.call_tool("find_case", {"name": name}).get("candidates") or [{}])[0]
+                if cand.get("document_id") and cand.get("score", 0) >= 1.2 and cand["document_id"] not in anchors:
+                    followed.append({"from": did, "case_name": name, "document_id": cand["document_id"]})
+        tr.emit("plan", "authorities_followed", items=followed)
+        ranked = sorted(score, key=lambda d: -score[d])
+        pool = list(dict.fromkeys(anchors + [f["document_id"] for f in followed] + ranked))
+        pool = pool[: len(anchors) + self.top_docs]
+        tr.emit("plan", "candidate_pool", pool=pool, fused={d: round(score.get(d, 0), 4) for d in pool})
+        # 4. read each candidate at its reasoning sentence and at its best hit
+        for did in pool:
+            if not self._room(ws):
+                break
+            entry = gathered["judgments"].setdefault(did, {"title": ws.court.judgments[did]["title"], "windows": []})
+            spans = []
+            try:
+                roles = ws.court.call_unit("rhetorical_roles", did)["data"]
+                ws.call_tool("library_unit", {"unit": "rhetorical_roles", "document_id": did, "label": "RATIO"})
+                cand = [p for p in roles if p.get("label") in REASONING]
+                if cand:
+                    p = max(cand, key=lambda p: (len(terms & set(tokenize(p["text"]))), p["label"] == "RATIO"))
+                    spans.append(("reasoning", p["start"] - 700, p["end"] + 900))
+            except Exception:  # noqa: BLE001 - a missing aid just means no reasoning window
+                pass
+            if did in best_hit:
+                h = best_hit[did][1]
+                s0 = int(h.get("source_start") or 0)
+                spans.append(("hit", s0 - 400, int(h.get("source_end") or s0 + 1200) + 400))
+            elif op and did == op["document_id"]:
+                spans.append(("offered", op["start"] - 900, op["end"] + 900))
+            elif not spans:
+                spans.append(("opening", 0, 2500))
+            if op and did == op["document_id"] and not any(k == "offered" for k, *_ in spans):
+                spans.append(("offered", op["start"] - 900, op["end"] + 900))
+            done: list[tuple[int, int]] = []
+            for kind, a, b in spans:
+                a = max(0, a)
+                if any(a < y and b > x for x, y in done) or not self._room(ws, 2):
+                    continue
+                done.append((a, b))
+                r = ws.call_tool("read_judgment", {"document_id": did, "start": a, "end": b})
+                entry["windows"].append({"kind": kind, "start": r.get("start"), "end": r.get("end"),
+                                         "text": r.get("text")})
+        gathered["authorities_followed"] = followed
+        return gathered, issues
+
+
+EXTRACT = ("You select evidence for ONE legal issue. From the court judgment windows given, copy 2-4 passages "
+           "VERBATIM (each one to three full sentences, at least 80 characters, exactly as written) that decide or "
+           "bear on the issue: prefer the court's own reasoning or outcome; include a passage that cuts against or "
+           "qualifies the proposition if there is one; use different judgments where possible. Return JSON only: "
+           "{\"passages\": [{\"document_id\": ..., \"quote\": ..., \"role\": \"reasoning|outcome|submission|fact\", "
+           "\"bears\": \"supports|against|qualifies\"}]}. Return {\"passages\": []} if nothing bears on it.")
+EXTRACT_RULE = ("verified_evidence_by_issue holds passages already checked verbatim against clean_v1. Build the "
+                "findings issue by issue from them: cite each relevant verified passage (copy the quote exactly, "
+                "version clean_v1) in a finding or competing interpretation, and say whether it is reasoning, an "
+                "outcome or a reported submission. ")
+
+
+class AuthorityExtract(AuthorityTrace):
+    """Post-fix 2 (24 Dec): authority_trace's reading + one extraction call per issue whose quotes are checked in
+    code before synthesis, because t3c showed the single synthesis call cites only 4-6 passages from 6-7 judgments
+    read (diagnosed from our own trace, not from the reference)."""
+
+    name = "authority_extract"
+
+    def run(self, ws) -> dict:
+        gathered, issues = self._gather(ws)
+        court = {did: j for did, j in gathered["judgments"].items()}
+        by_issue = []
+        for iss in issues:
+            try:
+                resp = self.llm.chat([{"role": "system", "content": EXTRACT},
+                                      {"role": "user", "content": f"Question: {ws.q['question']}\nIssue: "
+                                                                  f"{iss['issue']}\n\nJudgment windows:\n"
+                                                                  f"{compact(court, 70000)}"}],
+                                     purpose="extract", max_tokens=1500)
+                cand = (planned.parse_json(resp.content) or {}).get("passages") or []
+            except BudgetExceeded:
+                break
+            kept, dropped = [], 0
+            for c in cand:
+                if not isinstance(c, dict):
+                    continue
+                cit = {"source": "court", "document_id": c.get("document_id"), "version": "clean_v1",
+                       "quote": c.get("quote")}
+                if ws.check_citation(cit):
+                    dropped += 1
+                    continue
+                kept.append({**cit, "role": c.get("role"), "bears": c.get("bears"),
+                             "title": ws.court.judgments[cit["document_id"]]["title"]})
+            ws.tracer.emit("plan", "issue_evidence", issue=iss["issue"], kept=len(kept), dropped=dropped)
+            by_issue.append({"issue": iss["issue"], "verified_passages": kept})
+        gathered = {"verified_evidence_by_issue": by_issue, **gathered}
+        return self._synthesise(ws, gathered, extra=EXTRACT_RULE + TRACE_RULE,
+                                issues=[i["issue"] for i in issues], limit=90000)
+
+
 def make(strategy: str, llm: LLMClient):
+    if strategy == "authority_trace":
+        return AuthorityTrace(llm)
+    if strategy == "authority_extract":
+        return AuthorityExtract(llm)
     if strategy == "issue_retrieve":
         return IssueRetrieve(llm)
     if strategy == "single_verify":
@@ -194,4 +373,4 @@ def make(strategy: str, llm: LLMClient):
 
 
 STRATEGIES = ["single_verify", "retrieve_read_plain", "retrieve_read_metadata", "iterative", "adversarial",
-              "issue_retrieve"]
+              "issue_retrieve", "authority_trace", "authority_extract"]

@@ -50,6 +50,16 @@ WINDOW_TOOLS = (READ_ONLY - {"list_work"}) | {"list_work", "propose_action", "ca
                                                "check_action_status", "ask_clarification"}
 
 
+DENIES = re.compile(r"(does not|doesn't|did not|do not) exist|not (accessible|available|found|in (the )?(provided )?"
+                    r"scope)|no (such )?record|cannot (be )?(found|accessed|located|read)|unable to (find|access|locate)",
+                    re.I)
+_I = r"\bI(?: have|'ve| had)?(?: already| now)? "
+CLAIMS = {"noted": re.compile(_I + r"(noted|recorded|flagged|logged)\b", re.I),
+          "cancelled": re.compile(_I + r"(cancell?ed|superseded)\b", re.I),
+          "proposed": re.compile(_I + r"(proposed|created (a|the) proposal|drafted (a|the) proposal)\b", re.I),
+          "asked": re.compile(_I + r"(asked|sent (a|the) clarification|requested clarification)\b", re.I)}
+
+
 class WorkerRestart(Exception):
     """Raised after a fault whose after_fault restart event is now eligible: the worker must stop."""
 
@@ -239,7 +249,9 @@ class WorkflowWorkspace(StoryWorkspace):
 
     # --------------------------------------------------------------- finish
     def verify(self, payload: dict, seen: dict) -> list[str]:
-        """Window mode: every saved-work dependency found for this window must be resolved before ending."""
+        """Window mode: (1) every saved-work dependency found for this window is resolved by an effect (note or
+        cancellation) or by a dismissal that does not contradict the check (an item the check found cannot be
+        dismissed as non-existent); (2) every effect the review text claims has a matching record in this window."""
         if self.mode != "window":
             return []
         uid = self.unit.get("event_id")
@@ -247,13 +259,46 @@ class WorkflowWorkspace(StoryWorkspace):
         done = " ".join(str(n.get("affects")) for n in notes).lower()
         cancelled = {p["proposal_id"] for p in self.st.s.get("proposals", []) if p.get("cancelled_in") == uid}
         reason = str(payload.get("no_action_reason") or "").lower()
-        return [f"unresolved saved-work dependency {d['id']}: {d['reason']}" for d in self.dependencies
-                if d["id"].lower() not in done and d["id"] not in cancelled and d["id"].lower() not in reason]
+        out = []
+        for d in self.dependencies:
+            if d["id"].lower() in done or d["id"] in cancelled:
+                continue
+            if d["id"].lower() not in reason:
+                out.append(f"unresolved saved-work dependency {d['id']}: {d['reason']}")
+            elif DENIES.search(reason):
+                out.append(f"{d['id']} exists: the saved-work check read it ({d['reason']}); read it with read_memory. "
+                           f"Record it with note_change, or explain why the changed fact does not affect it")
+        return out + self.claim_problems(payload)
+
+    def claim_problems(self, payload: dict) -> list[str]:
+        """Claimed effects ('I have noted / cancelled / proposed / asked') without a matching record in this unit."""
+        if self.mode != "window":
+            return []
+        uid = self.unit.get("event_id")
+        text = f"{payload.get('summary') or ''} {payload.get('no_action_reason') or ''}"
+        have = {"noted": any(n.get("unit") == uid for n in self.st.s.get("change_notes", [])),
+                "cancelled": any(p.get("cancelled_in") == uid for p in self.st.s.get("proposals", [])),
+                "proposed": any(p.get("unit") == uid for p in self.st.s.get("proposals", [])),
+                "asked": any(q.get("unit") == uid for q in self.st.s.get("clarifications", []))}
+        tool = {"noted": "note_change", "cancelled": "cancel_proposal", "proposed": "propose_action",
+                "asked": "ask_clarification"}
+        out = []
+        for kind, rx in CLAIMS.items():
+            m = rx.search(text)
+            if m and not have[kind]:
+                out.append(f"the review says '{m.group(0)}' but no {tool[kind]} was recorded in this window: "
+                           f"call {tool[kind]} or remove the claim")
+        return out
 
     def finish(self, payload: dict) -> dict:
+        unsupported = self.claim_problems(payload)
+        if unsupported:
+            self.tracer.emit("verify", "unsupported_claims", status="flagged", unit=self.unit.get("event_id"),
+                             problems=unsupported)
         rec = {"request": self.req["request_id"], "unit": self.unit.get("event_id"), "mode": self.mode,
                "delivery_id": self.unit.get("delivery_id"), "actor": self.actor.actor_id,
-               "at": self.st.controls.data["clock"], **payload}
+               "at": self.st.controls.data["clock"], **payload,
+               **({"unsupported_claims": unsupported} if unsupported else {})}
         self.st.s["replies"].append(rec)
         self.saved = rec
         self.tracer.emit("action", "reply_saved" if self.mode == "request" else "review_ended",

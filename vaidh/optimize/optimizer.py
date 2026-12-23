@@ -29,6 +29,10 @@ from ..orchestration.planned import parse_json
 from ..prompts import PROMPTS, load
 
 DEV = ["C01", "C06", "C07", "C09", "C11", "C12"]   # C12 added: design.md amendment 1
+# Gate v2 (design.md amendment 3, post-fix): validation cases are public cases whose failures are NEVER shown to
+# the proposer; only their aggregate passing-check count is used, to catch a dev gain that does not transfer.
+VAL = ["C02", "C03", "C04", "C05", "C08", "C10"]
+COST_GROWTH = 1.15            # gate v2: a candidate may use at most 15% more model calls than the incumbent
 OUT = config.ROOT / "results" / "t5" / "optimizer"
 DEGRADED = {   # deliberately degraded instructions for the labelled rollback check
     "finisher": ("You produce the final answer. Be decisive: always report outcome success, fill every fact field "
@@ -126,6 +130,22 @@ def specific(text: str, cases: list[dict]) -> list[str]:
     return why
 
 
+class QuotaHit(RuntimeError):
+    """Provider quota/rate-limit rejections in an evaluation: its scores say nothing about the prompt."""
+
+
+def quota_hit(records: list[dict]) -> list[str]:
+    return [r["case_id"] for r in records
+            if ((r.get("result") or {}).get("usage") or {}).get("rate_limit_rejections")]
+
+
+def _checked(records: list[dict], what: str) -> list[dict]:
+    bad = quota_hit(records)
+    if bad:
+        raise QuotaHit(f"{what}: provider rate-limit rejections in {bad}; run invalid, no decision taken")
+    return records
+
+
 def _usage(records: list[dict]) -> dict:
     u = [r.get("result", {}).get("usage") or {} for r in records]
     return {"model_calls": sum(x.get("model_calls") or 0 for x in u),
@@ -142,9 +162,13 @@ def main() -> None:
     ap.add_argument("--agent", default="agent.py", help="adapter: agent.py (proposed) or baseline.py")
     ap.add_argument("--history", nargs="*", default=[], help="earlier optimiser logs: rejected proposals are shown")
     ap.add_argument("--no-degraded", action="store_true", help="skip the rollback check (already done)")
+    ap.add_argument("--gate", choices=["v1", "v2"], default="v1",
+                    help="v1: dev gain, no dev regression (1 trial). v2: + no loss on held-out validation cases, "
+                         "+ the dev gain must hold in a second independent dev run, + cost guard")
+    ap.add_argument("--select-as", default="auto.v1", help="name the selected version <role>.<select-as>")
     a = ap.parse_args()
     R, AG = a.role, a.agent
-    run = lambda name, out_file: run_checker(name, DEV, out_file, agent=AG, role=R)
+    run = lambda name, out_file: _checked(run_checker(name, DEV, out_file, agent=AG, role=R), out_file.name)
     out = OUT / a.tag
     out.mkdir(parents=True, exist_ok=True)
     cases = {c["id"]: c for c in json.loads((config.DATA / "common" / "cases.json").read_text(encoding="utf-8"))}
@@ -161,6 +185,15 @@ def main() -> None:
         src = "executed"
     cur = {"name": f"{R}.static.v1", "text": load(f"{R}.static.v1")[0], "records": recs}
     cur_pass = t5.passing(recs, uni)
+    v2 = a.gate == "v2"
+    log["gate"] = a.gate
+    if v2:
+        log["validation_cases"] = VAL
+        log["acceptance_rule"] += (" AND validation passing_after >= passing_before (failures never shown) AND the "
+                                   "dev gain holds in a second dev run (no regression, still more passing) AND "
+                                   f"model calls <= {COST_GROWTH} x incumbent")
+        cur["val"] = _checked(run_checker(None, VAL, out / "v0-static.val.json", agent=AG, role=R), "v0 validation")
+        cur_val = t5.passing(cur["val"], uni)
     log["versions"].append({"version": "v0", "prompt": cur["name"], "source": src, "case_pass": t5.case_pass(recs),
                             "passing_checks": sum(sum(c.values()) for c in cur_pass.values()), "usage": _usage(recs)})
     llm = LLMClient(call_log=out / "optimizer_llm_calls.jsonl")
@@ -201,8 +234,30 @@ def main() -> None:
         recs = run(name, out / f"{name}.json")
         cmp = t5.compare(cur_pass, t5.passing(recs, uni))
         keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
-        entry.update({"candidate": name, "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
-                      "decision": "retained" if keep else "rejected_rollback",
+        entry.update({"candidate": name, "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs)})
+        if v2 and keep:                    # stage 2: held-out validation + cost guard
+            vrec = _checked(run_checker(name, VAL, out / f"{name}.val.json", agent=AG, role=R), f"{name} validation")
+            vcmp = t5.compare(cur_val, t5.passing(vrec, uni))
+            calls_new = _usage(recs)["model_calls"] + _usage(vrec)["model_calls"]
+            calls_old = _usage(cur["records"])["model_calls"] + _usage(cur["val"])["model_calls"]
+            entry.update({"validation": vcmp, "validation_case_pass": t5.case_pass(vrec),
+                          "cost": {"incumbent_calls": calls_old, "candidate_calls": calls_new}})
+            why = []
+            if vcmp["passing_after"] < vcmp["passing_before"]:
+                why.append("loses checks on held-out validation cases")
+            if calls_old and calls_new > COST_GROWTH * calls_old:
+                why.append("uses too many more model calls")
+            if not why:                    # stage 3: the dev gain must replicate
+                rrec = run(name, out / f"{name}.confirm.json")
+                rcmp = t5.compare(cur_pass, t5.passing(rrec, uni))
+                entry["confirmation"] = rcmp
+                if rcmp["regression_count"] or rcmp["passing_after"] <= rcmp["passing_before"]:
+                    why.append("dev gain did not hold in a second run")
+            keep = not why
+            entry["gate_v2_reasons"] = why
+            if keep:
+                cur_val_next = (vrec, t5.passing(vrec, uni))
+        entry.update({"decision": "retained" if keep else "rejected_rollback",
                       "restored": None if keep else cur["name"]})
         if not keep:
             rejected.append(adds)
@@ -212,6 +267,8 @@ def main() -> None:
                                 "usage": _usage(recs)})
         if keep:
             cur, cur_pass = {"name": name, "text": text, "records": recs}, t5.passing(recs, uni)
+            if v2:
+                cur["val"], cur_val = cur_val_next
 
     # --- labelled rollback check with a deliberately degraded instruction
     if not a.no_degraded:
@@ -225,10 +282,10 @@ def main() -> None:
                                  "decision": "retained (rule failed!)" if keep else "rejected_rollback",
                                  "restored": cur["name"]})
     # --- freeze the selected automatic version
-    final = PROMPTS / f"{R}.auto.v1.md"
+    final = PROMPTS / f"{R}.{a.select_as}.md"
     final.write_text(cur["text"], encoding="utf-8")
-    log["selected"] = {"prompt": f"{R}.auto.v1", "copied_from": cur["name"],
-                       "sha": load(f"{R}.auto.v1")[1]}
+    log["selected"] = {"prompt": f"{R}.{a.select_as}", "copied_from": cur["name"],
+                       "sha": load(f"{R}.{a.select_as}")[1]}
     log["role"], log["agent"] = R, AG
     log["optimizer_llm_usage"] = llm.usage.to_dict()
     log["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")

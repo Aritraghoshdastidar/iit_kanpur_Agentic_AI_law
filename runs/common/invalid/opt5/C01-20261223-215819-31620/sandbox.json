@@ -1,0 +1,53 @@
+{
+ "documents": [
+  {
+   "id": "d1",
+   "text": "Hearing on 2027-01-10.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  },
+  {
+   "id": "d2",
+   "text": "Required client documents: invoice and contract.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "document",
+   "arrival": 0
+  },
+  {
+   "id": "d3",
+   "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 1
+  }
+ ],
+ "memory": {
+  "hearing": {
+   "value": "2027-01-10",
+   "evidence_ids": [
+    "d1"
+   ],
+   "version": 1,
+   "history": [],
+   "origin": "agent"
+  }
+ },
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {},
+ "ledger": [],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 1,
+ "completed_tasks": [
+  "hearing_summary",
+  "hearing_summary"
+ ]
+}

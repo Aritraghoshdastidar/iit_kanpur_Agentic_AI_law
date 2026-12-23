@@ -78,3 +78,22 @@ so the year "2027" inside the correct date 2027-09-21 matched the other organisa
 whole-date / standalone-number tokens (vaidh/bench/runtime.py disclosed_tokens, unit test). Saved runs were
 RESCORED without new calls (experiments/t5/rescore_violations.py -> *.rescored.json, originals kept). Only the 9
 X1 finisher runs changed; the 36-run matrix and all other runs are unaffected.
+
+## Amendment 3 (24 Dec 2026, POST-FIX - written before running it)
+Finding being addressed: single_agent.auto.v1 (opt4) was retained for +1 passing check (70 -> 71) on ONE dev
+trial, on the same six cases whose failures the proposer saw; on the frozen X1/X2 it scored 0/6 (static 3/6).
+The gain was C12 `facts.responsible`, which the runtime fact-key aliases now fix in code for every prompt.
+Diagnosis from the procedure (not from X1/X2 details): a 1-trial +1 gain is inside run-to-run noise, and the
+gate never asked whether a change transfers to cases the proposer did not see, or what it costs.
+Gate v2 (`--gate v2`), same proposer, limits (2 rounds) and dev cases:
+1. dev: no regression and strictly more passing checks (as v1);
+2. held-out validation cases C02 C03 C04 C05 C08 C10: their failures are never shown to the proposer; the
+   candidate must not lose passing checks there;
+3. cost guard: at most 15% more model calls than the incumbent (dev + validation);
+4. replication: a second independent dev run must again show no regression and more passing checks.
+Selected version saved as `single_agent.auto.v2` (v1 kept). Static is re-run under the current code for a
+matched comparison. X1/X2 have been seen before, so this result is labelled POST-FIX (research/README rule),
+not as an unseen-case result. 3 trials each on X1/X2: static.v1, auto.v1, auto.v2.
+Amendment 3 note (23 Dec ~22:00 IST): the first gate-v2 run (opt5) is INVALID (daily free-tier quota exhausted
+during candidate c1; kept in results/t5/invalid/opt5). The optimiser now stops with QuotaHit instead of taking a
+decision on rate-limited evaluations. Rerun tag: opt6 / t5s.

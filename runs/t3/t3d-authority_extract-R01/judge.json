@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation concludes that a no-dues certificate is not an absolute bar to further payment claims if the party can establish entitlement or vitiation of the discharge."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation notes that Aster's entitlement is the central issue to be determined, but does not confirm the specific amount of INR 400,000."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the Gamdoor Singh case is irrelevant to the proposition of a no-dues-certificate rule in commercial contracts."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1375,
+  "output_tokens": 186,
+  "tokens_estimated": false,
+  "llm_seconds": 7.725055199989583
+ },
+ "_prompt_sha": "47c0d9f197"
+}
