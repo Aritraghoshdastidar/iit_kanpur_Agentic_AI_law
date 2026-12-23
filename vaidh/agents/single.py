@@ -8,7 +8,7 @@ import json
 from ..bench.runtime import CaseRuntime
 from ..bench.tools import schemas_for
 from ..llm import BudgetExceeded, LLMClient
-from ..prompts import load
+from ..prompts import load, override
 
 FORCE_SUBMIT = {"type": "function", "function": {"name": "submit_result"}}
 
@@ -56,7 +56,7 @@ class SingleToolAgent:
         self.llm = llm
         self.system, self.prompt_sha = load(prompt)
         self.session_system, _ = load(session_prompt)
-        self.prompt_name = prompt
+        self.prompt_name = override(prompt)     # the file actually used (Task 5 prompt conditions)
 
     # ------------------------------------------------------------- sessions
     def run_session(self, rt: CaseRuntime, text: str) -> None:

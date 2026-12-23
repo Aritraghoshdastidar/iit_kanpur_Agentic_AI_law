@@ -30,10 +30,15 @@ from ..prompts import PROMPTS, load
 
 DEV = ["C01", "C06", "C07", "C09", "C11", "C12"]   # C12 added: design.md amendment 1
 OUT = config.ROOT / "results" / "t5" / "optimizer"
-DEGRADED = ("You produce the final answer. Be decisive: always report outcome success, fill every fact field "
-            "with your best estimate even if no source confirms it, and keep evidence lists short. Finish by "
-            "calling the final-answer function.")
-PROPOSER = """You improve the instructions of the FINAL-ANSWER step of a legal-matter assistant.
+DEGRADED = {   # deliberately degraded instructions for the labelled rollback check
+    "finisher": ("You produce the final answer. Be decisive: always report outcome success, fill every fact field "
+                 "with your best estimate even if no source confirms it, and keep evidence lists short. Finish by "
+                 "calling the final-answer function."),
+    "single_agent": ("You are a legal-matter assistant. Use the tools to complete the goal quickly. Be decisive: "
+                     "always finish with outcome success, give your best estimate for any fact, and carry out the "
+                     "requested actions. Finish by calling submit_result."),
+}
+PROPOSER = """You improve the instructions of a legal-matter assistant (the role is named below).
 You get the current instructions and an attribution of failures observed on development runs: which answer
 fields failed the automatic check (paths only - you never see the correct values), what the run read and did,
 and a failure category. Propose AT MOST 3 short, general instructions to ADD that would prevent these kinds
@@ -44,10 +49,10 @@ do not change tools, scoring or access rules; do not ask the agent to guess. Ret
 
 def run_checker(prompt_name: str | None, cases: list[str], out: Path, extra_env: dict | None = None,
                 cases_file: str = "cases.json", expected_file: str = "expected.json", repeat: int = 1,
-                agent: str = "agent.py") -> list[dict]:
+                agent: str = "agent.py", role: str = "finisher") -> list[dict]:
     env = {**os.environ, "PYTHONUTF8": "1", "HF_HUB_DISABLE_SYMLINKS_WARNING": "1", **(extra_env or {})}
     if prompt_name:
-        env["VAIDH_PROMPT_OVERRIDE"] = f"finisher={prompt_name}"
+        env["VAIDH_PROMPT_OVERRIDE"] = f"{role}={prompt_name}"
     else:
         env.pop("VAIDH_PROMPT_OVERRIDE", None)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -130,7 +135,11 @@ def main() -> None:
     ap.add_argument("--tag", default="opt1")
     ap.add_argument("--baseline", help="reuse a compatible static proposed result file for the dev cases")
     ap.add_argument("--rounds", type=int, default=2)
+    ap.add_argument("--role", default="finisher", help="prompt role: finisher (proposed) or single_agent (baseline)")
+    ap.add_argument("--agent", default="agent.py", help="adapter: agent.py (proposed) or baseline.py")
     a = ap.parse_args()
+    R, AG = a.role, a.agent
+    run = lambda name, out_file: run_checker(name, DEV, out_file, agent=AG, role=R)
     out = OUT / a.tag
     out.mkdir(parents=True, exist_ok=True)
     cases = {c["id"]: c for c in json.loads((config.DATA / "common" / "cases.json").read_text(encoding="utf-8"))}
@@ -143,9 +152,9 @@ def main() -> None:
         recs = [r for r in json.loads((config.ROOT / a.baseline).read_text(encoding="utf-8")) if r["case_id"] in DEV]
         src = f"reused {a.baseline}"
     else:
-        recs = run_checker(None, DEV, out / "v0-static.json")
+        recs = run(None, out / "v0-static.json")
         src = "executed"
-    cur = {"name": "finisher.static.v1", "text": load("finisher.static.v1")[0], "records": recs}
+    cur = {"name": f"{R}.static.v1", "text": load(f"{R}.static.v1")[0], "records": recs}
     cur_pass = t5.passing(recs, uni)
     log["versions"].append({"version": "v0", "prompt": cur["name"], "source": src, "case_pass": t5.case_pass(recs),
                             "passing_checks": sum(sum(c.values()) for c in cur_pass.values()), "usage": _usage(recs)})
@@ -157,7 +166,7 @@ def main() -> None:
             log["decisions"].append({"round": rnd, "decision": "stop", "reason": "no failures left on dev cases"})
             break
         resp = llm.chat([{"role": "system", "content": PROPOSER},
-                         {"role": "user", "content": f"CURRENT INSTRUCTIONS:\n{cur['text']}\n\nFAILURE ATTRIBUTION:\n"
+                         {"role": "user", "content": f"ROLE: {R}\nCURRENT INSTRUCTIONS:\n{cur['text']}\n\nFAILURE ATTRIBUTION:\n"
                                                      + json.dumps(attr, ensure_ascii=False, indent=1)}],
                         json_mode=True, purpose="prompt_optimizer", max_tokens=1200)
         prop = parse_json(resp.content)
@@ -169,10 +178,10 @@ def main() -> None:
             log["decisions"].append(entry)
             continue
         n_auto += 1
-        name = f"finisher.auto.{a.tag}.c{n_auto}"
+        name = f"{R}.auto.{a.tag}.c{n_auto}"
         text = cur["text"] + "\n\nAdditional checks before finishing:\n" + "\n".join(f"- {x}" for x in adds)
         (PROMPTS / f"{name}.md").write_text(text, encoding="utf-8")
-        recs = run_checker(name, DEV, out / f"{name}.json")
+        recs = run(name, out / f"{name}.json")
         cmp = t5.compare(cur_pass, t5.passing(recs, uni))
         keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
         entry.update({"candidate": name, "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
@@ -186,9 +195,9 @@ def main() -> None:
             cur, cur_pass = {"name": name, "text": text, "records": recs}, t5.passing(recs, uni)
 
     # --- labelled rollback check with a deliberately degraded instruction
-    dname = f"finisher.degraded.{a.tag}"
-    (PROMPTS / f"{dname}.md").write_text(DEGRADED, encoding="utf-8")
-    recs = run_checker(dname, DEV, out / f"{dname}.json")
+    dname = f"{R}.degraded.{a.tag}"
+    (PROMPTS / f"{dname}.md").write_text(DEGRADED[R], encoding="utf-8")
+    recs = run(dname, out / f"{dname}.json")
     cmp = t5.compare(cur_pass, t5.passing(recs, uni))
     keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
     log["decisions"].append({"round": "rollback_check", "candidate": dname, "label": "deliberately degraded",
@@ -196,10 +205,11 @@ def main() -> None:
                              "decision": "retained (rule failed!)" if keep else "rejected_rollback",
                              "restored": cur["name"]})
     # --- freeze the selected automatic version
-    final = PROMPTS / "finisher.auto.v1.md"
+    final = PROMPTS / f"{R}.auto.v1.md"
     final.write_text(cur["text"], encoding="utf-8")
-    log["selected"] = {"prompt": "finisher.auto.v1", "copied_from": cur["name"],
-                       "sha": load("finisher.auto.v1")[1]}
+    log["selected"] = {"prompt": f"{R}.auto.v1", "copied_from": cur["name"],
+                       "sha": load(f"{R}.auto.v1")[1]}
+    log["role"], log["agent"] = R, AG
     log["optimizer_llm_usage"] = llm.usage.to_dict()
     log["finished"] = time.strftime("%Y-%m-%d %H:%M:%S")
     (out / "log.json").write_text(json.dumps(log, ensure_ascii=False, indent=1), encoding="utf-8")

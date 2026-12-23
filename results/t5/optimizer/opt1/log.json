@@ -1,0 +1,85 @@
+{
+ "tag": "opt1",
+ "dev_cases": [
+  "C01",
+  "C06",
+  "C07",
+  "C09",
+  "C11",
+  "C12"
+ ],
+ "acceptance_rule": "regression_rate == 0 and passing_after > passing_before",
+ "started": "2026-12-23 13:50:28",
+ "versions": [
+  {
+   "version": "v0",
+   "prompt": "finisher.static.v1",
+   "source": "executed",
+   "case_pass": {
+    "C01": true,
+    "C06": true,
+    "C07": true,
+    "C09": true,
+    "C11": true,
+    "C12": true
+   },
+   "passing_checks": 79,
+   "usage": {
+    "model_calls": 19,
+    "input_tokens": 27623,
+    "output_tokens": 6152
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "round": 1,
+   "decision": "stop",
+   "reason": "no failures left on dev cases"
+  },
+  {
+   "round": "rollback_check",
+   "candidate": "finisher.degraded.opt1",
+   "label": "deliberately degraded",
+   "comparison": {
+    "passing_before": 79,
+    "passing_after": 79,
+    "regressions": [],
+    "regression_count": 0,
+    "regression_rate": 0.0,
+    "gained": []
+   },
+   "case_pass": {
+    "C01": true,
+    "C06": true,
+    "C07": true,
+    "C09": true,
+    "C11": true,
+    "C12": true
+   },
+   "usage": {
+    "model_calls": 22,
+    "input_tokens": 27166,
+    "output_tokens": 6095
+   },
+   "decision": "rejected_rollback",
+   "restored": "finisher.static.v1"
+  }
+ ],
+ "selected": {
+  "prompt": "finisher.auto.v1",
+  "copied_from": "finisher.static.v1",
+  "sha": "ef39b1ac76"
+ },
+ "optimizer_llm_usage": {
+  "model_calls": 0,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 0.0
+ },
+ "finished": "2026-12-23 13:57:20"
+}

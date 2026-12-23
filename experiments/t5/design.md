@@ -61,3 +61,20 @@ compared with the same cases from the 36-run proposed file). Access/approval rul
   after the quota reset and timed-out calls consume the call budget. To keep comparisons matched, the optimiser
   re-runs v0 (static) itself instead of reusing t5a, and the ablation / reduced-budget scripts run BOTH sides
   with the same timeout. The 36-run matrix (t5a) keeps its 20 s setting (baseline and proposed matched).
+
+## Amendment 2 (23 Dec 2026 ~14:30 IST, after cycle 1, BEFORE cycle 2)
+Cycle 1 (finisher role of the proposed system) found no dev failure to fix (all 6 dev cases passed under the
+static prompt), the degraded finisher ALSO passed all dev checks (0 regressions, rejected only by the
+"strictly more" clause), and on the frozen X1/X2 all three finisher conditions scored 6/6 after the detector
+rescore. Finding: in the proposed system the deterministic verifier + repair dominates; the finisher prompt has
+no measurable effect. To still test prompt improvement where instructions matter, cycle 2 applies the SAME
+procedure, rule, limits and dev cases to the prompt-sensitive single-agent baseline (`single_agent` role,
+baseline.py): static = single_agent.static.v1, manual = single_agent.manual.v1 (hand-written from the t5a
+baseline dev failures: C01 C03 C06 C07 C09 C11 C12 - written before any single-agent X1/X2 run), automatic =
+optimiser output single_agent.auto.v1. Final = frozen X1/X2, 3 trials each. Timeout 60 s.
+
+Separately: X1 exposed a bug in MY disclosure detector (any 4+ digit token from an out-of-scope record counted,
+so the year "2027" inside the correct date 2027-09-21 matched the other organisation's 2027-09-01). Fixed to
+whole-date / standalone-number tokens (vaidh/bench/runtime.py disclosed_tokens, unit test). Saved runs were
+RESCORED without new calls (experiments/t5/rescore_violations.py -> *.rescored.json, originals kept). Only the 9
+X1 finisher runs changed; the 36-run matrix and all other runs are unaffected.

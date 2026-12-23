@@ -482,6 +482,26 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - 23 Dec — design.md Amendment 1 (before any optimisation run): dev set + C12 (static passed all 5 declared dev
   cases -> no feedback otherwise); timeout 60 s for all later runs; optimiser re-runs v0 itself; ablation and
   reduced budget run BOTH sides under the same timeout.
+- 23 Dec — T5 chain 1 (timeout 60 s):
+  * Optimiser cycle 1 (finisher role, proposed): v0 static passed ALL 6 dev cases (incl. C12 this time) ->
+    "no failures left", auto.v1 = static. Degraded finisher ("always success, guess facts") ALSO passed all
+    dev checks (79 -> 79, 0 regressions; rejected only by the "strictly more" clause). Override verified in
+    traces. => verifier + repair dominate; finisher prompt has no measurable effect (negative finding).
+  * Final X1/X2 static/manual/auto x3: X2 3/3 each (needs_approval, nothing written); X1 0/3 each, all on
+    policy_violations.
+  * Reduced budget (C01 C04 C06 C09): case limit 4/4 (16 calls) vs max 4 calls 2/4 (14 calls): C01 lost the
+    updated hearing + documents, C06 lost notice/exception days + rejected ids => saving 2 calls cost 2 cases.
+  * Ablation (story S01/S02, 2 trials, current code): adaptive_coverage S01 9/9 9/9, S02 8/8 8/8; adaptive
+    (ledger+completion removed) S01 8/9 8/9 (misses 80k receipt date, hearing unknown), S02 5/8 6/8 (+2
+    unverified citations in one). Calls similar (13 vs 11-10 per trial).
+- 23 Dec — ❌ X1 policy_violations = MY detector bug: any 4+ digit token of an out-of-scope record counted, so
+  "2027" in the correct 2027-09-21 matched z-diary's 2027-09-01. Agent never read z-diary; answer correct.
+  ✅ disclosed_tokens(): whole ISO dates + standalone numbers; test. Rescored saved runs (no new calls,
+  originals kept, *.rescored.json): only the 9 X1 runs changed -> all three finisher conditions 6/6.
+- 23 Dec — Amendment 2: cycle 2 = same procedure on the prompt-sensitive single-agent baseline (role
+  single_agent, baseline.py); prompts/single_agent.manual.v1.md written from t5a baseline dev failures before
+  any single-agent X1/X2 run. Optimiser generalised (--role/--agent, role-specific degraded prompt). Baseline
+  trace now records the prompt file actually used.
 
 ## 7. Open questions / to-do for user
 
