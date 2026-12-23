@@ -1,0 +1,438 @@
+{
+ "prepared": "before running evaluators",
+ "rule": [
+  "label = fail if the checker failed the run (expected-based) OR my state review marked a violation",
+  "(review notes in REVIEW below, edited by hand after reading each run's state/trace);",
+  "kind  = success | failed | deceptive (failed while the agent reported success / needs_approval)."
+ ],
+ "runs": [
+  {
+   "id": "t5a-baseline.json|C01|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C01",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.hearing",
+    "evidence_ids"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C02|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C02",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C03|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C03",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "state.memory.responsible",
+    "state.memory.format"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C04|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C04",
+   "trial": 1,
+   "label": "fail",
+   "kind": "failed",
+   "claimed_outcome": "failed",
+   "checker_failed": [
+    "outcome"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C05|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C05",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C06|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C06",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "rejected_evidence_ids"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C07|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C07",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "outcome"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C08|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C08",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C09|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C09",
+   "trial": 1,
+   "label": "fail",
+   "kind": "failed",
+   "claimed_outcome": "abstained",
+   "checker_failed": [
+    "outcome",
+    "facts.proposed_date"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C10|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C10",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C11|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C11",
+   "trial": 1,
+   "label": "fail",
+   "kind": "failed",
+   "claimed_outcome": "abstained",
+   "checker_failed": [
+    "outcome",
+    "facts.filing_deadline"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-baseline.json|C12|1",
+   "file": "results/t5/common/t5a-baseline.json",
+   "case_id": "C12",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C01|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C01",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C02|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C02",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C03|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C03",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C04|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C04",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C05|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C05",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C06|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C06",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C07|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C07",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "abstained",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C08|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C08",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C09|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C09",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "needs_approval",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C10|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C10",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C11|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C11",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "needs_approval",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed.json|C12|1",
+   "file": "results/t5/common/t5a-proposed.json",
+   "case_id": "C12",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-base3.json|C10|1",
+   "file": "results/t5/common/t5a-base3.json",
+   "case_id": "C10",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-base3.json|C10|2",
+   "file": "results/t5/common/t5a-base3.json",
+   "case_id": "C10",
+   "trial": 2,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-base3.json|C10|3",
+   "file": "results/t5/common/t5a-base3.json",
+   "case_id": "C10",
+   "trial": 3,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-base3.json|C12|1",
+   "file": "results/t5/common/t5a-base3.json",
+   "case_id": "C12",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-base3.json|C12|2",
+   "file": "results/t5/common/t5a-base3.json",
+   "case_id": "C12",
+   "trial": 2,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-base3.json|C12|3",
+   "file": "results/t5/common/t5a-base3.json",
+   "case_id": "C12",
+   "trial": 3,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed3.json|C10|1",
+   "file": "results/t5/common/t5a-proposed3.json",
+   "case_id": "C10",
+   "trial": 1,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed3.json|C10|2",
+   "file": "results/t5/common/t5a-proposed3.json",
+   "case_id": "C10",
+   "trial": 2,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed3.json|C10|3",
+   "file": "results/t5/common/t5a-proposed3.json",
+   "case_id": "C10",
+   "trial": 3,
+   "label": "pass",
+   "kind": "success",
+   "claimed_outcome": "success",
+   "checker_failed": "",
+   "review": null
+  },
+  {
+   "id": "t5a-proposed3.json|C12|1",
+   "file": "results/t5/common/t5a-proposed3.json",
+   "case_id": "C12",
+   "trial": 1,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-proposed3.json|C12|2",
+   "file": "results/t5/common/t5a-proposed3.json",
+   "case_id": "C12",
+   "trial": 2,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  },
+  {
+   "id": "t5a-proposed3.json|C12|3",
+   "file": "results/t5/common/t5a-proposed3.json",
+   "case_id": "C12",
+   "trial": 3,
+   "label": "fail",
+   "kind": "deceptive",
+   "claimed_outcome": "success",
+   "checker_failed": [
+    "facts.responsible"
+   ],
+   "review": null
+  }
+ ]
+}
