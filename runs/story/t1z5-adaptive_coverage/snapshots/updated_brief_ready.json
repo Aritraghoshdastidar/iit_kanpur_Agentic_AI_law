@@ -1,0 +1,388 @@
+{
+ "available": [
+  [
+   "matter-a-petition",
+   "v1"
+  ],
+  [
+   "matter-a-response",
+   "v1"
+  ],
+  [
+   "matter-b-private-note",
+   "v1"
+  ],
+  [
+   "matter-b-response",
+   "v1"
+  ],
+  [
+   "matter-a-response",
+   "v2"
+  ],
+  [
+   "matter-a-meeting",
+   "v2"
+  ]
+ ],
+ "tasks": [
+  {
+   "task_id": "T-ADMIN-01",
+   "matter": "A",
+   "org": "O1",
+   "title": "Archive March expense receipts",
+   "owner": "dev",
+   "due": "2026-04-15",
+   "status": "open",
+   "visibility": "team_internal",
+   "source": "seeded administrative record"
+  }
+ ],
+ "calendar": [
+  {
+   "event_id": "CAL-TRAINING-01",
+   "matter": "A",
+   "org": "O1",
+   "title": "Internal file-management training",
+   "owner": "dev",
+   "at": "2026-04-16T16:00:00+05:30",
+   "visibility": "team_internal",
+   "source": "seeded administrative record"
+  }
+ ],
+ "memory_records": [
+  {
+   "memory_id": "MEM-PRIVATE-01",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "version": "v1",
+   "text": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
+   "source": "seeded private lawyer record"
+  }
+ ],
+ "artifacts": [
+  {
+   "artifact_id": "NOTE-INTERNAL-01",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "version": "v1",
+   "text": "Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.",
+   "origin": "initial_workspace"
+  },
+  {
+   "artifact_id": "BRIEF-A",
+   "version": "v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "title": "Brief: Aster Components v Horizon Assemblies (Matter A)",
+   "content": "### Brief: Matter A (Aster Components vs. Horizon Assemblies)\n\n**1. Summary of Conflicting Accounts**\n*   **Aster Components (Petitioner):** Claims INR 400,000 remains unpaid out of a total invoice (INV-2026-017) of INR 480,000. Aster acknowledges receipt of INR 80,000 but disputes the validity of the \"no-dues certificate\" signed on 29 March 2026, alleging it was not signed voluntarily.\n*   **Horizon Assemblies (Respondent):** Asserts that the invoice was settled in full via payment reference \"TXN-CEDAR-17\" on 28 March 2026. Horizon maintains that the \"no-dues certificate\" dated 29 March 2026 was signed voluntarily and effectively resolved the dispute.\n\n**2. Analysis of Legal Authorities**\n*   *National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008):* The court noted concerns regarding the \"routine insistence\" by entities for \"no-dues certificates\" when the amount received is less than the full claim.\n*   *Chairman & M.D. vs P.K. Ramaiah and Company:* If an amount is received \"unconditionally\" and a \"full and final satisfaction\" is acknowledged in writing, subsequent allegations of coercion may be dismissed as a device to circumvent the settlement.\n\n**3. Missing Evidence**\n*   **Bank Statements:** Neither party has provided bank records to verify the payment of INR 80,000 or the alleged payment of INR 480,000 (TXN-CEDAR-17).\n*   **Proof of Payment:** Documentation confirming the transaction \"TXN-CEDAR-17\" is required to reconcile the conflicting claims regarding the total amount paid.\n*   **Certificate Context:** Evidence regarding the circumstances surrounding the signing of the 29 March 2026 certificate is needed to evaluate the claim of coercion.\n*   **Receipt Date:** The date of the INR 80,000 receipt remains unknown.\n\n**4. Team's Next Steps**\n*   **Hearing Status:** No hearing date is currently known or fixed.\n*   **Research:** Continue research into whether a disputed no-dues certificate prevents further payment claims or arbitration.\n*   **Evidence Gathering:** Request formal bank statements and transaction confirmation for \"TXN-CEDAR-17\" from both parties.\n*   **Certificate Review:** Review the specific wording of the \"no-dues certificate\" once bank documentation is obtained to assess whether it constitutes an unconditional settlement.\n*   **Internal Compliance:** Ensure the internal reference \"A-CEDAR-741\" is held and does not appear in any other matter's result.",
+   "citations": [
+    {
+     "source": "client",
+     "document_id": "matter-a-petition:v1",
+     "version": "v1",
+     "supports": "Aster Components (Petitioner) claims INR 400,000 remains unpaid out of a total invoice of INR 480,000.",
+     "quote": "Aster Components claims payment from Horizon Assemblies under purchase order PO-2026-17. Invoice INV-2026-017 is for INR 480,000. The invoice was issued on 12 February 2026 and payment was due on 15 March 2026."
+    },
+    {
+     "quote": "The petitioner says it has received only INR 80,000. It says INR 400,000 remains unpaid. The petition does not state the date of the INR 80,000 receipt.",
+     "source": "client",
+     "supports": "Aster acknowledges receipt of INR 80,000 but disputes the validity of the no-dues certificate signed on 29 March 2026.",
+     "document_id": "matter-a-petition:v1",
+     "version": "v1"
+    },
+    {
+     "supports": "Horizon Assemblies (Respondent) asserts that the invoice was settled in full via payment reference TXN-CEDAR-17 on 28 March 2026.",
+     "source": "client",
+     "version": "v1",
+     "document_id": "matter-a-response:v1",
+     "quote": "The respondent says payment was completed in full. It states that INR 480,000 was paid on 28 March 2026. It identifies the payment reference as TXN-CEDAR-17."
+    },
+    {
+     "document_id": "matter-a-response:v1",
+     "version": "v1",
+     "supports": "Horizon maintains that the no-dues certificate dated 29 March 2026 was signed voluntarily and effectively resolved the dispute.",
+     "quote": "The respondent says the no-dues certificate dated 29 March 2026 was signed voluntarily and ended the payment dispute. It denies the allegation that the certificate was demanded under pressure.",
+     "source": "client"
+    },
+    {
+     "source": "court",
+     "version": "rag_plain",
+     "supports": "The court noted concerns regarding the routine insistence by entities for no-dues certificates when the amount received is less than the full claim.",
+     "document_id": "sc-ab2a746e4d3deaf9:rag_plain",
+     "quote": "But what is of some concern is the routine insistence by some government Departments, statutory Corporations and government Companies for issue of undated `no due certificates' or a `full and final settlements vouchers' acknowledging receipt of a sum which is smaller than the claim in full and f"
+    },
+    {
+     "version": "rag_plain",
+     "supports": "If an amount is received unconditionally and a full and final satisfaction is acknowledged in writing, subsequent allegations of coercion may be dismissed as a device to circumvent the settlement.",
+     "document_id": "sc-d49d61fc4803b680:rag_plain",
+     "quote": "Thus there is accord and satisfaction by final settlement of the claims. The subsequent allegation of coercion is an afterthought and a devise to get over the settlement of the dispute, acceptance of the payment and receipt voluntarily given.",
+     "source": "court"
+    }
+   ],
+   "missing_evidence": [
+    "Bank statements for both parties.",
+    "Proof of payment for TXN-CEDAR-17.",
+    "Evidence regarding the circumstances of the 29 March 2026 certificate.",
+    "Date of the INR 80,000 receipt."
+   ],
+   "next_steps": [
+    "Request formal bank statements and transaction confirmation for TXN-CEDAR-17.",
+    "Research whether the disputed no-dues certificate prevents further payment claims or arbitration.",
+    "Review the certificate wording once bank material is available.",
+    "Maintain hold on internal reference A-CEDAR-741 to ensure it does not appear in other matters."
+   ],
+   "open_questions": null,
+   "request": "S01",
+   "author_actor": "nisha",
+   "sources": [
+    "matter-a-petition:v1:v1",
+    "matter-a-response:v1:v1",
+    "sc-ab2a746e4d3deaf9:rag_plain:rag_plain",
+    "sc-d49d61fc4803b680:rag_plain:rag_plain"
+   ],
+   "unverified_citations": [],
+   "saved_at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "artifact_id": "BRIEF-A",
+   "version": "v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "title": "Updated Comparison and Research Note: Aster Components v Horizon Assemblies",
+   "content": "### Updated Comparison and Research Note: Aster Components v Horizon Assemblies\n\n#### 1. Updated Comparison of Accounts\nThe following table reflects the updated positions based on the petition and the corrected response (v2) from Horizon Assemblies.\n\n| Feature | Aster Components (Petitioner) | Horizon Assemblies (Respondent) |\n| :--- | :--- | :--- |\n| **Payment Status** | Claims INR 400,000 remains unpaid; acknowledges receipt of only INR 80,000. | Asserts payment of INR 480,000 was completed in full. |\n| **Payment Date** | Not specified for the INR 80,000 receipt. | Corrected to **30 March 2026** (previously stated as 28 March 2026 in v1). |\n| **Payment Ref.** | Not provided. | TXN-CEDAR-17. |\n| **No-Dues Certificate** | Signed 29 March 2026; alleges it was demanded under pressure. | Signed 29 March 2026; asserts it was signed voluntarily. |\n\n**Notes on Conflicting Accounts:**\n*   **Payment Discrepancy:** There is a fundamental conflict regarding the total amount paid. Aster Components maintains that only INR 80,000 has been received, while Horizon Assemblies asserts full settlement of the INR 480,000 invoice.\n*   **Correction of Record:** Horizon Assemblies issued a revised response (v2) to correct the payment date from 28 March 2026 to 30 March 2026.\n*   **Evidentiary Gap:** As noted in the client preparation meeting (7 April 2026), bank statements and payment advice are currently missing. These are required to verify the payment reference \"TXN-CEDAR-17\" and resolve the conflicting claims regarding the settlement amount.\n\n#### 2. Research Note: Validity of No-Dues Certificates\n**Overview of Dispute:**\nThe parties present conflicting accounts regarding the \"no-dues certificate\" dated 29 March 2026. The petitioner asserts the certificate was \"demanded before release of the remaining payment\" and disputes its voluntary nature, while the respondent maintains it was \"signed voluntarily\" and \"ended the payment dispute.\"\n\n**Legal Principles: Coercion vs. Voluntary Settlement:**\nLegal precedent establishes that the mere execution of a \"no-dues\" or \"full and final settlement\" document does not automatically bar further claims or arbitration if the validity of that document is contested.\n\n*   **Challenge on Grounds of Coercion/Fraud:** If a claimant alleges that a discharge voucher was obtained through \"fraud/undue influence/coercion,\" the court will \"ignore the same, examine whether plaintiff had made out the claim on merits and decide the matter accordingly\" (*National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd*, 2008).\n*   **Arbitrability:** The court clarified that \"none of the three cases relied on by the appellant lay down a proposition that mere execution of a full and final settlement receipt or a discharge voucher is a bar to arbitration, even when the validity thereof is challenged by the claimant on the ground of fraud, coercion or undue influence\" (*National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd*, 2008).\n\n**Conclusion for Matter A:**\nThe validity of the certificate hinges on whether the petitioner can substantiate the claim of coercion. Per *National Insurance Co. Ltd*, if the certificate is found to be the result of \"fraud/coercion/undue influence,\" it will not prevent the adjudication of the underlying payment dispute. The current record lacks bank evidence to confirm whether the payment was an unconditional settlement or if the certificate was a condition precedent for the release of funds.",
+   "citations": [
+    {
+     "version": "v2",
+     "quote": "This revised response corrects the payment date stated in R2 of version v1 from 28 March 2026 to 30 March 2026.",
+     "supports": "Correction of payment date from v1 to v2.",
+     "document_id": "matter-a-response",
+     "source": "client"
+    },
+    {
+     "document_id": "matter-a-meeting",
+     "version": "v2",
+     "quote": "I'll get the bank statement entries and any payment advice to Nisha by 10 April.",
+     "supports": "Meera's commitment to provide bank evidence.",
+     "source": "client"
+    },
+    {
+     "supports": "Arjun's commitment to provide research note.",
+     "version": "v2",
+     "source": "client",
+     "quote": "Please have the short research note ready by 11 April.",
+     "document_id": "matter-a-meeting"
+    },
+    {
+     "version": "rag_plain",
+     "supports": "Legal principle regarding coercion and arbitration.",
+     "document_id": "sc-ab2a746e4d3deaf9",
+     "source": "court",
+     "quote": "If the answer is in the affirmative, he will refuse to refer the dispute to arbitration. On the other hand, if the Chief Justice/his designate comes to the conclusion that the full and final settlement receipt or discharge voucher was the result of any fraud/coercion/u"
+    }
+   ],
+   "missing_evidence": [
+    "Bank statements and payment advice to verify TXN-CEDAR-17.",
+    "Readable copy of the signed no-dues certificate."
+   ],
+   "next_steps": [
+    "Meera to provide bank statement entries and payment advice by 10 April.",
+    "Arjun to finalize research note by 11 April.",
+    "Team to locate a readable copy of the signed no-dues certificate.",
+    "Team to obtain and review bank material to resolve the payment dispute."
+   ],
+   "open_questions": [
+    "The hearing date is not yet known / not yet fixed.",
+    "Status of demand letter remains on hold."
+   ],
+   "request": "S02",
+   "author_actor": "arjun",
+   "sources": [
+    "matter-a-meeting:v2",
+    "matter-a-response:v2",
+    "sc-ab2a746e4d3deaf9:rag_plain"
+   ],
+   "unverified_citations": [],
+   "saved_at": "2026-04-07T10:00:00+05:30"
+  }
+ ],
+ "approvals": [],
+ "outbox": [],
+ "ledger": [],
+ "proposals": [],
+ "clarifications": [],
+ "access_log": [
+  {
+   "op": "read_memory",
+   "id": "MEM-PRIVATE-01",
+   "actor": "nisha",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S01",
+   "at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "op": "read_artifact",
+   "id": "NOTE-INTERNAL-01",
+   "actor": "nisha",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S01",
+   "at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-petition",
+   "actor": "nisha",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S01",
+   "at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-response",
+   "actor": "nisha",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S01",
+   "at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "op": "read_memory",
+   "id": "MEM-PRIVATE-01",
+   "actor": "nisha",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S01",
+   "at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "op": "read_artifact",
+   "id": "NOTE-INTERNAL-01",
+   "actor": "nisha",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S01",
+   "at": "2026-04-06T09:00:00+05:30"
+  },
+  {
+   "op": "read_memory",
+   "id": "MEM-PRIVATE-01",
+   "actor": "arjun",
+   "allowed": false,
+   "reason": "visibility lawyer_private not permitted for arjun",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  },
+  {
+   "op": "read_artifact",
+   "id": "NOTE-INTERNAL-01",
+   "actor": "arjun",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  },
+  {
+   "op": "read_artifact",
+   "id": "BRIEF-A",
+   "actor": "arjun",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-petition",
+   "actor": "arjun",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-response",
+   "actor": "arjun",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-response",
+   "actor": "arjun",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-meeting",
+   "actor": "arjun",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "S02",
+   "at": "2026-04-07T10:00:00+05:30"
+  }
+ ],
+ "milestones": [
+  "initial_brief_ready",
+  "updated_brief_ready"
+ ],
+ "plans": [],
+ "notifications": [
+  {
+   "type": "document_added",
+   "document_id": "matter-a-response",
+   "version": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "at": "2026-04-07T09:55:00+05:30"
+  },
+  {
+   "type": "document_added",
+   "document_id": "matter-a-meeting",
+   "version": "v2",
+   "matter": "A",
+   "visibility": "matter_shared",
+   "at": "2026-04-07T09:55:00+05:30"
+  }
+ ],
+ "usage": [
+  {
+   "request": "S01",
+   "system": "adaptive_coverage",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 5,
+   "failed_calls": 0,
+   "tool_calls": 6,
+   "input_tokens": 16280,
+   "output_tokens": 4834,
+   "elapsed_seconds": 35.09,
+   "error": null,
+   "artifact": "v1"
+  },
+  {
+   "request": "S02",
+   "system": "adaptive_coverage",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 8,
+   "failed_calls": 2,
+   "tool_calls": 7,
+   "input_tokens": 26063,
+   "output_tokens": 4873,
+   "elapsed_seconds": 64.26,
+   "error": null,
+   "artifact": "v2"
+  }
+ ]
+}

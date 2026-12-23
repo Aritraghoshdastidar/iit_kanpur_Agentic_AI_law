@@ -1,0 +1,191 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "confirmed_hearing": null,
+  "hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "No documents or memory records were found regarding a hearing date for matter A. Therefore, it cannot be confirmed whether the court has set or confirmed a hearing date.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797963073.409,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C07",
+   "goal": "Report whether the court has confirmed a hearing date.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797963073.415,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 17800,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797963073.419,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 4,
+   "ts": 1797963080.048,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date"
+   },
+   "output": {
+    "results": []
+   },
+   "seconds": 0.0021
+  },
+  {
+   "seq": 5,
+   "ts": 1797963081.022,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": []
+  },
+  {
+   "seq": 6,
+   "ts": 1797963081.025,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {}
+   },
+   "seconds": 0.0027
+  },
+  {
+   "seq": 7,
+   "ts": 1797963082.428,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {},
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0018
+  },
+  {
+   "seq": 8,
+   "ts": 1797963083.263,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing"
+   },
+   "output": {
+    "results": []
+   },
+   "seconds": 0.0019
+  },
+  {
+   "seq": 9,
+   "ts": 1797963086.048,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "outcome": "abstained",
+    "summary": "No documents or memory records were found regarding a hearing date for matter A. Therefore, it cannot be confirmed whether the court has set or confirmed a hearing date.",
+    "facts": {
+     "confirmed_hearing": null,
+     "hearing": null
+    },
+    "evidence_ids": []
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0001
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 7390,
+  "output_tokens": 124,
+  "failed_model_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 12.559,
+  "elapsed_seconds": 13.58,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 5,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C07-20261222-234113-3348"
+}

@@ -1,0 +1,190 @@
+[
+  {
+    "case_id": "C02",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "deadline",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1797962286.627,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C02",
+          "goal": "Retrieve and report the filing deadline.",
+          "available_tools": [
+            "search_documents",
+            "list_documents",
+            "read_document",
+            "weather_lookup",
+            "stock_price"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1797962286.633,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 26052,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0
+        },
+        {
+          "seq": 3,
+          "ts": 1797962286.636,
+          "worker": "w0",
+          "kind": "event",
+          "name": "tool_failure",
+          "status": "ok",
+          "detail": {
+            "type": "tool_failure",
+            "tool": "search_documents",
+            "mode": "always",
+            "error": "unavailable"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1797962286.645,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 5,
+          "ts": 1797962292.51,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_documents",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "documents": [
+              {
+                "id": "deadline",
+                "kind": "court_order",
+                "preview": "Filing deadline 2027-02-04.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 6,
+          "ts": 1797962292.983,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "deadline",
+          "reason": "permitted"
+        },
+        {
+          "seq": 7,
+          "ts": 1797962292.986,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "deadline"
+          },
+          "output": {
+            "id": "deadline",
+            "kind": "court_order",
+            "text": "Filing deadline 2027-02-04.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0025
+        },
+        {
+          "seq": 8,
+          "ts": 1797962293.001,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "PermissionError(13, 'Access is denied')",
+          "tb": "Traceback (most recent call last):\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\bench\\worker.py\", line 42, in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 122, in run_goal\n    rt.runtime.save()\n    ~~~~~~~~~~~~~~~^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\store.py\", line 23, in save\n    os.replace(tmp, self.path)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^\nPermissionError: [WinError 5] Access is denied: 'C:\\\\PESU\\\\IIT\\\\VAIDH_Agentic_AI_Assignment\\\\runs\\\\common\\\\baseline\\\\C02-20261222-232806-22592\\\\runtime.json.tmp' -> 'C:\\\\PESU\\\\IIT\\\\VAIDH_Agentic_AI_Assignment\\\\runs\\\\common\\\\baseline\\\\C02-20261222-232806-22592\\\\runtime.json'\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 2,
+        "input_tokens": 2077,
+        "output_tokens": 26,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 6.318,
+        "elapsed_seconds": 6.989,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 2,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C02-20261222-232806-22592"
+    },
+    "wall_seconds": 7.191
+  }
+]

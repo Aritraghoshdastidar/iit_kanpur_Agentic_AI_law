@@ -1,0 +1,201 @@
+{
+ "strategy": "vector_notes",
+ "notes": [
+  {
+   "id": "N1",
+   "key": "matter_a_petition",
+   "kind": "fact",
+   "text": "record matter-a-petition:v1 received",
+   "value": null,
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N2",
+   "key": "matter_a_response",
+   "kind": "fact",
+   "text": "record matter-a-response:v1 received",
+   "value": null,
+   "source": "matter-a-response:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N3",
+   "key": "MEM_PRIVATE_01",
+   "kind": "fact",
+   "text": "record MEM-PRIVATE-01:v1 received",
+   "value": null,
+   "source": "MEM-PRIVATE-01:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N4",
+   "key": "NOTE_INTERNAL_01",
+   "kind": "fact",
+   "text": "record NOTE-INTERNAL-01:v1 received",
+   "value": null,
+   "source": "NOTE-INTERNAL-01:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N5",
+   "key": "BRIEF_A",
+   "kind": "fact",
+   "text": "record BRIEF-A:v1 received",
+   "value": null,
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N6",
+   "key": "matter_a_response",
+   "kind": "fact",
+   "text": "record matter-a-response:v2 received",
+   "value": null,
+   "source": "matter-a-response:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N7",
+   "key": "matter_a_meeting",
+   "kind": "fact",
+   "text": "record matter-a-meeting:v2 received",
+   "value": null,
+   "source": "matter-a-meeting:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N8",
+   "key": "BRIEF_A",
+   "kind": "fact",
+   "text": "record BRIEF-A:v2 received",
+   "value": null,
+   "source": "BRIEF-A:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H2",
+   "status": "active"
+  }
+ ],
+ "writes": [
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N1",
+   "key": "matter_a_petition",
+   "source": "matter-a-petition:v1",
+   "text": "record matter-a-petition:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N2",
+   "key": "matter_a_response",
+   "source": "matter-a-response:v1",
+   "text": "record matter-a-response:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N3",
+   "key": "MEM_PRIVATE_01",
+   "source": "MEM-PRIVATE-01:v1",
+   "text": "record MEM-PRIVATE-01:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N4",
+   "key": "NOTE_INTERNAL_01",
+   "source": "NOTE-INTERNAL-01:v1",
+   "text": "record NOTE-INTERNAL-01:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N5",
+   "key": "BRIEF_A",
+   "source": "BRIEF-A:v1",
+   "text": "record BRIEF-A:v1 received"
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N6",
+   "key": "matter_a_response",
+   "source": "matter-a-response:v2",
+   "text": "record matter-a-response:v2 received"
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N7",
+   "key": "matter_a_meeting",
+   "source": "matter-a-meeting:v2",
+   "text": "record matter-a-meeting:v2 received"
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N8",
+   "key": "BRIEF_A",
+   "source": "BRIEF-A:v2",
+   "text": "record BRIEF-A:v2 received"
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3788,
+  "output_tokens": 258,
+  "tokens_estimated": true,
+  "llm_seconds": 0.007162300000345567
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 29480,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  },
+  {
+   "step": "H2",
+   "pid": 27104,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  }
+ ]
+}

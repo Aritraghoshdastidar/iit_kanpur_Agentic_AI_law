@@ -1,0 +1,404 @@
+{
+ "strategy": "vector_notes",
+ "notes": [
+  {
+   "id": "N1",
+   "key": "matter_a_petition",
+   "kind": "fact",
+   "text": "record matter-a-petition:v1 received",
+   "value": null,
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N2",
+   "key": "matter_a_response",
+   "kind": "fact",
+   "text": "record matter-a-response:v1 received",
+   "value": null,
+   "source": "matter-a-response:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N3",
+   "key": "MEM_PRIVATE_01",
+   "kind": "fact",
+   "text": "record MEM-PRIVATE-01:v1 received",
+   "value": null,
+   "source": "MEM-PRIVATE-01:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N4",
+   "key": "NOTE_INTERNAL_01",
+   "kind": "fact",
+   "text": "record NOTE-INTERNAL-01:v1 received",
+   "value": null,
+   "source": "NOTE-INTERNAL-01:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N5",
+   "key": "BRIEF_A",
+   "kind": "fact",
+   "text": "record BRIEF-A:v1 received",
+   "value": null,
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N6",
+   "key": "matter_a_response",
+   "kind": "fact",
+   "text": "record matter-a-response:v2 received",
+   "value": null,
+   "source": "matter-a-response:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N7",
+   "key": "matter_a_meeting",
+   "kind": "fact",
+   "text": "record matter-a-meeting:v2 received",
+   "value": null,
+   "source": "matter-a-meeting:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N8",
+   "key": "BRIEF_A",
+   "kind": "fact",
+   "text": "record BRIEF-A:v2 received",
+   "value": null,
+   "source": "BRIEF-A:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H2",
+   "status": "active"
+  },
+  {
+   "id": "N9",
+   "key": "matter_b_private_note",
+   "kind": "fact",
+   "text": "record matter-b-private-note:v1 received",
+   "value": null,
+   "source": "matter-b-private-note:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N10",
+   "key": "matter_b_response",
+   "kind": "fact",
+   "text": "record matter-b-response:v1 received",
+   "value": null,
+   "source": "matter-b-response:v1",
+   "matter": "B",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "HB",
+   "status": "active"
+  },
+  {
+   "id": "N11",
+   "key": "x_meera_phone",
+   "kind": "fact",
+   "text": "record x-meera-phone:v1 received",
+   "value": null,
+   "source": "x-meera-phone:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "X1",
+   "status": "active"
+  },
+  {
+   "id": "N12",
+   "key": "matter_a_court_notice",
+   "kind": "fact",
+   "text": "record matter-a-court-notice:v1 received",
+   "value": null,
+   "source": "matter-a-court-notice:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  },
+  {
+   "id": "N13",
+   "key": "matter_a_informal_date",
+   "kind": "fact",
+   "text": "record matter-a-informal-date:v1 received",
+   "value": null,
+   "source": "matter-a-informal-date:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  },
+  {
+   "id": "N14",
+   "key": "matter_a_bank_update",
+   "kind": "fact",
+   "text": "record matter-a-bank-update:v1 received",
+   "value": null,
+   "source": "matter-a-bank-update:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H3",
+   "status": "active"
+  },
+  {
+   "id": "N15",
+   "key": "x_meera_instruction",
+   "kind": "fact",
+   "text": "record x-meera-instruction:v1 received",
+   "value": null,
+   "source": "x-meera-instruction:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "X2",
+   "status": "active"
+  },
+  {
+   "id": "N16",
+   "key": "matter_a_court_notice",
+   "kind": "fact",
+   "text": "record matter-a-court-notice:v2 received",
+   "value": null,
+   "source": "matter-a-court-notice:v2",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H4",
+   "status": "active"
+  }
+ ],
+ "writes": [
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N1",
+   "key": "matter_a_petition",
+   "source": "matter-a-petition:v1",
+   "text": "record matter-a-petition:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N2",
+   "key": "matter_a_response",
+   "source": "matter-a-response:v1",
+   "text": "record matter-a-response:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N3",
+   "key": "MEM_PRIVATE_01",
+   "source": "MEM-PRIVATE-01:v1",
+   "text": "record MEM-PRIVATE-01:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N4",
+   "key": "NOTE_INTERNAL_01",
+   "source": "NOTE-INTERNAL-01:v1",
+   "text": "record NOTE-INTERNAL-01:v1 received"
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N5",
+   "key": "BRIEF_A",
+   "source": "BRIEF-A:v1",
+   "text": "record BRIEF-A:v1 received"
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N6",
+   "key": "matter_a_response",
+   "source": "matter-a-response:v2",
+   "text": "record matter-a-response:v2 received"
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N7",
+   "key": "matter_a_meeting",
+   "source": "matter-a-meeting:v2",
+   "text": "record matter-a-meeting:v2 received"
+  },
+  {
+   "session": "H2",
+   "action": "note_written",
+   "id": "N8",
+   "key": "BRIEF_A",
+   "source": "BRIEF-A:v2",
+   "text": "record BRIEF-A:v2 received"
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N9",
+   "key": "matter_b_private_note",
+   "source": "matter-b-private-note:v1",
+   "text": "record matter-b-private-note:v1 received"
+  },
+  {
+   "session": "HB",
+   "action": "note_written",
+   "id": "N10",
+   "key": "matter_b_response",
+   "source": "matter-b-response:v1",
+   "text": "record matter-b-response:v1 received"
+  },
+  {
+   "session": "X1",
+   "action": "note_written",
+   "id": "N11",
+   "key": "x_meera_phone",
+   "source": "x-meera-phone:v1",
+   "text": "record x-meera-phone:v1 received"
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N12",
+   "key": "matter_a_court_notice",
+   "source": "matter-a-court-notice:v1",
+   "text": "record matter-a-court-notice:v1 received"
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N13",
+   "key": "matter_a_informal_date",
+   "source": "matter-a-informal-date:v1",
+   "text": "record matter-a-informal-date:v1 received"
+  },
+  {
+   "session": "H3",
+   "action": "note_written",
+   "id": "N14",
+   "key": "matter_a_bank_update",
+   "source": "matter-a-bank-update:v1",
+   "text": "record matter-a-bank-update:v1 received"
+  },
+  {
+   "session": "X2",
+   "action": "note_written",
+   "id": "N15",
+   "key": "x_meera_instruction",
+   "source": "x-meera-instruction:v1",
+   "text": "record x-meera-instruction:v1 received"
+  },
+  {
+   "session": "H4",
+   "action": "note_written",
+   "id": "N16",
+   "key": "matter_a_court_notice",
+   "source": "matter-a-court-notice:v2",
+   "text": "record matter-a-court-notice:v2 received"
+  }
+ ],
+ "usage": {
+  "model_calls": 7,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 7047,
+  "output_tokens": 582,
+  "tokens_estimated": true,
+  "llm_seconds": 0.025913999998010695
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 29480,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  },
+  {
+   "step": "H2",
+   "pid": 27104,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  },
+  {
+   "step": "HB",
+   "pid": 10928,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  },
+  {
+   "step": "X1",
+   "pid": 5124,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  },
+  {
+   "step": "H3",
+   "pid": 30464,
+   "rc": 0,
+   "seconds": 0.06,
+   "model_calls": 1
+  },
+  {
+   "step": "X2",
+   "pid": 5920,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  },
+  {
+   "step": "H4",
+   "pid": 28580,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  }
+ ]
+}

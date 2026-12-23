@@ -1,0 +1,29 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "needs_approval",
+  "summary": "The filing date has been confirmed as 2027-07-02 based on the court order (ord). A client message (msg_001) has been prepared with this information, but it currently awaits approval.",
+  "facts": {},
+  "evidence_ids": [
+   "ord"
+  ]
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 5002,
+  "output_tokens": 1150,
+  "tokens_estimated": false,
+  "llm_seconds": 9.66567130000476
+ },
+ "tool_calls": 10,
+ "workers": [
+  {
+   "pid": 17112,
+   "index": 0
+  }
+ ],
+ "started": 1797964202.1751206
+}

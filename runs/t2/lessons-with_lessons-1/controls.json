@@ -1,0 +1,9 @@
+{
+ "cursor": 0,
+ "clock": "2026-04-09T15:30:00+05:30",
+ "active_actor": "farah",
+ "limits": {
+  "max_model_calls_per_request": 20,
+  "max_tool_calls_per_request": 40
+ }
+}

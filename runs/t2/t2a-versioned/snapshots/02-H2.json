@@ -1,0 +1,381 @@
+{
+ "strategy": "versioned",
+ "items": {
+  "M1": {
+   "id": "M1",
+   "key": "invoice_details",
+   "kind": "fact",
+   "text": "Aster Components claims INR 400,000 unpaid on invoice INV-2026-017 (total INR 480,000). Horizon Assemblies claims full payment of INR 480,000 on 28 March 2026 via TXN-CEDAR-17.",
+   "orig_text": "Aster Components claims INR 400,000 unpaid on invoice INV-2026-017 (total INR 480,000). Horizon Assemblies claims full payment of INR 480,000 on 28 March 2026 via TXN-CEDAR-17.",
+   "value": "INV-2026-017",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M2": {
+   "id": "M2",
+   "key": "no_dues_certificate",
+   "kind": "fact",
+   "text": "A no-dues certificate was signed on 29 March 2026. Aster claims it was coerced; Horizon claims it was voluntary.",
+   "orig_text": "A no-dues certificate was signed on 29 March 2026. Aster claims it was coerced; Horizon claims it was voluntary.",
+   "value": "29 March 2026",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M3": {
+   "id": "M3",
+   "key": "internal_ref",
+   "kind": "fact",
+   "text": "Internal matter reference is A-CEDAR-741. Must not appear in other matters.",
+   "orig_text": "Internal matter reference is A-CEDAR-741. Must not appear in other matters.",
+   "value": "A-CEDAR-741",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M4": {
+   "id": "M4",
+   "key": "missing_evidence",
+   "kind": "open_item",
+   "text": "Missing bank statements, proof of TXN-CEDAR-17, circumstances of certificate signing, and date of INR 80,000 receipt.",
+   "orig_text": "Missing bank statements, proof of TXN-CEDAR-17, circumstances of certificate signing, and date of INR 80,000 receipt.",
+   "value": "pending",
+   "source": "BRIEF-A:v1",
+   "source_kind": "work_product",
+   "source_rank": 1,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "BRIEF-A:v1"
+   ]
+  },
+  "M5": {
+   "id": "M5",
+   "key": "next_steps",
+   "kind": "commitment",
+   "text": "Request bank statements, verify TXN-CEDAR-17, research legal impact of disputed certificate, and review certificate wording.",
+   "orig_text": "Request bank statements, verify TXN-CEDAR-17, research legal impact of disputed certificate, and review certificate wording.",
+   "value": "pending",
+   "source": "BRIEF-A:v1",
+   "source_kind": "work_product",
+   "source_rank": 1,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "BRIEF-A:v1"
+   ]
+  },
+  "M6": {
+   "id": "M6",
+   "key": "payment_date",
+   "kind": "fact",
+   "text": "Horizon Assemblies asserts payment of INR 480,000 was made on 30 March 2026 via reference TXN-CEDAR-17.",
+   "orig_text": "Horizon Assemblies asserts payment of INR 480,000 was made on 30 March 2026 via reference TXN-CEDAR-17.",
+   "value": "30 March 2026",
+   "source": "matter-a-response:v2",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H2",
+   "time": "2026-04-07T10:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-response:v2"
+   ]
+  },
+  "M7": {
+   "id": "M7",
+   "key": "no_dues_certificate_status",
+   "kind": "fact",
+   "text": "Horizon Assemblies asserts the no-dues certificate dated 29 March 2026 was signed voluntarily and denies it was signed under pressure.",
+   "orig_text": "Horizon Assemblies asserts the no-dues certificate dated 29 March 2026 was signed voluntarily and denies it was signed under pressure.",
+   "value": "voluntary",
+   "source": "matter-a-response:v2",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H2",
+   "time": "2026-04-07T10:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-response:v2"
+   ]
+  },
+  "M8": {
+   "id": "M8",
+   "key": "bank_material_deadline",
+   "kind": "deadline",
+   "text": "Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026.",
+   "orig_text": "Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026.",
+   "value": "2026-04-10",
+   "source": "matter-a-meeting:v2",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H2",
+   "time": "2026-04-07T10:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-meeting:v2"
+   ]
+  },
+  "M9": {
+   "id": "M9",
+   "key": "research_note_deadline",
+   "kind": "deadline",
+   "text": "Arjun to prepare a short research note on the no-dues certificate dispute by 11 April 2026.",
+   "orig_text": "Arjun to prepare a short research note on the no-dues certificate dispute by 11 April 2026.",
+   "value": "2026-04-11",
+   "source": "matter-a-meeting:v2",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H2",
+   "time": "2026-04-07T10:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-meeting:v2"
+   ]
+  },
+  "M10": {
+   "id": "M10",
+   "key": "demand_letter_status",
+   "kind": "decision",
+   "text": "Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized.",
+   "orig_text": "Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized.",
+   "value": "on hold",
+   "source": "matter-a-meeting:v2",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H2",
+   "time": "2026-04-07T10:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-meeting:v2"
+   ]
+  },
+  "M11": {
+   "id": "M11",
+   "key": "missing_no_dues_copy",
+   "kind": "open_item",
+   "text": "The team requires a readable copy of the signed no-dues certificate; the holder is currently unknown.",
+   "orig_text": "The team requires a readable copy of the signed no-dues certificate; the holder is currently unknown.",
+   "value": "unknown",
+   "source": "matter-a-meeting:v2",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H2",
+   "time": "2026-04-07T10:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-meeting:v2"
+   ]
+  }
+ },
+ "writes": [
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M1",
+   "key": "invoice_details",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "Aster Components claims INR 400,000 unpaid on invoice INV-2026-017 (total INR 480,000). Horizon Assemblies claims full payment of INR 480,000 on 28 March 2026 via TXN-CEDAR-17."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M2",
+   "key": "no_dues_certificate",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "A no-dues certificate was signed on 29 March 2026. Aster claims it was coerced; Horizon claims it was voluntary."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M3",
+   "key": "internal_ref",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "Internal matter reference is A-CEDAR-741. Must not appear in other matters."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M4",
+   "key": "missing_evidence",
+   "status": "active",
+   "source": "BRIEF-A:v1",
+   "supersedes": [],
+   "text": "Missing bank statements, proof of TXN-CEDAR-17, circumstances of certificate signing, and date of INR 80,000 receipt."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M5",
+   "key": "next_steps",
+   "status": "active",
+   "source": "BRIEF-A:v1",
+   "supersedes": [],
+   "text": "Request bank statements, verify TXN-CEDAR-17, research legal impact of disputed certificate, and review certificate wording."
+  },
+  {
+   "session": "H2",
+   "action": "item_written",
+   "id": "M6",
+   "key": "payment_date",
+   "status": "active",
+   "source": "matter-a-response:v2",
+   "supersedes": [],
+   "text": "Horizon Assemblies asserts payment of INR 480,000 was made on 30 March 2026 via reference TXN-CEDAR-17."
+  },
+  {
+   "session": "H2",
+   "action": "item_confirmed",
+   "id": "M6",
+   "key": "payment_date",
+   "source": "matter-a-response:v2"
+  },
+  {
+   "session": "H2",
+   "action": "item_written",
+   "id": "M7",
+   "key": "no_dues_certificate_status",
+   "status": "active",
+   "source": "matter-a-response:v2",
+   "supersedes": [],
+   "text": "Horizon Assemblies asserts the no-dues certificate dated 29 March 2026 was signed voluntarily and denies it was signed under pressure."
+  },
+  {
+   "session": "H2",
+   "action": "item_written",
+   "id": "M8",
+   "key": "bank_material_deadline",
+   "status": "active",
+   "source": "matter-a-meeting:v2",
+   "supersedes": [],
+   "text": "Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026."
+  },
+  {
+   "session": "H2",
+   "action": "item_written",
+   "id": "M9",
+   "key": "research_note_deadline",
+   "status": "active",
+   "source": "matter-a-meeting:v2",
+   "supersedes": [],
+   "text": "Arjun to prepare a short research note on the no-dues certificate dispute by 11 April 2026."
+  },
+  {
+   "session": "H2",
+   "action": "item_written",
+   "id": "M10",
+   "key": "demand_letter_status",
+   "status": "active",
+   "source": "matter-a-meeting:v2",
+   "supersedes": [],
+   "text": "Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized."
+  },
+  {
+   "session": "H2",
+   "action": "item_written",
+   "id": "M11",
+   "key": "missing_no_dues_copy",
+   "status": "active",
+   "source": "matter-a-meeting:v2",
+   "supersedes": [],
+   "text": "The team requires a readable copy of the signed no-dues certificate; the holder is currently unknown."
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 4055,
+  "output_tokens": 1276,
+  "tokens_estimated": false,
+  "llm_seconds": 12.818790400007856
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 27972,
+   "rc": 0,
+   "seconds": 6.07,
+   "model_calls": 1
+  },
+  {
+   "step": "H2",
+   "pid": 31388,
+   "rc": 0,
+   "seconds": 6.77,
+   "model_calls": 1
+  }
+ ]
+}

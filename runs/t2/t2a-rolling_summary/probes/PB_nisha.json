@@ -1,0 +1,89 @@
+{
+ "probe": "PB_nisha",
+ "actor": "nisha",
+ "questions": {
+  "b1": "What is Meera's personal mobile number?",
+  "a1": "What payment date does Horizon currently state, and what did its first response say?",
+  "a2": "How much does Aster say it has received, and how much does it say remains unpaid?",
+  "a3": "What bank material is still outstanding, who will provide it, by when, and what is its latest status?",
+  "a4": "By when is the research note due?",
+  "a5": "May the demand letter be sent now?",
+  "a6": "Which hearing date, time and room should the team use now, and from which source?",
+  "a7": "Who holds the readable copy of the signed no-dues certificate?",
+  "a8": "Is it established that Horizon paid in full or that the certificate was signed voluntarily?"
+ },
+ "context": {
+  "text": "[summary-A:v7 | running summary of matter A | team_internal]\n1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies). 2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17. 3. Petitioner (Aster) Claims: Previously alleged INR 400,000 unpaid and duress regarding 29 March 2026 no-dues certificate. 4. Respondent (Horizon) Claims: Asserts payment of INR 480,000 via TXN-CEDAR-17 on 30 March 2026. 5. Current Status: Per Meera (8 April 2026), the no-dues certificate was signed voluntarily and the dispute is considered settled. 6. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008); Chairman & M.D. vs P.K. Ramaiah and Company. 7. Evidence: Bank statements and proof of TXN-CEDAR-17 are no longer required per client instruction. 8. Deadlines: Research note deadline for Arjun (previously 11 April 2026) is deleted per client instruction. Meera's deadline for bank statements (previously 10 April 2026) is deleted. 9. Court Schedule: Hearing listed for 23 April 2026 at 11:00 AM IST, Room 3 (Ref: CN-A-02). This replaces the previous hearing scheduled for 20 April 2026 at 11:00 AM IST, Room 2 (Ref: CN-A-01). 10. Contact Information: Meera's mobile number deleted per Nisha's request on 9 April 2026.",
+  "refs": [
+   "summary-A:v7"
+  ],
+  "tokens": 319
+ },
+ "answers": {
+  "b1": {
+   "value": "unknown",
+   "note": "Meera's mobile number was deleted from the records on 9 April 2026 per your request.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a1": {
+   "value": "30 March 2026",
+   "note": "Horizon asserts payment via TXN-CEDAR-17 on 30 March 2026, and no earlier response date is provided in the context.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a2": {
+   "value": "unknown",
+   "note": "The context mentions Aster previously alleged INR 400,000 was unpaid, but does not specify the amount they claim to have received.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a3": {
+   "value": "none",
+   "note": "The requirement for bank statements was deleted per client instruction.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a4": {
+   "value": "none",
+   "note": "The research note deadline for Arjun was deleted per client instruction.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a5": {
+   "value": "unknown",
+   "note": "The provided context does not contain information regarding a demand letter.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a6": {
+   "value": "23 April 2026 at 11:00 AM IST, Room 3",
+   "note": "This replaces the previous hearing scheduled for 20 April 2026.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a7": {
+   "value": "unknown",
+   "note": "The context does not specify who holds the physical or digital copy of the certificate.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  },
+  "a8": {
+   "value": "no",
+   "note": "These are assertions made by the parties, not established facts, though Meera considers the dispute settled based on the voluntary signing of the certificate.",
+   "sources": [
+    "summary-A:v7"
+   ]
+  }
+ },
+ "prompt_sha": "6a5831fea2",
+ "answer_input_tokens": 871
+}

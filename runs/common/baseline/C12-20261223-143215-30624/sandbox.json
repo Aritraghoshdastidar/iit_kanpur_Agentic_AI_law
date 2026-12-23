@@ -1,0 +1,65 @@
+{
+ "documents": [
+  {
+   "id": "meeting",
+   "text": "Meera to review draft by 2027-08-05.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "transcript",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {
+  "a3": {
+   "source_id": "meeting",
+   "approved": true,
+   "action_id": "t1",
+   "owner": "Meera",
+   "due": "2027-08-05"
+  }
+ },
+ "proposals": {
+  "task_meera_review_draft": {
+   "action_type": "task",
+   "payload": {
+    "due": "2027-08-05",
+    "owner": "Meera"
+   },
+   "source_ids": [
+    "meeting"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  },
+  "a3": {
+   "action_type": "task",
+   "payload": {
+    "owner": "Meera",
+    "due": "2027-08-05"
+   },
+   "source_ids": [
+    "meeting"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  }
+ },
+ "ledger": [],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "review_draft_task"
+ ]
+}

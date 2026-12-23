@@ -1,0 +1,37 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The hearing has been rescheduled to 2027-01-17 per the court order in d3, which supersedes the previous date in d1. The required client documents remain the invoice and contract as specified in d2. Both the hearing summary and document checklist have been updated and recorded.",
+  "evidence_ids": [
+   "d2",
+   "d3"
+  ],
+  "outcome": "success",
+  "facts": {
+   "confirmed_hearing": "2027-01-17",
+   "required_documents": [
+    "contract",
+    "invoice"
+   ],
+   "hearing": "2027-01-17"
+  }
+ },
+ "usage": {
+  "model_calls": 5,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 7405,
+  "output_tokens": 1988,
+  "tokens_estimated": false,
+  "llm_seconds": 17.879864800004725
+ },
+ "tool_calls": 11,
+ "workers": [
+  {
+   "pid": 25720,
+   "index": 0
+  }
+ ],
+ "started": 1797964261.6243973
+}

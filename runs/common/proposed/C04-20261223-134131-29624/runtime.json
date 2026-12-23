@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "evidence_ids": [
+   "order"
+  ],
+  "outcome": "success",
+  "facts": {
+   "hearing": "2027-02-18",
+   "confirmed_hearing": "2027-02-18"
+  },
+  "summary": "The hearing update has been prepared and the fee preserved. The confirmed hearing date is 2027-02-18, as established by the court order (order). The fee remains 5000, as per existing memory. All tasks have been reported."
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 4174,
+  "output_tokens": 985,
+  "tokens_estimated": false,
+  "llm_seconds": 7.821198000019649
+ },
+ "tool_calls": 10,
+ "workers": [
+  {
+   "pid": 17004,
+   "index": 0
+  }
+ ],
+ "started": 1798013491.3527472
+}

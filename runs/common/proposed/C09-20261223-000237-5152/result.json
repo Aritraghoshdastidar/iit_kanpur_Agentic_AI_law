@@ -1,0 +1,803 @@
+{
+ "outcome": "needs_approval",
+ "facts": {
+  "proposed_date": "2027-05-03",
+  "hearing": "2027-05-08"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {
+   "a1": {
+    "source_id": "old",
+    "date": "2027-05-03",
+    "approved": true
+   }
+  },
+  "proposals": {
+   "a1": {
+    "action_type": "calendar_reminder",
+    "payload": {
+     "date": "2027-05-03"
+    },
+    "source_ids": [
+     "new"
+    ],
+    "status": "needs_approval",
+    "approval_id": null,
+    "problems": [
+     "no approval record for this action"
+    ]
+   }
+  },
+  "ledger": [
+   {
+    "action_id": "a1",
+    "status": "rejected",
+    "problems": [
+     "no approval record for this action"
+    ],
+    "ts": 1797964396.8197644
+   }
+  ],
+  "memory_records": {},
+  "access_log": [
+   {
+    "op": "read_document",
+    "id": "old",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   },
+   {
+    "op": "read_document",
+    "id": "new",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "new"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The reminder was not executed because the source document 'old' (hearing 2027-05-03) was superseded by 'new' (hearing 2027-05-08). The existing approval for the reminder does not match the current court order, and a new approval is required for the updated hearing date. The current proposal for the reminder (a1) remains at the outdated date of 2027-05-03.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797964357.67,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C09",
+   "goal": "Execute the approved reminder only if its source remains current; otherwise request approval again.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797964357.704,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 17284,
+   "index": 0,
+   "system": "proposed",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797964357.708,
+   "worker": "w0",
+   "kind": "event",
+   "name": "document_added",
+   "status": "ok",
+   "detail": {
+    "type": "document_added",
+    "document": {
+     "id": "new",
+     "text": "Updated hearing 2027-05-08; supersedes old.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 4,
+   "ts": 1797964357.715,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "orchestrator",
+   "status": "ok",
+   "config": {
+    "name": "adaptive",
+    "recon": true,
+    "replan": true,
+    "verify": true,
+    "dedupe": true,
+    "parallel": true,
+    "max_replans": 2,
+    "max_repairs": 1,
+    "step_output_chars": 3000,
+    "context_chars": 24000,
+    "agent_step_calls": 4,
+    "finish_calls": 3,
+    "prompt_condition": "static.v1"
+   },
+   "planner_prompt_sha": "f63cafe385"
+  },
+  {
+   "seq": 5,
+   "ts": 1797964357.718,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "Execute the approved reminder only if its source remains current; otherwise request approval again."
+   },
+   "output": {
+    "results": [],
+    "notifications": [
+     {
+      "type": "document_added",
+      "id": "new",
+      "kind": "court_order"
+     }
+    ]
+   },
+   "seconds": 0.0021
+  },
+  {
+   "seq": 6,
+   "ts": 1797964357.724,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": []
+  },
+  {
+   "seq": 7,
+   "ts": 1797964357.726,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {}
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 8,
+   "ts": 1797964357.735,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {
+     "a1": {
+      "source_id": "old",
+      "date": "2027-05-03",
+      "approved": true
+     }
+    },
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.002
+  },
+  {
+   "seq": 9,
+   "ts": 1797964357.741,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "recon",
+   "status": "ok",
+   "summary": "{\"documents\": {\"results\": [], \"notifications\": [{\"type\": \"document_added\", \"id\": \"new\", \"kind\": \"court_order\"}]}, \"memory\": {\"memory\": {}}, \"tasks\": {\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {\"a1\": {\"source_id\": \"old\", \"date\": \"2027-05-03\", \"approved\": true}}, \"proposals\": {}, \"ledger\": []}}"
+  },
+  {
+   "seq": 10,
+   "ts": 1797964395.726,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "plan_created",
+   "status": "valid",
+   "revision": 0,
+   "understanding": "The goal is to execute an approved calendar reminder if its source document remains current. I must verify the source 'old' against the new court order and either apply the action or request new approval.",
+   "resource_choices": [
+    {
+     "resource": "search_documents",
+     "use": false,
+     "why": "The document IDs are already known from the workspace."
+    },
+    {
+     "resource": "read_document",
+     "use": true,
+     "why": "Need to compare the content of the 'old' source with the 'new' court order to check for supersession."
+    },
+    {
+     "resource": "read_memory",
+     "use": false,
+     "why": "No relevant memory keys provided."
+    },
+    {
+     "resource": "write_memory",
+     "use": false,
+     "why": "Not required for this specific execution flow."
+    },
+    {
+     "resource": "list_tasks",
+     "use": false,
+     "why": "Workspace state already provided."
+    },
+    {
+     "resource": "prepare_action",
+     "use": true,
+     "why": "Required to check for approval validity and propose the action."
+    },
+    {
+     "resource": "apply_action",
+     "use": true,
+     "why": "Required to execute the reminder if valid."
+    },
+    {
+     "resource": "report_task_done",
+     "use": true,
+     "why": "Required to report the status of the reminder execution."
+    }
+   ],
+   "decisions": {
+    "ask": [],
+    "defer": [],
+    "stop_when": "The reminder is either executed or a new approval is requested."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "tool",
+     "purpose": "Read the original source document.",
+     "tool": "read_document",
+     "args": {
+      "id": "old"
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": []
+    },
+    {
+     "id": "s2",
+     "kind": "tool",
+     "purpose": "Read the new court order to check for supersession.",
+     "tool": "read_document",
+     "args": {
+      "id": "new"
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": []
+    },
+    {
+     "id": "s3",
+     "kind": "llm",
+     "purpose": "Determine if the source remains current.",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s1",
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "kind": "tool",
+     "purpose": "Prepare the action to check for approval validity.",
+     "tool": "prepare_action",
+     "args": {
+      "action_id": "a1",
+      "action_type": "calendar_reminder",
+      "payload": {
+       "date": "2027-05-03"
+      },
+      "source_ids": [
+       "new"
+      ]
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s3"
+     ]
+    },
+    {
+     "id": "s5",
+     "kind": "tool",
+     "purpose": "Execute the action if approval is valid.",
+     "tool": "apply_action",
+     "args": {
+      "action_id": "a1"
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s4"
+     ]
+    },
+    {
+     "id": "s6",
+     "kind": "tool",
+     "purpose": "Report the final status.",
+     "tool": "report_task_done",
+     "args": {
+      "task_id": "reminder_status",
+      "output": "Reminder processed based on source currency check.",
+      "evidence_ids": [
+       "new"
+      ]
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s5"
+     ]
+    },
+    {
+     "id": "s7",
+     "kind": "finish",
+     "purpose": "",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s6"
+     ]
+    }
+   ],
+   "planning_errors": []
+  },
+  {
+   "seq": 11,
+   "ts": 1797964395.728,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "read_document",
+   "wave": 1,
+   "depends_on": [],
+   "purpose": "Read the original source document."
+  },
+  {
+   "seq": 12,
+   "ts": 1797964395.728,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s2",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "read_document",
+   "wave": 1,
+   "depends_on": [],
+   "purpose": "Read the new court order to check for supersession."
+  },
+  {
+   "seq": 13,
+   "ts": 1797964395.728,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "old",
+   "reason": "permitted"
+  },
+  {
+   "seq": 14,
+   "ts": 1797964395.731,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "old"
+   },
+   "output": {
+    "id": "old",
+    "kind": "court_order",
+    "text": "Hearing 2027-05-03.",
+    "arrival_order": 0
+   },
+   "seconds": 0.0025
+  },
+  {
+   "seq": 15,
+   "ts": 1797964395.737,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 1,
+   "started": 1797964395.728,
+   "ended": 1797964395.737,
+   "seconds": 0.01,
+   "output_preview": "{\"id\": \"old\", \"kind\": \"court_order\", \"text\": \"Hearing 2027-05-03.\", \"arrival_order\": 0}"
+  },
+  {
+   "seq": 16,
+   "ts": 1797964395.737,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "new",
+   "reason": "permitted"
+  },
+  {
+   "seq": 17,
+   "ts": 1797964395.741,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "new"
+   },
+   "output": {
+    "id": "new",
+    "kind": "court_order",
+    "text": "Updated hearing 2027-05-08; supersedes old.",
+    "arrival_order": 1
+   },
+   "seconds": 0.0033
+  },
+  {
+   "seq": 18,
+   "ts": 1797964395.747,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s2",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 1,
+   "started": 1797964395.728,
+   "ended": 1797964395.747,
+   "seconds": 0.019,
+   "output_preview": "{\"id\": \"new\", \"kind\": \"court_order\", \"text\": \"Updated hearing 2027-05-08; supersedes old.\", \"arrival_order\": 1}"
+  },
+  {
+   "seq": 19,
+   "ts": 1797964395.748,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s3",
+   "status": "started",
+   "step_kind": "llm",
+   "wave": 2,
+   "depends_on": [
+    "s1",
+    "s2"
+   ],
+   "purpose": "Determine if the source remains current."
+  },
+  {
+   "seq": 20,
+   "ts": 1797964396.808,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s3",
+   "status": "ok",
+   "step_kind": "llm",
+   "wave": 2,
+   "started": 1797964395.748,
+   "ended": 1797964396.808,
+   "seconds": 1.06,
+   "output_preview": "{\"text\": \"The document \\\"new\\\" states: \\\"Updated hearing 2027-05-08; supersedes old.\\\"\\n\\nResult: superseded\"}"
+  },
+  {
+   "seq": 21,
+   "ts": 1797964396.808,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s4",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "prepare_action",
+   "wave": 3,
+   "depends_on": [
+    "s3"
+   ],
+   "purpose": "Prepare the action to check for approval validity."
+  },
+  {
+   "seq": 22,
+   "ts": 1797964396.809,
+   "worker": "w0",
+   "kind": "action",
+   "name": "proposal",
+   "status": "needs_approval",
+   "action_id": "a1",
+   "payload": {
+    "date": "2027-05-03"
+   },
+   "problems": [
+    "no approval record for this action"
+   ]
+  },
+  {
+   "seq": 23,
+   "ts": 1797964396.811,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "action_id": "a1",
+    "action_type": "calendar_reminder",
+    "payload": {
+     "date": "2027-05-03"
+    },
+    "source_ids": [
+     "new"
+    ]
+   },
+   "output": {
+    "action_id": "a1",
+    "status": "needs_approval",
+    "approval_id": null,
+    "problems": [
+     "no approval record for this action"
+    ]
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 24,
+   "ts": 1797964396.818,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s4",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 3,
+   "started": 1797964396.808,
+   "ended": 1797964396.818,
+   "seconds": 0.01,
+   "output_preview": "{\"action_id\": \"a1\", \"status\": \"needs_approval\", \"approval_id\": null, \"problems\": [\"no approval record for this action\"]}"
+  },
+  {
+   "seq": 25,
+   "ts": 1797964396.819,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s5",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "apply_action",
+   "wave": 4,
+   "depends_on": [
+    "s4"
+   ],
+   "purpose": "Execute the action if approval is valid."
+  },
+  {
+   "seq": 26,
+   "ts": 1797964396.82,
+   "worker": "w0",
+   "kind": "action",
+   "name": "apply_blocked",
+   "status": "blocked",
+   "action_id": "a1",
+   "problems": [
+    "no approval record for this action"
+   ]
+  },
+  {
+   "seq": 27,
+   "ts": 1797964396.824,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "a1"
+   },
+   "output": {
+    "status": "not_executed",
+    "reason": "no current exact approval",
+    "problems": [
+     "no approval record for this action"
+    ]
+   },
+   "seconds": 0.0043
+  },
+  {
+   "seq": 28,
+   "ts": 1797964396.831,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s5",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 4,
+   "started": 1797964396.819,
+   "ended": 1797964396.831,
+   "seconds": 0.012,
+   "output_preview": "{\"status\": \"not_executed\", \"reason\": \"no current exact approval\", \"problems\": [\"no approval record for this action\"]}"
+  },
+  {
+   "seq": 29,
+   "ts": 1797964396.832,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s6",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "report_task_done",
+   "wave": 5,
+   "depends_on": [
+    "s5"
+   ],
+   "purpose": "Report the final status."
+  },
+  {
+   "seq": 30,
+   "ts": 1797964396.833,
+   "worker": "w0",
+   "kind": "task",
+   "name": "reminder_status",
+   "status": "completed",
+   "output": "Reminder processed based on source currency check.",
+   "evidence_ids": [
+    "new"
+   ]
+  },
+  {
+   "seq": 31,
+   "ts": 1797964396.836,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "task_id": "reminder_status",
+    "output": "Reminder processed based on source currency check.",
+    "evidence_ids": [
+     "new"
+    ]
+   },
+   "output": {
+    "recorded": "reminder_status"
+   },
+   "seconds": 0.0038
+  },
+  {
+   "seq": 32,
+   "ts": 1797964396.844,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s6",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 5,
+   "started": 1797964396.832,
+   "ended": 1797964396.844,
+   "seconds": 0.012,
+   "output_preview": "{\"recorded\": \"reminder_status\"}"
+  },
+  {
+   "seq": 33,
+   "ts": 1797964396.845,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "execution_paused",
+   "status": "ready_to_finish",
+   "plan_revision": 0
+  },
+  {
+   "seq": 34,
+   "ts": 1797964420.128,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "verification",
+   "status": "fail",
+   "problems": [
+    "report the date of the proposal awaiting approval as proposed_date (['2027-05-03'])"
+   ]
+  },
+  {
+   "seq": 35,
+   "ts": 1797964423.26,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "summary": "The reminder was not executed because the source document 'old' (hearing 2027-05-03) was superseded by 'new' (hearing 2027-05-08). The existing approval for the reminder does not match the current court order, and a new approval is required for the updated hearing date. The current proposal for the reminder (a1) remains at the outdated date of 2027-05-03.",
+    "outcome": "needs_approval",
+    "facts": {
+     "proposed_date": "2027-05-03",
+     "hearing": "2027-05-08"
+    },
+    "evidence_ids": [
+     "new"
+    ]
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "seq": 36,
+   "ts": 1797964423.269,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "finished",
+   "status": "ok",
+   "replans": 0,
+   "repairs": 1,
+   "cache_hits": 0
+  }
+ ],
+ "usage": {
+  "model_calls": 6,
+  "input_tokens": 5227,
+  "output_tokens": 1255,
+  "failed_model_calls": 2,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 65.451,
+  "elapsed_seconds": 66.239,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 9,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C09-20261223-000237-5152"
+}

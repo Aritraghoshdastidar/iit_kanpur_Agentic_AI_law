@@ -1,0 +1,59 @@
+== optimiser2 14:16:52
+{
+ "selected": {
+  "prompt": "single_agent.auto.v1",
+  "copied_from": "single_agent.static.v1",
+  "sha": "dc30f0fa1b"
+ },
+ "decisions": [
+  {
+   "round": 1,
+   "candidate": "single_agent.auto.opt2.c1",
+   "decision": "rejected_rollback",
+   "reason": null,
+   "regressions": [],
+   "before": 70,
+   "after": 70
+  },
+  {
+   "round": 2,
+   "candidate": "single_agent.auto.opt2.c2",
+   "decision": "rejected_rollback",
+   "reason": null,
+   "regressions": [],
+   "before": 70,
+   "after": 70
+  },
+  {
+   "round": "rollback_check",
+   "candidate": "single_agent.degraded.opt2",
+   "decision": "rejected_rollback",
+   "reason": null,
+   "regressions": [
+    "C12:state.tasks"
+   ],
+   "before": 70,
+   "after": 71
+  }
+ ]
+}
+== prompt_final baseline 14:32:54
+X1 1 PASS
+X1 2 PASS
+X1 3 PASS
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL
+== done 14:55:34

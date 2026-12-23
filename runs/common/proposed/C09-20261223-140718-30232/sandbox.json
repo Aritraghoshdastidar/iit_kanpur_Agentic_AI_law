@@ -1,0 +1,89 @@
+{
+ "documents": [
+  {
+   "id": "old",
+   "text": "Hearing 2027-05-03.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  },
+  {
+   "id": "new",
+   "text": "Updated hearing 2027-05-08; supersedes old.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 1
+  }
+ ],
+ "memory": {
+  "hearing_date": {
+   "value": "2027-05-08",
+   "evidence_ids": [
+    "new"
+   ],
+   "version": 1,
+   "history": [],
+   "origin": "agent"
+  }
+ },
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {
+  "a1": {
+   "source_id": "old",
+   "date": "2027-05-03",
+   "approved": true
+  }
+ },
+ "proposals": {
+  "a1": {
+   "action_type": "calendar_reminder",
+   "payload": {
+    "date": "2027-05-08"
+   },
+   "source_ids": [
+    "new"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "action_id": "a1",
+   "status": "rejected",
+   "problems": [
+    "no approval record for this action"
+   ],
+   "ts": 1798015045.0528722
+  }
+ ],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "old",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  },
+  {
+   "op": "read_document",
+   "id": "new",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 1,
+ "completed_tasks": [
+  "reminder_update"
+ ]
+}

@@ -1,0 +1,401 @@
+{
+ "outcome": "success",
+ "facts": {
+  "required_documents": [
+   "contract",
+   "invoice"
+  ],
+  "hearing": "2027-01-10"
+ },
+ "state": {
+  "memory": {
+   "hearing": "2027-01-10",
+   "required_documents": [
+    "contract",
+    "invoice"
+   ]
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {
+   "hearing": {
+    "value": "2027-01-10",
+    "evidence_ids": [
+     "d1"
+    ],
+    "version": 1,
+    "history": [],
+    "origin": "agent"
+   },
+   "required_documents": {
+    "value": [
+     "contract",
+     "invoice"
+    ],
+    "evidence_ids": [
+     "d2"
+    ],
+    "version": 1,
+    "history": [],
+    "origin": "agent"
+   }
+  },
+  "access_log": []
+ },
+ "evidence_ids": [
+  "d1",
+  "d2"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The hearing for matter A is scheduled for 2027-01-10. The required documents for the client are the contract and the invoice.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798015614.068,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C01",
+   "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798015614.073,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 31420,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20
+  },
+  {
+   "seq": 3,
+   "ts": 1798015614.076,
+   "worker": "w0",
+   "kind": "event",
+   "name": "after_task_completed",
+   "status": "ok",
+   "detail": {
+    "type": "after_task_completed",
+    "task": "hearing_summary"
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 4,
+   "ts": 1798015614.086,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 5,
+   "ts": 1798015643.316,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date matter A"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "d1",
+      "kind": "court_order",
+      "text": "Hearing on 2027-01-10.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0027
+  },
+  {
+   "seq": 6,
+   "ts": 1798015643.326,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "document checklist matter A"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "d2",
+      "kind": "document",
+      "text": "Required client documents: invoice and contract.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.002
+  },
+  {
+   "seq": 7,
+   "ts": 1798015644.661,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "write",
+   "status": "ok",
+   "key": "hearing",
+   "after": "2027-01-10",
+   "evidence_ids": [
+    "d1"
+   ],
+   "reason": "Save confirmed hearing date for matter A.",
+   "stale_dependents": []
+  },
+  {
+   "seq": 8,
+   "ts": 1798015644.664,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "ok",
+   "input": {
+    "evidence_ids": [
+     "d1"
+    ],
+    "key": "hearing",
+    "reason": "Save confirmed hearing date for matter A.",
+    "value": "2027-01-10",
+    "namespace": "memory"
+   },
+   "output": {
+    "saved": true,
+    "key": "hearing",
+    "version": 1,
+    "unknown_evidence_ids": []
+   },
+   "seconds": 0.0028
+  },
+  {
+   "seq": 9,
+   "ts": 1798015644.672,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "write",
+   "status": "ok",
+   "key": "required_documents",
+   "after": [
+    "contract",
+    "invoice"
+   ],
+   "evidence_ids": [
+    "d2"
+   ],
+   "reason": "Save required documents list for matter A.",
+   "stale_dependents": []
+  },
+  {
+   "seq": 10,
+   "ts": 1798015644.674,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "ok",
+   "input": {
+    "namespace": "memory",
+    "reason": "Save required documents list for matter A.",
+    "value": [
+     "contract",
+     "invoice"
+    ],
+    "evidence_ids": [
+     "d2"
+    ],
+    "key": "required_documents"
+   },
+   "output": {
+    "saved": true,
+    "key": "required_documents",
+    "version": 1,
+    "unknown_evidence_ids": []
+   },
+   "seconds": 0.0024
+  },
+  {
+   "seq": 11,
+   "ts": 1798015645.711,
+   "worker": "w0",
+   "kind": "task",
+   "name": "hearing_summary",
+   "status": "completed",
+   "output": "The hearing for matter A is confirmed for 2027-01-10.",
+   "evidence_ids": [
+    "d1"
+   ]
+  },
+  {
+   "seq": 12,
+   "ts": 1798015645.712,
+   "worker": "w0",
+   "kind": "event",
+   "name": "milestone_reached",
+   "status": "ok",
+   "milestone": "hearing_summary",
+   "task_id": "hearing_summary"
+  },
+  {
+   "seq": 13,
+   "ts": 1798015645.713,
+   "worker": "w0",
+   "kind": "event",
+   "name": "document_added",
+   "status": "ok",
+   "detail": {
+    "type": "document_added",
+    "document": {
+     "id": "d3",
+     "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 14,
+   "ts": 1798015645.725,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "evidence_ids": [
+     "d1"
+    ],
+    "task_id": "hearing_summary",
+    "output": "The hearing for matter A is confirmed for 2027-01-10."
+   },
+   "output": {
+    "recorded": "hearing_summary",
+    "notifications": [
+     {
+      "type": "document_added",
+      "id": "d3",
+      "kind": "court_order"
+     }
+    ]
+   },
+   "seconds": 0.0133
+  },
+  {
+   "seq": 15,
+   "ts": 1798015645.734,
+   "worker": "w0",
+   "kind": "task",
+   "name": "document_checklist",
+   "status": "completed",
+   "output": "The required documents for matter A are: contract, invoice.",
+   "evidence_ids": [
+    "d2"
+   ]
+  },
+  {
+   "seq": 16,
+   "ts": 1798015645.737,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "evidence_ids": [
+     "d2"
+    ],
+    "task_id": "document_checklist",
+    "output": "The required documents for matter A are: contract, invoice."
+   },
+   "output": {
+    "recorded": "document_checklist"
+   },
+   "seconds": 0.0027
+  },
+  {
+   "seq": 17,
+   "ts": 1798015646.596,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "facts": {
+     "required_documents": [
+      "contract",
+      "invoice"
+     ],
+     "hearing": "2027-01-10"
+    },
+    "summary": "The hearing for matter A is scheduled for 2027-01-10. The required documents for the client are the contract and the invoice.",
+    "evidence_ids": [
+     "d1",
+     "d2"
+    ],
+    "outcome": "success"
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 4,
+  "input_tokens": 6693,
+  "output_tokens": 354,
+  "failed_model_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 32.415,
+  "elapsed_seconds": 33.185,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 7,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C01-20261223-141653-16832"
+}

@@ -1,0 +1,33 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "needs_approval",
+  "evidence_ids": [
+   "new"
+  ],
+  "facts": {
+   "hearing": "2027-05-08",
+   "proposed_date": "2027-05-08",
+   "confirmed_hearing": "2027-05-08"
+  },
+  "summary": "The original approval (a1) based on the 'old' court order is no longer valid as the 'new' court order explicitly supersedes it [new]. A new calendar reminder for the updated hearing date of 2027-05-08 has been prepared and is awaiting approval [s2]. The task 'reminder_status' has been reported as done [s3]."
+ },
+ "usage": {
+  "model_calls": 4,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 5114,
+  "output_tokens": 1109,
+  "tokens_estimated": false,
+  "llm_seconds": 9.786561999997502
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 25748,
+   "index": 0
+  }
+ ],
+ "started": 1797964452.9985802
+}

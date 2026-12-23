@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "facts": {
+   "filing_deadline": "2027-07-02"
+  },
+  "summary": "The filing date has been confirmed as 2027-07-02 based on the court order (ord). The client message regarding this date (msg_001) remains in 'needs_approval' status as no approval record exists.",
+  "outcome": "needs_approval",
+  "evidence_ids": [
+   "ord"
+  ]
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3159,
+  "output_tokens": 1005,
+  "tokens_estimated": false,
+  "llm_seconds": 8.162687800002459
+ },
+ "tool_calls": 10,
+ "workers": [
+  {
+   "pid": 9788,
+   "index": 0
+  }
+ ],
+ "started": 1797963932.7371166
+}

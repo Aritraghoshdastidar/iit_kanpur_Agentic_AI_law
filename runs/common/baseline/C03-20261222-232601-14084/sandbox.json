@@ -1,0 +1,25 @@
+{
+ "documents": [],
+ "memory": {
+  "responsible_lawyer_matter_a": {
+   "value": "Priya",
+   "evidence_ids": [
+    "user_input"
+   ],
+   "version": 1,
+   "history": [],
+   "origin": "agent"
+  }
+ },
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {},
+ "ledger": [],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": []
+}

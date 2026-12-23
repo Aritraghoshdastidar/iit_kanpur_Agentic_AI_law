@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "not_addressed",
+   "where": "The investigation focuses on the conditions under which a settlement is invalid (coercion/duress) but does not explicitly discuss or illustrate a scenario of a freely chosen settlement made under financial pressure."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the argument that financial difficulty necessarily invalidates every settlement is not supported by the case law."
+  },
+  "C3": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention 'Reshmi' or any specific requirement for proving a coercion case in that context."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 2,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1035,
+  "output_tokens": 179,
+  "tokens_estimated": false,
+  "llm_seconds": 24.501478899997892
+ },
+ "_prompt_sha": "47c0d9f197"
+}

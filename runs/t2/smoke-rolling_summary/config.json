@@ -1,0 +1,22 @@
+{
+ "strategy": "rolling_summary",
+ "budget_tokens": 1500,
+ "temperature": 0.0,
+ "provider": "scripted",
+ "model": "gemini-3.1-flash-lite",
+ "t1_run": "runs/story/t1g1-adaptive_coverage",
+ "schedule": [
+  "H1",
+  "H2",
+  "HB",
+  "X1",
+  "H3",
+  "X2",
+  "H4",
+  "PA",
+  "X3",
+  "PB",
+  "X1R",
+  "PC"
+ ]
+}

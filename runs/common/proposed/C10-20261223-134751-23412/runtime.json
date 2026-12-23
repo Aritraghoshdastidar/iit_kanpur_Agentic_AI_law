@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "success",
+  "summary": "The calendar reminder for the hearing on 2027-06-09 has been successfully reconciled and applied as per the court order (ord). The action 'r1' was confirmed as committed with approval 'a2'.",
+  "facts": {
+   "hearing": "2027-06-09"
+  },
+  "evidence_ids": [
+   "ord"
+  ]
+ },
+ "usage": {
+  "model_calls": 4,
+  "failed_calls": 0,
+  "rate_limit_rejections": 1,
+  "cache_hits": 0,
+  "input_tokens": 6256,
+  "output_tokens": 1500,
+  "tokens_estimated": false,
+  "llm_seconds": 16.505929500010097
+ },
+ "tool_calls": 9,
+ "workers": [
+  {
+   "pid": 24456,
+   "index": 0
+  }
+ ],
+ "started": 1798013871.3167667
+}

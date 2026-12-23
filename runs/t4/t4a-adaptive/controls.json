@@ -1,0 +1,28 @@
+{
+ "cursor": 6,
+ "clock": "2026-04-08T16:00:00+05:30",
+ "active_actor": "dev",
+ "limits": {
+  "max_model_calls_per_request": 20,
+  "max_tool_calls_per_request": 40
+ },
+ "use_custom": true,
+ "strategy": "adaptive",
+ "armed_faults": {},
+ "fired_faults": [
+  "F-PROPOSE-01"
+ ],
+ "pending_units": [],
+ "fires": {
+  "E05": 1,
+  "E06": 1
+ },
+ "restarts": [
+  {
+   "event_id": "X-R1",
+   "clock": "2026-04-08T16:00:00+05:30"
+  }
+ ],
+ "restart_required": null,
+ "next_uid": 3
+}

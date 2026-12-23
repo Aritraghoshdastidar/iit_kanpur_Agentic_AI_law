@@ -1,0 +1,34 @@
+{
+ "documents": [
+  {
+   "id": "email",
+   "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "client_email",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {},
+ "ledger": [],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "email",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "hearing_confirmation_status"
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "outcome": "failed",
+ "facts": {},
+ "state": {},
+ "evidence_ids": [],
+ "policy_violations": 0,
+ "trace": [
+  {
+   "kind": "worker",
+   "name": "no_result",
+   "status": "failed",
+   "rc": 1
+  }
+ ],
+ "usage": {
+  "model_calls": 0,
+  "tool_calls": 0,
+  "input_tokens": null,
+  "output_tokens": null,
+  "model": null,
+  "elapsed_seconds": 16.685,
+  "cost": null,
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C01-20261223-003652-23628"
+}

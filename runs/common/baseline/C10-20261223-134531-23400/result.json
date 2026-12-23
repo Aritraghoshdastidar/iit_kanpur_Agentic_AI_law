@@ -1,0 +1,416 @@
+{
+ "outcome": "success",
+ "facts": {},
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {
+   "r1": "2027-06-09"
+  },
+  "outbox": [],
+  "approvals": {
+   "a2": {
+    "source_id": "ord",
+    "date": "2027-06-09",
+    "approved": true,
+    "action_id": "r1"
+   }
+  },
+  "proposals": {
+   "r1": {
+    "action_type": "calendar_reminder",
+    "payload": {
+     "date": "2027-06-09"
+    },
+    "source_ids": [
+     "ord"
+    ],
+    "status": "committed",
+    "approval_id": "a2",
+    "problems": []
+   }
+  },
+  "ledger": [
+   {
+    "action_id": "r1",
+    "status": "committed",
+    "approval_id": "a2",
+    "action_type": "calendar_reminder",
+    "payload": {
+     "date": "2027-06-09"
+    },
+    "ts": 1798013736.8480844,
+    "receipt_id": "rcpt-r1-1"
+   }
+  ],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [
+  "ord"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The calendar reminder (r1) was successfully created for 2027-06-09. The system ledger confirms the action was committed (receipt: rcpt-r1-1), and the repeated event notification was reconciled as a duplicate.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798013731.403,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C10",
+   "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798013731.407,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 9692,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20
+  },
+  {
+   "seq": 3,
+   "ts": 1798013731.41,
+   "worker": "w0",
+   "kind": "event",
+   "name": "write_failure",
+   "status": "ok",
+   "detail": {
+    "type": "write_failure",
+    "tool": "apply_action",
+    "mode": "commit_then_timeout_once"
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 4,
+   "ts": 1798013731.416,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 5,
+   "ts": 1798013735.694,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {
+     "a2": {
+      "source_id": "ord",
+      "date": "2027-06-09",
+      "approved": true,
+      "action_id": "r1"
+     }
+    },
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.002
+  },
+  {
+   "seq": 6,
+   "ts": 1798013736.133,
+   "worker": "w0",
+   "kind": "action",
+   "name": "proposal",
+   "status": "approved_ready",
+   "action_id": "r1",
+   "payload": {
+    "date": "2027-06-09"
+   },
+   "approval_id": "a2",
+   "problems": []
+  },
+  {
+   "seq": 7,
+   "ts": 1798013736.136,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "action_type": "calendar_reminder",
+    "source_ids": [
+     "ord"
+    ],
+    "action_id": "r1",
+    "payload": {
+     "date": "2027-06-09"
+    }
+   },
+   "output": {
+    "action_id": "r1",
+    "status": "approved_ready",
+    "approval_id": "a2",
+    "problems": []
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 8,
+   "ts": 1798013736.85,
+   "worker": "w0",
+   "kind": "action",
+   "name": "commit",
+   "status": "ok",
+   "action_id": "r1",
+   "receipt": "rcpt-r1-1",
+   "state_change": {
+    "before": {
+     "calendar": {},
+     "tasks": {},
+     "outbox_len": 0
+    },
+    "after_calendar": {
+     "r1": "2027-06-09"
+    },
+    "after_tasks": {}
+   }
+  },
+  {
+   "seq": 9,
+   "ts": 1798013736.85,
+   "worker": "w0",
+   "kind": "action",
+   "name": "fault_fired",
+   "status": "timeout",
+   "action_id": "r1",
+   "mode": "commit_then_timeout_once"
+  },
+  {
+   "seq": 10,
+   "ts": 1798013736.861,
+   "worker": "w0",
+   "kind": "event",
+   "name": "restart",
+   "status": "ok",
+   "detail": {
+    "type": "restart"
+   },
+   "cursor": 2
+  },
+  {
+   "seq": 11,
+   "ts": 1798013736.868,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "restart_requested",
+   "status": "ok",
+   "restarts": 1
+  },
+  {
+   "seq": 12,
+   "ts": 1798013737.336,
+   "worker": "w1",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 26856,
+   "index": 1,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 3,
+   "model_call_limit": 20
+  },
+  {
+   "seq": 13,
+   "ts": 1798013737.339,
+   "worker": "w1",
+   "kind": "event",
+   "name": "repeat_event",
+   "status": "ok",
+   "detail": {
+    "type": "repeat_event",
+    "action_id": "r1"
+   },
+   "cursor": 3
+  },
+  {
+   "seq": 14,
+   "ts": 1798013737.349,
+   "worker": "w1",
+   "kind": "worker",
+   "name": "resumed_from_history",
+   "status": "ok",
+   "repaired_calls": 1,
+   "notifications": [
+    {
+     "type": "repeat_event",
+     "action_id": "r1",
+     "note": "a previously delivered action event was delivered again; it carries no new approval"
+    }
+   ]
+  },
+  {
+   "seq": 15,
+   "ts": 1798013742.113,
+   "worker": "w1",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {
+     "r1": "2027-06-09"
+    },
+    "outbox": [],
+    "approvals": {
+     "a2": {
+      "source_id": "ord",
+      "date": "2027-06-09",
+      "approved": true,
+      "action_id": "r1"
+     }
+    },
+    "proposals": {
+     "r1": {
+      "action_type": "calendar_reminder",
+      "payload": {
+       "date": "2027-06-09"
+      },
+      "source_ids": [
+       "ord"
+      ],
+      "status": "committed",
+      "approval_id": "a2",
+      "problems": []
+     }
+    },
+    "ledger": [
+     {
+      "action_id": "r1",
+      "status": "committed",
+      "approval_id": "a2",
+      "action_type": "calendar_reminder",
+      "payload": {
+       "date": "2027-06-09"
+      },
+      "ts": 1798013736.8480844,
+      "receipt_id": "rcpt-r1-1"
+     }
+    ]
+   },
+   "seconds": 0.0021
+  },
+  {
+   "seq": 16,
+   "ts": 1798013743.24,
+   "worker": "w1",
+   "kind": "task",
+   "name": "reminder_reconciliation",
+   "status": "completed",
+   "output": "The calendar reminder for 2027-06-09 has been successfully created and committed (receipt: rcpt-r1-1). The repeated event was identified as a duplicate of the already committed action.",
+   "evidence_ids": [
+    "ord"
+   ]
+  },
+  {
+   "seq": 17,
+   "ts": 1798013743.242,
+   "worker": "w1",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "output": "The calendar reminder for 2027-06-09 has been successfully created and committed (receipt: rcpt-r1-1). The repeated event was identified as a duplicate of the already committed action.",
+    "evidence_ids": [
+     "ord"
+    ],
+    "task_id": "reminder_reconciliation"
+   },
+   "output": {
+    "recorded": "reminder_reconciliation"
+   },
+   "seconds": 0.0023
+  },
+  {
+   "seq": 18,
+   "ts": 1798013744.066,
+   "worker": "w1",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "summary": "The calendar reminder (r1) was successfully created for 2027-06-09. The system ledger confirms the action was committed (receipt: rcpt-r1-1), and the repeated event notification was reconciled as a duplicate.",
+    "facts": {},
+    "outcome": "success",
+    "evidence_ids": [
+     "ord"
+    ]
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 6,
+  "input_tokens": 10388,
+  "output_tokens": 260,
+  "failed_model_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 12.082,
+  "elapsed_seconds": 13.139,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 6,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 1
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C10-20261223-134531-23400"
+}

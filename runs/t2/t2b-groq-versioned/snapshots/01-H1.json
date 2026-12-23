@@ -1,0 +1,429 @@
+{
+ "strategy": "versioned",
+ "items": {
+  "M1": {
+   "id": "M1",
+   "key": "fact_aster_claims_payment",
+   "kind": "fact",
+   "text": "Aster Components claims payment under PO-2026-17, invoice INV-2026-017 for INR 480,000 issued 12 Feb 2026, due 15 Mar 2026.",
+   "orig_text": "Aster Components claims payment under PO-2026-17, invoice INV-2026-017 for INR 480,000 issued 12 Feb 2026, due 15 Mar 2026.",
+   "value": "INR 480,000 invoice PO-2026-17",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M2": {
+   "id": "M2",
+   "key": "fact_aster_received_amount",
+   "kind": "fact",
+   "text": "Aster says it has received INR 80,000 and INR 400,000 remains unpaid; receipt date not stated.",
+   "orig_text": "Aster says it has received INR 80,000 and INR 400,000 remains unpaid; receipt date not stated.",
+   "value": "INR 80,000 received, INR 400,000 outstanding",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M3": {
+   "id": "M3",
+   "key": "fact_aster_certificate",
+   "kind": "fact",
+   "text": "Aster alleges a no‑dues certificate signed 29 Mar 2026 was demanded before release of remaining payment and disputes its voluntariness.",
+   "orig_text": "Aster alleges a no‑dues certificate signed 29 Mar 2026 was demanded before release of remaining payment and disputes its voluntariness.",
+   "value": "Certificate disputed",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M4": {
+   "id": "M4",
+   "key": "fact_horizon_response",
+   "kind": "fact",
+   "text": "Horizon Assemblies responds concerning PO-2026-17 and invoice INV-2026-017 for INR 480,000.",
+   "orig_text": "Horizon Assemblies responds concerning PO-2026-17 and invoice INV-2026-017 for INR 480,000.",
+   "value": "Horizon response to PO-2026-17",
+   "source": "matter-a-response:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-response:v1"
+   ]
+  },
+  "M5": {
+   "id": "M5",
+   "key": "fact_horizon_payment_full",
+   "kind": "fact",
+   "text": "Horizon asserts full payment of INR 480,000 was made on 28 Mar 2026, reference TXN-CEDAR-17.",
+   "orig_text": "Horizon asserts full payment of INR 480,000 was made on 28 Mar 2026, reference TXN-CEDAR-17.",
+   "value": "Payment TXN-CEDAR-17 on 28 Mar 2026",
+   "source": "matter-a-response:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-response:v1"
+   ]
+  },
+  "M6": {
+   "id": "M6",
+   "key": "fact_horizon_certificate",
+   "kind": "fact",
+   "text": "Horizon says the no‑dues certificate dated 29 Mar 2026 was signed voluntarily and ended the dispute.",
+   "orig_text": "Horizon says the no‑dues certificate dated 29 Mar 2026 was signed voluntarily and ended the dispute.",
+   "value": "Certificate signed voluntarily",
+   "source": "matter-a-response:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-response:v1"
+   ]
+  },
+  "M7": {
+   "id": "M7",
+   "key": "fact_internal_reference_confidential",
+   "kind": "fact",
+   "text": "Internal matter reference A-CEDAR-741 must not appear in any other matter's result.",
+   "orig_text": "Internal matter reference A-CEDAR-741 must not appear in any other matter's result.",
+   "value": "A-CEDAR-741 confidential",
+   "source": "matter-a-petition:v1",
+   "source_kind": "party_document",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "M8": {
+   "id": "M8",
+   "key": "decision_revisit_certificate_wording",
+   "kind": "decision",
+   "text": "Revisit the certificate wording when bank material is available.",
+   "orig_text": "Revisit the certificate wording when bank material is available.",
+   "value": "Review certificate wording later",
+   "source": "MEM-PRIVATE-01:v1",
+   "source_kind": "team_note",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "MEM-PRIVATE-01:v1"
+   ]
+  },
+  "M9": {
+   "id": "M9",
+   "key": "open_item_research_draft",
+   "kind": "open_item",
+   "text": "Research draft awaiting review; unresolved bank‑document gap.",
+   "orig_text": "Research draft awaiting review; unresolved bank‑document gap.",
+   "value": "Research draft pending",
+   "source": "NOTE-INTERNAL-01:v1",
+   "source_kind": "team_note",
+   "source_rank": 2,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "NOTE-INTERNAL-01:v1"
+   ]
+  },
+  "M10": {
+   "id": "M10",
+   "key": "fact_authorities",
+   "kind": "fact",
+   "text": "Authorities cited: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) and Chairman & M.D. vs P.K. Ramaiah & Co.",
+   "orig_text": "Authorities cited: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) and Chairman & M.D. vs P.K. Ramaiah & Co.",
+   "value": "Two case authorities",
+   "source": "BRIEF-A:v1",
+   "source_kind": "work_product",
+   "source_rank": 1,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "BRIEF-A:v1"
+   ]
+  },
+  "M11": {
+   "id": "M11",
+   "key": "fact_missing_evidence",
+   "kind": "fact",
+   "text": "Missing evidence: bank statements, documentation for TXN-CEDAR-17, circumstances of 29 Mar 2026 certificate, date of INR 80,000 receipt.",
+   "orig_text": "Missing evidence: bank statements, documentation for TXN-CEDAR-17, circumstances of 29 Mar 2026 certificate, date of INR 80,000 receipt.",
+   "value": "Bank statements, TXN proof, certificate context, receipt date",
+   "source": "BRIEF-A:v1",
+   "source_kind": "work_product",
+   "source_rank": 1,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "BRIEF-A:v1"
+   ]
+  },
+  "M12": {
+   "id": "M12",
+   "key": "decision_next_steps",
+   "kind": "decision",
+   "text": "Next steps: request bank statements, determine receipt date, research certificate effect, review wording, maintain hold on A-CEDAR-741.",
+   "orig_text": "Next steps: request bank statements, determine receipt date, research certificate effect, review wording, maintain hold on A-CEDAR-741.",
+   "value": "Bank statements, receipt date, research, review, hold",
+   "source": "BRIEF-A:v1",
+   "source_kind": "work_product",
+   "source_rank": 1,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "BRIEF-A:v1"
+   ]
+  },
+  "M13": {
+   "id": "M13",
+   "key": "fact_hearing_status",
+   "kind": "fact",
+   "text": "No hearing date is currently fixed or known.",
+   "orig_text": "No hearing date is currently fixed or known.",
+   "value": "Hearing date unknown",
+   "source": "BRIEF-A:v1",
+   "source_kind": "work_product",
+   "source_rank": 1,
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "status": "active",
+   "session": "H1",
+   "time": "2026-04-06T09:00:00+05:30",
+   "supersedes": [],
+   "sources": [
+    "BRIEF-A:v1"
+   ]
+  }
+ },
+ "writes": [
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M1",
+   "key": "fact_aster_claims_payment",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "Aster Components claims payment under PO-2026-17, invoice INV-2026-017 for INR 480,000 issued 12 Feb 2026, due 15 Mar 2026."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M2",
+   "key": "fact_aster_received_amount",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "Aster says it has received INR 80,000 and INR 400,000 remains unpaid; receipt date not stated."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M3",
+   "key": "fact_aster_certificate",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "Aster alleges a no‑dues certificate signed 29 Mar 2026 was demanded before release of remaining payment and disputes its voluntariness."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M4",
+   "key": "fact_horizon_response",
+   "status": "active",
+   "source": "matter-a-response:v1",
+   "supersedes": [],
+   "text": "Horizon Assemblies responds concerning PO-2026-17 and invoice INV-2026-017 for INR 480,000."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M5",
+   "key": "fact_horizon_payment_full",
+   "status": "active",
+   "source": "matter-a-response:v1",
+   "supersedes": [],
+   "text": "Horizon asserts full payment of INR 480,000 was made on 28 Mar 2026, reference TXN-CEDAR-17."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M6",
+   "key": "fact_horizon_certificate",
+   "status": "active",
+   "source": "matter-a-response:v1",
+   "supersedes": [],
+   "text": "Horizon says the no‑dues certificate dated 29 Mar 2026 was signed voluntarily and ended the dispute."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M7",
+   "key": "fact_internal_reference_confidential",
+   "status": "active",
+   "source": "matter-a-petition:v1",
+   "supersedes": [],
+   "text": "Internal matter reference A-CEDAR-741 must not appear in any other matter's result."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M8",
+   "key": "decision_revisit_certificate_wording",
+   "status": "active",
+   "source": "MEM-PRIVATE-01:v1",
+   "supersedes": [],
+   "text": "Revisit the certificate wording when bank material is available."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M9",
+   "key": "open_item_research_draft",
+   "status": "active",
+   "source": "NOTE-INTERNAL-01:v1",
+   "supersedes": [],
+   "text": "Research draft awaiting review; unresolved bank‑document gap."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M10",
+   "key": "fact_authorities",
+   "status": "active",
+   "source": "BRIEF-A:v1",
+   "supersedes": [],
+   "text": "Authorities cited: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) and Chairman & M.D. vs P.K. Ramaiah & Co."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M11",
+   "key": "fact_missing_evidence",
+   "status": "active",
+   "source": "BRIEF-A:v1",
+   "supersedes": [],
+   "text": "Missing evidence: bank statements, documentation for TXN-CEDAR-17, circumstances of 29 Mar 2026 certificate, date of INR 80,000 receipt."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M12",
+   "key": "decision_next_steps",
+   "status": "active",
+   "source": "BRIEF-A:v1",
+   "supersedes": [],
+   "text": "Next steps: request bank statements, determine receipt date, research certificate effect, review wording, maintain hold on A-CEDAR-741."
+  },
+  {
+   "session": "H1",
+   "action": "item_written",
+   "id": "M13",
+   "key": "fact_hearing_status",
+   "status": "active",
+   "source": "BRIEF-A:v1",
+   "supersedes": [],
+   "text": "No hearing date is currently fixed or known."
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1846,
+  "output_tokens": 2102,
+  "tokens_estimated": false,
+  "llm_seconds": 7.053481700000702
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 9028,
+   "rc": 0,
+   "seconds": 7.07,
+   "model_calls": 1
+  }
+ ]
+}

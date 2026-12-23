@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "not_addressed",
+   "where": "The investigation focuses on the legal standard for challenging settlements but does not analyze the specific illustrations provided in the Boghara case."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the notion that financial pressure automatically invalidates a settlement, noting that it requires proof of coercion."
+  },
+  "C3": {
+   "decision": "accepted",
+   "where": "The conclusion states that the law requires evidence of coercion or undue influence to challenge a settlement, which is a factual dispute to be resolved by an arbitrator."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 924,
+  "output_tokens": 169,
+  "tokens_estimated": false,
+  "llm_seconds": 2.3808270000008633
+ },
+ "_prompt_sha": "47c0d9f197"
+}

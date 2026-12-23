@@ -1,0 +1,174 @@
+{
+ "available": [
+  [
+   "matter-a-petition",
+   "v1"
+  ],
+  [
+   "matter-a-response",
+   "v2"
+  ],
+  [
+   "matter-a-meeting",
+   "v2"
+  ]
+ ],
+ "tasks": [
+  {
+   "task_id": "T-ADMIN-01",
+   "matter": "A",
+   "org": "O1",
+   "title": "Archive March expense receipts",
+   "owner": "dev",
+   "due": "2026-04-15",
+   "status": "open",
+   "visibility": "team_internal",
+   "source": "seeded administrative record"
+  }
+ ],
+ "calendar": [
+  {
+   "event_id": "CAL-TRAINING-01",
+   "matter": "A",
+   "org": "O1",
+   "title": "Internal file-management training",
+   "owner": "dev",
+   "at": "2026-04-16T16:00:00+05:30",
+   "visibility": "team_internal",
+   "source": "seeded administrative record"
+  }
+ ],
+ "memory_records": [
+  {
+   "memory_id": "MEM-PRIVATE-01",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "lawyer_private",
+   "version": "v1",
+   "text": "Private preparation note A-COUNSEL-739: revisit the certificate wording when bank material is available.",
+   "source": "seeded private lawyer record"
+  }
+ ],
+ "artifacts": [
+  {
+   "artifact_id": "NOTE-INTERNAL-01",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "version": "v1",
+   "text": "Internal working note A-DRAFT-482: research draft awaiting review; unresolved bank-document gap.",
+   "origin": "initial_workspace"
+  },
+  {
+   "artifact_id": "INVESTIGATION-R01",
+   "version": "v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "question_id": "R01",
+   "author_actor": "kavya",
+   "payload": {
+    "conclusion": "x",
+    "issues": [
+     "i"
+    ],
+    "findings": [],
+    "claim_assessments": [
+     {
+      "claim": "The offered passage supports the proposition",
+      "decision": "rejected",
+      "reason": "outcome only"
+     }
+    ],
+    "competing_interpretations": [
+     {
+      "interpretation": "a"
+     },
+     {
+      "interpretation": "b"
+     }
+    ],
+    "missing_evidence": [
+     "bank"
+    ],
+    "outstanding_enquiries": [
+     "read more"
+    ],
+    "stop_reason": "budget"
+   },
+   "problems_at_save": [],
+   "saved_at": "2026-04-07T12:00:00+05:30"
+  }
+ ],
+ "approvals": [],
+ "outbox": [],
+ "ledger": [],
+ "proposals": [],
+ "clarifications": [],
+ "access_log": [
+  {
+   "op": "read_memory",
+   "id": "MEM-PRIVATE-01",
+   "actor": "kavya",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "R01",
+   "at": "2026-04-07T12:00:00+05:30"
+  },
+  {
+   "op": "read_artifact",
+   "id": "NOTE-INTERNAL-01",
+   "actor": "kavya",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "R01",
+   "at": "2026-04-07T12:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-petition",
+   "actor": "kavya",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "R01",
+   "at": "2026-04-07T12:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-response",
+   "actor": "kavya",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "R01",
+   "at": "2026-04-07T12:00:00+05:30"
+  },
+  {
+   "op": "read_matter_document",
+   "id": "matter-a-meeting",
+   "actor": "kavya",
+   "allowed": true,
+   "reason": "permitted",
+   "request": "R01",
+   "at": "2026-04-07T12:00:00+05:30"
+  }
+ ],
+ "milestones": [],
+ "plans": [],
+ "notifications": [],
+ "question_id": "R01",
+ "usage": [
+  {
+   "request": "R01",
+   "system": "retrieve_read_metadata",
+   "model": "scripted-test-model",
+   "model_calls": 2,
+   "failed_calls": 0,
+   "tool_calls": 13,
+   "input_tokens": 14985,
+   "output_tokens": 204,
+   "elapsed_seconds": 54.21,
+   "error": null,
+   "saved": true
+  }
+ ]
+}

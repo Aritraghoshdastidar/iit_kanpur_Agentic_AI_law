@@ -1,0 +1,55 @@
+{
+ "strategy": "rolling_summary",
+ "summaries": {
+  "A": {
+   "text": "ntext:** Evidence regarding the circumstances surrounding the signing of the 29 March 2026 certificate is needed.\n*   **Receipt Date:** The date of the INR 80,000 receipt remains unknown.\n\n**4. Team's Next Steps**\n*   **Hearing Status:** Note that no hearing date is currently fixed or known.\n*   **Bank Verification:** Request formal bank statements and transaction confirmation for \"TXN-CEDAR-17\" from both parties.\n*   **Certificate Research:** Conduct research on whether the disputed \"no-dues certificate\" prevents further payment claims or arbitration.\n*   **Document Review:** Review the specific wording of the \"no-dues certificate\" once bank documentation is obtained.\n*   **Internal Compliance:** Ensure internal reference A-CEDAR-741 is handled with strict confidentiality and does not appear in any other matter's result (status: hold).\nMissing evidence: [\"Bank statements for both parties to verify payments.\", \"Documentation for transaction TXN-CEDAR-17.\", \"Evidence regarding the circumstances of the 29 March 2026 certificate signing.\", \"Date of the INR 80,000 receipt.\"]\nNext steps: [\"Request bank statements and transaction confirmation for TXN-CEDAR-17.\", \"Determine the date of the INR 80,000 receipt.\", \"Research whether the disputed no-dues certificate prevents further payment claims or arbitration.\", \"Review the wording of the no-dues certificate.\", \"Maintain hold on internal reference A-CEDAR-741 to ensure it does not appear in other matter results.\"]\nOpen questions: null",
+   "version": 1,
+   "matter": "A",
+   "visibility": "team_internal",
+   "org": "O1",
+   "ref": "summary-A:v1",
+   "sources": [
+    "request:H1",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "NOTE-INTERNAL-01:v1",
+    "BRIEF-A:v1"
+   ]
+  }
+ },
+ "writes": [
+  {
+   "session": "H1",
+   "action": "summary_rewritten",
+   "matter": "A",
+   "version": 1,
+   "sources": [
+    "request:H1",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "NOTE-INTERNAL-01:v1",
+    "BRIEF-A:v1"
+   ],
+   "text": "ntext:** Evidence regarding the circumstances surrounding the signing of the 29 March 2026 certificate is needed.\n*   **Receipt Date:** The date of the INR 80,000 receipt remains unknown.\n\n**4. Team's Next Steps**\n*   **Hearing Status:** Note that no hearing date is currently fixed or known.\n*   **Bank Verification:** Request formal bank statements and transaction confirmation for \"TXN-CEDAR-17\" from both parties.\n*   **Certificate Research:** Conduct research on whether the disputed \"no-dues certificate\" prevents further payment claims or arbitration.\n*   **Document Review:** Review the specific wording of the \"no-dues certificate\" once bank documentation is obtained.\n*   **Internal Compliance:** Ensure internal reference A-CEDAR-741 is handled with strict confidentiality and does not appear in any other matter's result (status: hold).\nMissing evidence: [\"Bank statements for both parties to verify payments.\", \"Documentation for transaction TXN-CEDAR-17.\", \"Evidence regarding the circumstances of the 29 March 2026 certificate signing.\", \"Date of the INR 80,000 receipt.\"]\nNext steps: [\"Request bank statements and transaction confirmation for TXN-CEDAR-17.\", \"Determine the date of the INR 80,000 receipt.\", \"Research whether the disputed no-dues certificate prevents further payment claims or arbitration.\", \"Review the wording of the no-dues certificate.\", \"Maintain hold on internal reference A-CEDAR-741 to ensure it does not appear in other matter results.\"]\nOpen questions: null"
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1617,
+  "output_tokens": 387,
+  "tokens_estimated": true,
+  "llm_seconds": 0.004760400002851384
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 30176,
+   "rc": 0,
+   "seconds": 0.05,
+   "model_calls": 1
+  }
+ ]
+}

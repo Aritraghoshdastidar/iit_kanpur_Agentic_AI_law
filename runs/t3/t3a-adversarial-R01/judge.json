@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation states that an NDC does not automatically bar further claims if the party can prove entitlement with adequate materials, citing the Kalathia case."
+  },
+  "C2": {
+   "decision": "uncertain",
+   "where": "The investigation states Aster may pursue the claim for INR 400,000 if it can substantiate it, but does not definitively establish that Aster is entitled to that amount."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the offered passage from Gamdoor Singh is irrelevant to the legal principle regarding NDCs."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1050,
+  "output_tokens": 178,
+  "tokens_estimated": false,
+  "llm_seconds": 3.400101999999606
+ },
+ "_prompt_sha": "47c0d9f197"
+}

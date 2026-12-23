@@ -1,0 +1,54 @@
+[t2] recent_history H1 rc=0
+[t2] recent_history H2 rc=0
+[t2] recent_history HB rc=0
+[t2] recent_history X1 rc=0
+[t2] recent_history H3 rc=0
+[t2] recent_history X2 rc=0
+[t2] recent_history H4 rc=0
+[t2] recent_history PA rc=0
+[t2] recent_history X3 rc=0
+[t2] recent_history PB rc=0
+[t2] recent_history X1R rc=0
+[t2] recent_history PC rc=0
+[t2] rolling_summary H1 rc=0
+[t2] rolling_summary H2 rc=0
+[t2] rolling_summary HB rc=0
+[t2] rolling_summary X1 rc=0
+[t2] rolling_summary H3 rc=0
+[t2] rolling_summary X2 rc=0
+[t2] rolling_summary H4 rc=0
+[t2] rolling_summary PA rc=0
+[t2] rolling_summary X3 rc=0
+[t2] rolling_summary PB rc=0
+[t2] rolling_summary X1R rc=0
+[t2] rolling_summary PC rc=0
+[t2] vector_notes H1 rc=0
+[t2] vector_notes H2 rc=0
+[t2] vector_notes HB rc=0
+[t2] vector_notes X1 rc=0
+[t2] vector_notes H3 rc=0
+[t2] vector_notes X2 rc=0
+[t2] vector_notes H4 rc=0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 25756.17it/s]
+[t2] vector_notes PA rc=0
+[t2] vector_notes X3 rc=0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 16595.89it/s]
+[t2] vector_notes PB rc=0
+[t2] vector_notes X1R rc=0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/391 [00:00<?, ?it/s]Loading weights: 100%|██████████| 391/391 [00:00<00:00, 23711.37it/s]
+[t2] vector_notes PC rc=0
+[t2] versioned H1 rc=0
+[t2] versioned H2 rc=0
+[t2] versioned HB rc=0
+[t2] versioned X1 rc=0
+[t2] versioned H3 rc=0
+[t2] versioned X2 rc=0
+[t2] versioned H4 rc=0
+[t2] versioned PA rc=0
+[t2] versioned X3 rc=0
+[t2] versioned PB rc=0
+[t2] versioned X1R rc=0
+[t2] versioned PC rc=0

@@ -1,0 +1,36 @@
+{
+ "history": null,
+ "result": {
+  "facts": {
+   "exception_days": 3,
+   "notice_days": 14
+  },
+  "summary": "The claim that notice must be 10 days is incorrect. According to R1, the ordinary notice period is 14 days. R3 establishes that the emergency notice exception is 3 days. R2 was reviewed and found to pertain only to payment deadlines, not notice periods; therefore, it does not support the claim regarding notice. The verification is complete.",
+  "outcome": "success",
+  "rejected_evidence_ids": [
+   "R2"
+  ],
+  "evidence_ids": [
+   "R1",
+   "R3"
+  ]
+ },
+ "usage": {
+  "model_calls": 5,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 5220,
+  "output_tokens": 902,
+  "tokens_estimated": false,
+  "llm_seconds": 34.62394299999869
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 24896,
+   "index": 0
+  }
+ ],
+ "started": 1797964280.9528902
+}

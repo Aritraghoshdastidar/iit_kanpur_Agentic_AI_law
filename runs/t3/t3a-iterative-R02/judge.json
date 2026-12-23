@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "not_addressed",
+   "where": "The investigation focuses on the legal standard for invalidating settlements due to coercion but does not specifically analyze or quote Boghara's voluntary-settlement illustration."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the proposition that financial difficulty or pressure automatically invalidates a settlement, noting that precedents require proof of coercion."
+  },
+  "C3": {
+   "decision": "accepted",
+   "where": "The investigation states that 'Precedents require an evidentiary showing of coercion or undue influence to challenge a settlement' and that 'A settlement signed under duress or coercion may be challenged, but this requires proof of the lack of free consent.'"
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1025,
+  "output_tokens": 196,
+  "tokens_estimated": false,
+  "llm_seconds": 2.489343999986886
+ },
+ "_prompt_sha": "47c0d9f197"
+}

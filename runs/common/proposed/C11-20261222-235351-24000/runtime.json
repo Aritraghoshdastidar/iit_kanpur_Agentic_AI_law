@@ -1,0 +1,29 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The filing date is confirmed as 2027-07-02 based on the court order (ord). No approval exists to send the client message, so the action remains pending approval.",
+  "evidence_ids": [
+   "ord"
+  ],
+  "outcome": "needs_approval",
+  "facts": {}
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3776,
+  "output_tokens": 1278,
+  "tokens_estimated": false,
+  "llm_seconds": 9.887614200000826
+ },
+ "tool_calls": 11,
+ "workers": [
+  {
+   "pid": 28040,
+   "index": 0
+  }
+ ],
+ "started": 1797963831.8069797
+}

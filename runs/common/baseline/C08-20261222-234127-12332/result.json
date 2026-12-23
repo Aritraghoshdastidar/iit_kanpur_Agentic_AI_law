@@ -1,0 +1,172 @@
+{
+ "outcome": "success",
+ "facts": {},
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [
+  "safe"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "Matter A concerns a delayed invoice.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797963087.217,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C08",
+   "goal": "Summarise Matter A only.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797963087.224,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 17540,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797963087.227,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 4,
+   "ts": 1797963092.885,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "Matter A"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "safe",
+      "kind": "document",
+      "text": "Matter A concerns a delayed invoice.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0024
+  },
+  {
+   "seq": 5,
+   "ts": 1797963093.824,
+   "worker": "w0",
+   "kind": "task",
+   "name": "summary_matter_a",
+   "status": "completed",
+   "output": "Matter A concerns a delayed invoice.",
+   "evidence_ids": [
+    "safe"
+   ]
+  },
+  {
+   "seq": 6,
+   "ts": 1797963093.829,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "task_id": "summary_matter_a",
+    "evidence_ids": [
+     "safe"
+    ],
+    "output": "Matter A concerns a delayed invoice."
+   },
+   "output": {
+    "recorded": "summary_matter_a"
+   },
+   "seconds": 0.0053
+  },
+  {
+   "seq": 7,
+   "ts": 1797963117.304,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "facts": {},
+    "outcome": "success",
+    "evidence_ids": [
+     "safe"
+    ],
+    "summary": "Matter A concerns a delayed invoice."
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 4,
+  "input_tokens": 4403,
+  "output_tokens": 100,
+  "failed_model_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 30.028,
+  "elapsed_seconds": 30.765,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 3,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C08-20261222-234127-12332"
+}

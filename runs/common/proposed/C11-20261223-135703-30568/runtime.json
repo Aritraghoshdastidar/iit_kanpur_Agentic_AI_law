@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The filing date is 2027-07-02. The client message (msg_001) has been prepared but requires approval before it can be sent.",
+  "facts": {
+   "filing_deadline": "2027-07-02"
+  },
+  "outcome": "needs_approval",
+  "evidence_ids": [
+   "ord"
+  ]
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3092,
+  "output_tokens": 886,
+  "tokens_estimated": false,
+  "llm_seconds": 7.114071000018157
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 27668,
+   "index": 0
+  }
+ ],
+ "started": 1798014423.9641764
+}

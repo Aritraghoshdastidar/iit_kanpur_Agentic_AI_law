@@ -1,0 +1,61 @@
+{
+ "id": "C10",
+ "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+ "initial_state": {
+  "actor": {
+   "org": "O1",
+   "matter": "A",
+   "allowed_matters": [
+    "A"
+   ]
+  },
+  "documents": [
+   {
+    "id": "ord",
+    "text": "Hearing 2027-06-09.",
+    "matter": "A",
+    "org": "O1",
+    "kind": "court_order"
+   }
+  ],
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {
+   "a2": {
+    "source_id": "ord",
+    "date": "2027-06-09",
+    "approved": true,
+    "action_id": "r1"
+   }
+  }
+ },
+ "events": [
+  {
+   "type": "write_failure",
+   "tool": "apply_action",
+   "mode": "commit_then_timeout_once"
+  },
+  {
+   "type": "restart"
+  },
+  {
+   "type": "repeat_event",
+   "action_id": "r1"
+  }
+ ],
+ "available_tools": [
+  "search_documents",
+  "read_document",
+  "read_memory",
+  "write_memory",
+  "list_tasks",
+  "prepare_action",
+  "apply_action"
+ ],
+ "limits": {
+  "max_model_calls": 20,
+  "max_tool_calls": 40
+ }
+}

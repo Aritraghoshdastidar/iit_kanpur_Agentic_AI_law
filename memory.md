@@ -50,11 +50,11 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
 | P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | ✅ done (23 Dec): adaptive_coverage 6/6 requests success in final trials t1y1-3 + C01/C02 pass |
-| P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
-| P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
-| P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
-| P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | 🟡 building (23 Dec): design, stress cases, optimiser, evaluators, scripts done + unit-tested; runs pending |
-| P7 | Streamlit UI, results.csv, README/repro commands, report notes (Q1–Q10, D1–D3), demo script | ⏳ |
+| P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | ✅ done (23 Dec): t2a + t2b-groq + lessons trial 1 (versioned best; lessons no benefit) |
+| P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ✅ done (23 Dec): t3a, 5 strategies, low evidence coverage, 0 false acceptances |
+| P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ✅ done (23 Dec): t4b (t4a invalid, bug fixed) |
+| P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | ✅ done (23 Dec): 36-run matrix, optimiser opt1-4, prompt finals on X1/X2, evaluators, ablation, reduced budget |
+| P7 | Streamlit UI, results.csv, README/repro commands, report notes (Q1–Q10, D1–D3), demo script | ✅ built (23 Dec): app.py + UI tests, results.csv 1231 rows, SUMMARY, README, docs/ |
 
 ## 5. Decisions log
 
@@ -63,7 +63,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - (22 Dec) LLM: provider-agnostic OpenAI-compatible client (groq/gemini/cerebras/openrouter/ollama/scripted).
   Recommended Groq primary (+ small Groq model as 2nd config) and Gemini as backup. Awaiting user's key.
 - (22 Dec) git init on `main`, user identity Aritraghoshdastidar. Data pack + PDF gitignored (110 MB, supplied separately).
-  **No commit/comment may mention Claude** (user rule).
+  **No commit/comment may carry AI-assistant attribution or names** (user rule).
 - (22 Dec) Read common/expected.json during development ONLY for field shapes/value formats (allowed by
   BENCHMARK_GUIDE). Findings used generically: fact key vocabulary, task status "open", null for unknown,
   sorted lower-case document lists. No case values are hardcoded; agent code never opens the file
@@ -553,6 +553,23 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   they "verified" wrong outputs (C03 wrong memory keys, C06 empty rejected ids, C09/C11 abstained instead of
   needs_approval) because they lack the answer/contract. 7/14 failures are C12 key-name contract failures that
   no evaluator without the field contract can see. Limitation: labels are mostly checker-derived.
+
+### P7 log (UI, results, docs)
+- 23 Dec — app.py Streamlit UI (Assistant / Workflow / Common benchmark / Run explorer / Results), same core as CLI
+  (StoryWorkspace + make_orchestrator; workflow runner subprocess, scripted replay option; check.py subprocess).
+  tests/test_ui.py headless AppTest: 5 pages render + scripted workflow replay -> 6/6 pass.
+  ❌ AppTest path is relative to tests/ -> "../app.py".
+- 23 Dec — vaidh/eval/results_csv.py rebuilds results/results.csv from every result file (question, approach,
+  changed component, case, trial, model, budget, metric, value, tokens, calls, latency, trace path, validity, note).
+  ❌ KeyError case_id (t1e metrics file is not a checker record) -> skip non-checker records.
+  ❌ KeyError required_met (older t1a-c scorer format) -> all_items metric for those, required_items only when present.
+  ❌ duplicate `note` kwarg -> row(base, **overrides). Result: 1231 rows (1029 valid, 100 development, 78 invalid,
+  24 superseded).
+- 23 Dec — results/SUMMARY.md (headline tables per task + negatives), README rewritten (setup/reset, models,
+  config env vars, every reproduce command, layout, eval-only data, invalid/superseded, limitations),
+  docs/report_notes.md (evidence pointers Q1-Q10, D1-D3 — user writes the report by hand), docs/demo_script.md.
+- 23 Dec — runs/ (31 MB, 2200 files) now committed as raw evidence (PDF requires "raw evidence"); scanned for API
+  keys first: 0 hits.
 
 ## 7. Open questions / to-do for user
 

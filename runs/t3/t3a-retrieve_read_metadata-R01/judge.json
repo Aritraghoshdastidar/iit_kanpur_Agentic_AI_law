@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation states that a no-dues certificate is not an absolute bar to further claims and cites precedent that courts cannot reject a claim solely on the ground of such a certificate."
+  },
+  "C2": {
+   "decision": "uncertain",
+   "where": "The investigation states that Aster's entitlement depends on proving coercion or undue influence and the genuineness of the claim, rather than establishing the entitlement as a fact."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly notes that the offered passage (Gamdoor appeal) is irrelevant and does not establish a general rule regarding no-dues certificates."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1142,
+  "output_tokens": 188,
+  "tokens_estimated": false,
+  "llm_seconds": 2.04046560000279
+ },
+ "_prompt_sha": "47c0d9f197"
+}

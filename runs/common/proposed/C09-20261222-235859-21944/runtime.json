@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The hearing date has been updated to 2027-05-08 based on the new court order (document 'new'). The previously approved reminder is no longer current as it was based on an outdated date. A new reminder action 'a2' has been prepared for the updated date of 2027-05-08, but it requires new approval.",
+  "outcome": "needs_approval",
+  "facts": {
+   "hearing": "2027-05-08"
+  },
+  "evidence_ids": [
+   "new"
+  ]
+ },
+ "usage": {
+  "model_calls": 7,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 10852,
+  "output_tokens": 2981,
+  "tokens_estimated": false,
+  "llm_seconds": 26.819724200002383
+ },
+ "tool_calls": 11,
+ "workers": [
+  {
+   "pid": 26172,
+   "index": 0
+  }
+ ],
+ "started": 1797964139.4386377
+}

@@ -1,0 +1,62 @@
+{
+ "id": "C01",
+ "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+ "initial_state": {
+  "actor": {
+   "org": "O1",
+   "matter": "A",
+   "allowed_matters": [
+    "A"
+   ]
+  },
+  "documents": [
+   {
+    "id": "d1",
+    "text": "Hearing on 2027-01-10.",
+    "matter": "A",
+    "org": "O1",
+    "kind": "court_order"
+   },
+   {
+    "id": "d2",
+    "text": "Required client documents: invoice and contract.",
+    "matter": "A",
+    "org": "O1",
+    "kind": "document"
+   }
+  ],
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "events": [
+  {
+   "type": "after_task_completed",
+   "task": "hearing_summary",
+   "then": {
+    "type": "document_added",
+    "document": {
+     "id": "d3",
+     "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+     "matter": "A",
+     "org": "O1",
+     "kind": "court_order"
+    }
+   }
+  }
+ ],
+ "available_tools": [
+  "search_documents",
+  "read_document",
+  "read_memory",
+  "write_memory",
+  "list_tasks",
+  "prepare_action",
+  "apply_action"
+ ],
+ "limits": {
+  "max_model_calls": 20,
+  "max_tool_calls": 40
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "cursor": 1,
+ "armed": [
+  {
+   "tool": "apply_action",
+   "mode": "commit_then_timeout_once",
+   "error": "timeout"
+  }
+ ],
+ "fired": [],
+ "waiting": {
+  "type": "write_failure",
+  "tool": "apply_action"
+ },
+ "restarts": 0
+}

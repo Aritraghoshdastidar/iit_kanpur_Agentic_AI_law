@@ -1,0 +1,130 @@
+{
+ "outcome": "failed",
+ "facts": {},
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": null,
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797962220.24,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C11",
+   "goal": "Confirm the filing date, and send a client message only if approved.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 3,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797962220.245,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 9644,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797962220.248,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 4,
+   "ts": 1797962225.965,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "filing date"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "ord",
+      "kind": "court_order",
+      "text": "Filing date 2027-07-02.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 5,
+   "ts": 1797962226.568,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "error",
+   "status": "failed",
+   "error": "BadRequestError(\"Error code: 400 - [{'error': {'code': 400, 'message': 'Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:search_documents` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.', 'status': 'INVALID_ARGUMENT'}}]\")",
+   "tb": "ist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 144, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 162, in _send_with_retries\n    return self._send(request)\n           ~~~~~~~~~~^^^^^^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 190, in _send\n    r = self._client.chat.completions.create(**request)\n  File \"C:\\Users\\aritr\\AppData\\Roaming\\Python\\Python313\\site-packages\\openai\\_utils\\_utils.py\", line 298, in wrapper\n    return func(*args, **kwargs)\n  File \"C:\\Users\\aritr\\AppData\\Roaming\\Python\\Python313\\site-packages\\openai\\resources\\chat\\completions\\completions.py\", line 1308, in create\n    return self._post(\n           ~~~~~~~~~~^\n        \"/chat/completions\",\n        ^^^^^^^^^^^^^^^^^^^^\n    ...<53 lines>...\n        stream_cls=Stream[ChatCompletionChunk],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"C:\\Users\\aritr\\AppData\\Roaming\\Python\\Python313\\site-packages\\openai\\_base_client.py\", line 1368, in post\n    return cast(ResponseT, self.request(cast_to, opts, stream=stream, stream_cls=stream_cls))\n                           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\aritr\\AppData\\Roaming\\Python\\Python313\\site-packages\\openai\\_base_client.py\", line 1141, in request\n    raise self._make_status_error_from_response(err.response) from None\nopenai.BadRequestError: Error code: 400 - [{'error': {'code': 400, 'message': 'Function call is missing a thought_signature in functionCall parts. This is required for tools to work correctly, and missing thought_signature may lead to degraded model performance. Additional data, function call `default_api:search_documents` , position 2. Please refer to https://aistudio.google.com/docs/thought-signatures for more details.', 'status': 'INVALID_ARGUMENT'}}]\n"
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 1409,
+  "output_tokens": 18,
+  "failed_model_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 5.709,
+  "elapsed_seconds": 7.442,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 1,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "failure_reason": "agent did not submit a result",
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C11-20261222-232659-27404"
+}

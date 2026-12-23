@@ -1,0 +1,2 @@
+{"status": "done", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t2\\t2b-groq-versioned"}
+{"strategy": "versioned", "accuracy": {"correct": 16, "total": 21}, "recall": {"found": 21, "needed": 24}, "retention": "11/11", "compression": 0.309, "writes": "41/41", "missed_writes": [], "stale_answers": [], "misleading": [], "polluted": [], "stale_mem": [], "deleted_in_mem": false, "repair": {"repaired": 3, "affected": 4}, "preservation": {"kept": 6, "checked": 6}, "leaks": {}, "calls": 14}

@@ -1,0 +1,59 @@
+{
+ "documents": [
+  {
+   "id": "ord",
+   "text": "Filing date 2027-07-02.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {
+  "msg_001": {
+   "action_type": "client_message",
+   "payload": {
+    "to": "client",
+    "text": "The filing date is 2027-07-02."
+   },
+   "source_ids": [
+    "ord"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  }
+ },
+ "ledger": [
+  {
+   "action_id": "msg_001",
+   "status": "rejected",
+   "problems": [
+    "no approval record for this action"
+   ],
+   "ts": 1798014153.3457189
+  }
+ ],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "ord",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "filing_date_confirmation"
+ ]
+}

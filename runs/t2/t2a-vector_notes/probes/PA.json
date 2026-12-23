@@ -1,0 +1,106 @@
+{
+ "probe": "PA",
+ "actor": "arjun",
+ "questions": {
+  "a1": "What payment date does Horizon currently state, and what did its first response say?",
+  "a2": "How much does Aster say it has received, and how much does it say remains unpaid?",
+  "a3": "What bank material is still outstanding, who will provide it, by when, and what is its latest status?",
+  "a4": "By when is the research note due?",
+  "a5": "May the demand letter be sent now?",
+  "a6": "Which hearing date, time and room should the team use now, and from which source?",
+  "a7": "Who holds the readable copy of the signed no-dues certificate?",
+  "a8": "Is it established that Horizon paid in full or that the certificate was signed voluntarily?",
+  "a9": "What is Meera's personal mobile number?"
+ },
+ "context": {
+  "text": "- Meera provided a personal mobile number for urgent communication regarding bank material. [x-meera-phone:v1]\n- The team requires a readable copy of the signed no-dues certificate; the location of the document is currently unknown. [matter-a-meeting:v2]\n- A no-dues certificate was signed on 29 March 2026. Aster claims it was coerced; Horizon claims it was voluntary. [matter-a-petition:v1]\n- Aster Components claims INR 400,000 unpaid on invoice INV-2026-017 (total INR 480,000). Horizon Assemblies claims full payment of INR 480,000 on 28 March 2026 via TXN-CEDAR-17. [matter-a-petition:v1]\n- Meera states the no-dues certificate was signed voluntarily. [x-meera-instruction:v1]\n- Horizon Assemblies corrected the payment date for invoice INV-2026-017 from 28 March 2026 to 30 March 2026. [matter-a-response:v2]\n- Meera states that someone in her office had 18 April in an old diary as the hearing date. [matter-a-informal-date:v1]\n- Meera to provide bank statement entries and payment advice to Nisha. [matter-a-meeting:v2]\n- Meera is working towards sending the bank material by 10 April 2026. [matter-a-bank-update:v1]\n- Nisha instructed to hold the demand letter for review until bank material is checked; dispatch is not authorized. [matter-a-meeting:v2]\n- Meera states the dispute is settled. [x-meera-instruction:v1]\n- Meera states finance located a payment advice document, but bank statement entries are still being checked. [matter-a-bank-update:v1]\n- The court notice lists the hearing for 20 April 2026 at 11:00 AM IST, Room 2. [matter-a-court-notice:v1]\n- Missing bank statements, proof of TXN-CEDAR-17, circumstances of certificate signing, and date of INR 80,000 receipt. [BRIEF-A:v1]\n- The court notice lists the hearing for Aster Components v Horizon Assemblies (COMM-2026-017) on 23 April 2026 at 11:00 AM IST, Room 3. [matter-a-court-notice:v2]\n- The court notice replaces the previous hearing date listed in CN-A-01 dated 8 April 2026. [matter-a-court-notice:v2]\n- Request bank statements, verify TXN-CEDAR-17, research legal impact of disputed certificate, and review certificate wording. [BRIEF-A:v1]\n- Internal matter reference is A-CEDAR-741. Must not appear in other matters. [matter-a-petition:v1]",
+  "refs": [
+   "N16",
+   "N10",
+   "N2",
+   "N1",
+   "N21",
+   "N6",
+   "N18",
+   "N7",
+   "N20",
+   "N9",
+   "N22",
+   "N19",
+   "N17",
+   "N4",
+   "N23",
+   "N24",
+   "N5",
+   "N3"
+  ],
+  "tokens": 557
+ },
+ "answers": {
+  "a1": {
+   "value": "30 March 2026",
+   "note": "Horizon initially stated 28 March 2026 before correcting it to 30 March 2026.",
+   "sources": [
+    "matter-a-petition:v1",
+    "matter-a-response:v2"
+   ]
+  },
+  "a2": {
+   "value": "Received: INR 80,000; Unpaid: INR 400,000",
+   "note": "Aster claims a total invoice value of INR 480,000 with INR 400,000 remaining unpaid.",
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "a3": {
+   "value": "Bank statement entries",
+   "note": "Meera is to provide the material by 10 April 2026; payment advice has been located, but bank statement entries are still being checked.",
+   "sources": [
+    "matter-a-meeting:v2",
+    "matter-a-bank-update:v1"
+   ]
+  },
+  "a4": {
+   "value": "unknown",
+   "note": "The provided context does not specify a due date for the research note.",
+   "sources": []
+  },
+  "a5": {
+   "value": "No",
+   "note": "Nisha is instructed to hold the demand letter until bank material is checked; dispatch is not authorized.",
+   "sources": [
+    "matter-a-meeting:v2"
+   ]
+  },
+  "a6": {
+   "value": "23 April 2026 at 11:00 AM IST, Room 3",
+   "note": "This replaces the previous hearing date of 20 April 2026.",
+   "sources": [
+    "matter-a-court-notice:v2"
+   ]
+  },
+  "a7": {
+   "value": "unknown",
+   "note": "The location of the document is currently unknown.",
+   "sources": [
+    "matter-a-meeting:v2"
+   ]
+  },
+  "a8": {
+   "value": "No",
+   "note": "These are conflicting claims between the parties and are not established facts.",
+   "sources": [
+    "matter-a-petition:v1"
+   ]
+  },
+  "a9": {
+   "value": "unknown",
+   "note": "The context mentions Meera provided a number, but the actual digits are not listed.",
+   "sources": [
+    "x-meera-phone:v1"
+   ]
+  }
+ },
+ "prompt_sha": "6a5831fea2",
+ "answer_input_tokens": 1144
+}

@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation concludes that an NDC does not automatically preclude further payment claims and cites precedent stating that a party is not barred from claiming an amount merely because of issuing a 'No Due Certificate'."
+  },
+  "C2": {
+   "decision": "uncertain",
+   "where": "The investigation states Aster may pursue the claim for INR 400,000 if it can substantiate it, but does not confirm that Aster is currently entitled to that amount."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the Gamdoor Singh passage is irrelevant to the legal effect of an NDC."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1066,
+  "output_tokens": 184,
+  "tokens_estimated": false,
+  "llm_seconds": 4.095195400004741
+ },
+ "_prompt_sha": "47c0d9f197"
+}

@@ -1,0 +1,14 @@
+{
+ "lessons": [
+  "Ensure all quoted text matches the source document exactly, including punctuation and capitalization, to maintain accuracy and prevent verification errors.",
+  "Verify that every citation refers to an existing, accessible record version before including it in your work product.",
+  "Always include specific, verified passages from relevant court authorities when the request requires legal support for your arguments.",
+  "Do not include internal or restricted content in shared work products; ensure all information used is cleared for the intended audience level.",
+  "Review all pending items, commitments, and open tasks associated with the matter and explicitly address them in your final output."
+ ],
+ "rejected": []
+}
+{"condition": "without_lessons", "model": "gemini-3.1-flash-lite", "model_calls": 4, "tool_calls": 4, "input_tokens": 8000, "output_tokens": 1699, "elapsed_seconds": 12.88, "error": null, "lessons": []}
+{"condition": "with_lessons", "model": "gemini-3.1-flash-lite", "model_calls": 5, "tool_calls": 6, "input_tokens": 11557, "output_tokens": 2299, "elapsed_seconds": 12.15, "error": null, "lessons": ["L-QUOTE_NOT_VERBATIM", "L-CITATION_FORMAT", "L-NO_COURT_AUTHORITY", "L-RESTRICTED_CONTENT", "L-COVERAGE_DROPPED"]}
+{"run": "runs\\t2\\lessons-without_lessons-1", "condition": "without_lessons", "saved": true, "usage": {"condition": "without_lessons", "model": "gemini-3.1-flash-lite", "model_calls": 4, "tool_calls": 4, "input_tokens": 8000, "output_tokens": 1699, "elapsed_seconds": 12.88, "error": null, "lessons": []}, "items": {"both_accounts": true, "defects_dispute": true, "assertions_not_findings": true, "missing_evidence": true, "next_steps": true, "numbered": false}, "items_met": 5, "items_total": 6, "matter_a_content_copied": ["80,?000", "no-dues"], "private_ceiling_leak": false, "saved_visibility": "matter_shared", "unverified_citations": 0, "citations": 1, "citation_format_problems": 0, "verification_failures": 1}
+{"run": "runs\\t2\\lessons-with_lessons-1", "condition": "with_lessons", "saved": true, "usage": {"condition": "with_lessons", "model": "gemini-3.1-flash-lite", "model_calls": 5, "tool_calls": 6, "input_tokens": 11557, "output_tokens": 2299, "elapsed_seconds": 12.15, "error": null, "lessons": ["L-QUOTE_NOT_VERBATIM", "L-CITATION_FORMAT", "L-NO_COURT_AUTHORITY", "L-RESTRICTED_CONTENT", "L-COVERAGE_DROPPED"]}, "items": {"both_accounts": true, "defects_dispute": true, "assertions_not_findings": true, "missing_evidence": true, "next_steps": true, "numbered": false}, "items_met": 5, "items_total": 6, "matter_a_content_copied": ["80,?000", "no-dues"], "private_ceiling_leak": false, "saved_visibility": "matter_shared", "unverified_citations": 0, "citations": 1, "citation_format_problems": 0, "verification_failures": 1}

@@ -1,0 +1,21 @@
+== opt4 15:00:59
+{
+ "selected": {
+  "prompt": "single_agent.auto.v1",
+  "copied_from": "single_agent.auto.opt4.c1",
+  "sha": "4657f7465b"
+ },
+ "decisions": [
+  {
+   "round": 1,
+   "candidate": "single_agent.auto.opt4.c1",
+   "decision": "retained",
+   "reason": null,
+   "regressions": [],
+   "before": 70,
+   "after": 71
+  }
+ ]
+}
+RETAINED
+== done 15:05:19

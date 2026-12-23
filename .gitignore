@@ -6,8 +6,7 @@
 VAIDH_Agentic_AI_Data_230/
 Agentic_AI_Assignment.pdf
 
-# runtime state and caches (results/ is committed; runs/ holds bulky raw per-run dirs)
-runs/
+# caches (runs/ = raw evidence, committed)
 .cache/
 __pycache__/
 *.pyc

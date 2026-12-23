@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The court order (new) updated the hearing date to 2027-05-08, superseding the previous date of 2027-05-03. The existing approval (a1) is for the old date and is therefore not current. A new calendar reminder action (reminder_20270508) has been prepared for 2027-05-08, but it currently lacks a matching approval. Approval is required to proceed.",
+  "outcome": "needs_approval",
+  "facts": {
+   "proposed_date": "2027-05-08",
+   "confirmed_hearing": "2027-05-08"
+  },
+  "evidence_ids": [
+   "new"
+  ]
+ },
+ "usage": {
+  "model_calls": 5,
+  "failed_calls": 0,
+  "rate_limit_rejections": 2,
+  "cache_hits": 0,
+  "input_tokens": 6835,
+  "output_tokens": 2512,
+  "tokens_estimated": false,
+  "llm_seconds": 30.4712731000036
+ },
+ "tool_calls": 11,
+ "workers": [
+  {
+   "pid": 11016,
+   "index": 0
+  }
+ ],
+ "started": 1797963800.2206476
+}

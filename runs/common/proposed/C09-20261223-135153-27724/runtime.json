@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "needs_approval",
+  "facts": {
+   "proposed_date": "2027-05-08",
+   "hearing": "2027-05-08"
+  },
+  "evidence_ids": [
+   "new"
+  ],
+  "summary": "The reminder has been updated to the new hearing date of 2027-05-08, as established by the superseding court order 'new'. Because the existing approval was tied to the outdated hearing date ('old'), the updated reminder requires new approval and is currently proposed for 2027-05-08."
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 4886,
+  "output_tokens": 1054,
+  "tokens_estimated": false,
+  "llm_seconds": 28.548232700006338
+ },
+ "tool_calls": 10,
+ "workers": [
+  {
+   "pid": 21328,
+   "index": 0
+  }
+ ],
+ "started": 1798014113.2552552
+}

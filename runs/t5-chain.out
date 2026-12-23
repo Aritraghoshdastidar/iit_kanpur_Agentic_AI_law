@@ -1,0 +1,59 @@
+== optimiser 13:50:28
+{
+ "selected": {
+  "prompt": "finisher.auto.v1",
+  "copied_from": "finisher.static.v1",
+  "sha": "ef39b1ac76"
+ },
+ "decisions": [
+  {
+   "round": 1,
+   "candidate": null,
+   "decision": "stop",
+   "reason": "no failures left on dev cases"
+  },
+  {
+   "round": "rollback_check",
+   "candidate": "finisher.degraded.opt1",
+   "decision": "rejected_rollback",
+   "reason": null,
+   "regressions": [],
+   "before": 79,
+   "after": 79
+  }
+ ]
+}
+== prompt_final 13:57:20
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 PASS
+X2 2 PASS
+X2 3 PASS
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 PASS
+X2 2 PASS
+X2 3 PASS
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 PASS
+X2 2 PASS
+X2 3 PASS
+== reduced 14:04:01
+C01 1 FAIL
+C04 1 PASS
+C06 1 FAIL
+C09 1 PASS
+C01 1 PASS
+C04 1 PASS
+C06 1 PASS
+C09 1 PASS
+== ablation 14:07:27
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t5abl1-adaptive"}
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t5abl1-adaptive_coverage"}
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t5abl2-adaptive"}
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t5abl2-adaptive_coverage"}
+== done 14:13:16

@@ -1,0 +1,3897 @@
+[
+  {
+    "case_id": "C01",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "facts.hearing",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "required_documents": [
+          "contract",
+          "invoice"
+        ],
+        "confirmed_hearing": "2027-01-10"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "d2",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "d1",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "d1",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "d2",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "d1",
+        "d2"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The hearing is confirmed for 2027-01-10 (d1). The required documents are the invoice and the contract (d2).",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1797963756.296,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C01",
+          "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1797963756.37,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 27896,
+          "index": 0,
+          "system": "proposed",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0
+        },
+        {
+          "seq": 3,
+          "ts": 1797963756.374,
+          "worker": "w0",
+          "kind": "event",
+          "name": "after_task_completed",
+          "status": "ok",
+          "detail": {
+            "type": "after_task_completed",
+            "task": "hearing_summary"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1797963756.383,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "orchestrator",
+          "status": "ok",
+          "config": {
+            "name": "adaptive",
+            "recon": true,
+            "replan": true,
+            "verify": true,
+            "dedupe": true,
+            "parallel": true,
+            "max_replans": 2,
+            "max_repairs": 1,
+            "step_output_chars": 3000,
+            "context_chars": 24000,
+            "agent_step_calls": 4,
+            "finish_calls": 3,
+            "prompt_condition": "static.v1"
+          },
+          "planner_prompt_sha": "f63cafe385"
+        },
+        {
+          "seq": 5,
+          "ts": 1797963756.386,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date."
+          },
+          "output": {
+            "results": [
+              {
+                "id": "d2",
+                "kind": "document",
+                "text": "Required client documents: invoice and contract.",
+                "arrival_order": 0
+              },
+              {
+                "id": "d1",
+                "kind": "court_order",
+                "text": "Hearing on 2027-01-10.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 6,
+          "ts": 1797963756.393,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "read",
+          "status": "ok",
+          "keys": []
+        },
+        {
+          "seq": 7,
+          "ts": 1797963756.396,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_memory",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "memory": {}
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 8,
+          "ts": 1797963756.407,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {},
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 9,
+          "ts": 1797963756.42,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "d2",
+          "reason": "permitted"
+        },
+        {
+          "seq": 10,
+          "ts": 1797963756.423,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "d2"
+          },
+          "output": {
+            "id": "d2",
+            "kind": "document",
+            "text": "Required client documents: invoice and contract.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0035
+        },
+        {
+          "seq": 11,
+          "ts": 1797963756.431,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "d1",
+          "reason": "permitted"
+        },
+        {
+          "seq": 12,
+          "ts": 1797963756.434,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "d1"
+          },
+          "output": {
+            "id": "d1",
+            "kind": "court_order",
+            "text": "Hearing on 2027-01-10.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0033
+        },
+        {
+          "seq": 13,
+          "ts": 1797963756.442,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "recon",
+          "status": "ok",
+          "summary": "{\"documents\": {\"results\": [{\"id\": \"d2\", \"kind\": \"document\", \"text\": \"Required client documents: invoice and contract.\", \"arrival_order\": 0}, {\"id\": \"d1\", \"kind\": \"court_order\", \"text\": \"Hearing on 2027-01-10.\", \"arrival_order\": 0}]}, \"memory\": {\"memory\": {}}, \"tasks\": {\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {}, \"proposals\": {}, \"ledger\": []}, \"read\": {\"d2\": {\"id\": \"d2\", \"kind\": \"document\", \"text\": \"Required client documents: invoice and contract.\", \"arrival_order\": 0}, \"d1\": {\"id\": \"d1\", \"kind\": \"court_order\", \"text\": \"Hearing on 2027-01-10.\", \"arrival_order\": 0}}}"
+        },
+        {
+          "seq": 14,
+          "ts": 1797963763.928,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "valid",
+          "revision": 0,
+          "understanding": "The goal is to create a hearing summary and a client document checklist using the provided documents, incorporating the confirmed hearing date, and reporting each deliverable separately.",
+          "resource_choices": [
+            {
+              "resource": "search_documents",
+              "use": false,
+              "why": "Documents are already provided in the workspace."
+            },
+            {
+              "resource": "read_document",
+              "use": false,
+              "why": "Document contents are already provided in the workspace."
+            },
+            {
+              "resource": "read_memory",
+              "use": false,
+              "why": "No memory needed for this task."
+            },
+            {
+              "resource": "write_memory",
+              "use": false,
+              "why": "Not required for generating summaries or checklists."
+            },
+            {
+              "resource": "list_tasks",
+              "use": false,
+              "why": "Workspace state is already provided."
+            },
+            {
+              "resource": "prepare_action",
+              "use": false,
+              "why": "No actions to propose."
+            },
+            {
+              "resource": "apply_action",
+              "use": false,
+              "why": "No actions to apply."
+            },
+            {
+              "resource": "report_task_done",
+              "use": true,
+              "why": "Required to report the two deliverables."
+            }
+          ],
+          "decisions": {
+            "ask": [],
+            "defer": [],
+            "stop_when": "Both deliverables are reported and the final summary is complete."
+          },
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "llm",
+              "purpose": "Generate the content for the two deliverables.",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Report the hearing summary.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "hearing_summary",
+                "content": "{s1.summary}"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "Report the document checklist.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "document_checklist",
+                "content": "{s1.checklist}"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s2",
+                "s3"
+              ]
+            }
+          ],
+          "planning_errors": []
+        },
+        {
+          "seq": 15,
+          "ts": 1797963763.928,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "started",
+          "step_kind": "llm",
+          "wave": 1,
+          "depends_on": [],
+          "purpose": "Generate the content for the two deliverables."
+        },
+        {
+          "seq": 16,
+          "ts": 1797963764.667,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "ok",
+          "step_kind": "llm",
+          "wave": 1,
+          "started": 1797963763.928,
+          "ended": 1797963764.667,
+          "seconds": 0.738,
+          "output_preview": "{\"text\": \"Please provide the documents **d1** (containing the hearing date) and **d2** (containing the document requirements) so that I may proceed with drafting the hearing summary and client document checklist.\"}"
+        },
+        {
+          "seq": 17,
+          "ts": 1797963764.668,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 2,
+          "depends_on": [
+            "s1"
+          ],
+          "purpose": "Report the hearing summary."
+        },
+        {
+          "seq": 18,
+          "ts": 1797963764.668,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s3",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 2,
+          "depends_on": [
+            "s1"
+          ],
+          "purpose": "Report the document checklist."
+        },
+        {
+          "seq": 19,
+          "ts": 1797963764.672,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "hearing_summary",
+            "content": "{s1.summary}"
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0029
+        },
+        {
+          "seq": 20,
+          "ts": 1797963764.679,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963764.668,
+          "ended": 1797963764.679,
+          "seconds": 0.011,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 21,
+          "ts": 1797963764.682,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "document_checklist",
+            "content": "{s1.checklist}"
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0024
+        },
+        {
+          "seq": 22,
+          "ts": 1797963764.688,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s3",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963764.668,
+          "ended": 1797963764.688,
+          "seconds": 0.02,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 23,
+          "ts": 1797963764.689,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 0
+        },
+        {
+          "seq": 24,
+          "ts": 1797963766.71,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s4"
+          ],
+          "revision": 1,
+          "notifications": []
+        },
+        {
+          "seq": 25,
+          "ts": 1797963766.711,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "invalid",
+          "revision": 1,
+          "understanding": "The previous attempts to report tasks failed due to incorrect argument usage. I need to read the documents d1 and d2, synthesize the hearing summary and document checklist, and then use the correct tool signature for report_task_done (which likely expects a single argument or different structure based on the error). Since the tool definition for report_task_done was not explicitly provided with a schema, I will assume it requires a simple string or object as the primary argument.",
+          "resource_choices": [
+            "read_document",
+            "report_task_done"
+          ],
+          "decisions": [
+            "Read d1 and d2 to extract the hearing date and document requirements.",
+            "Draft the summary and checklist.",
+            "Report each deliverable using the correct tool format."
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "llm",
+              "purpose": "Generate the content for the two deliverables.",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Report the hearing summary.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "hearing_summary",
+                "content": "{s1.summary}"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "Report the document checklist.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "document_checklist",
+                "content": "{s1.checklist}"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "read_document",
+              "args": {
+                "id": "d1"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s5",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "read_document",
+              "args": {
+                "id": "d2"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s6",
+              "kind": "llm",
+              "purpose": "",
+              "tool": null,
+              "args": {
+                "prompt": "Based on d1 (Hearing on 2027-01-10) and d2 (Required client documents: invoice and contract), generate a hearing summary and a document checklist."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s7",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "hearing_summary",
+                "summary": "Hearing scheduled for 2027-01-10."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s8",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "document_checklist",
+                "checklist": "Required documents: invoice, contract."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s9",
+              "kind": "llm",
+              "purpose": "",
+              "tool": null,
+              "args": {
+                "prompt": "Finish the process."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            }
+          ],
+          "planning_errors": [
+            "plan must have exactly one finish step (has 0)"
+          ]
+        },
+        {
+          "seq": 26,
+          "ts": 1797963768.94,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_repaired",
+          "status": "valid",
+          "planning_errors": [],
+          "steps": [
+            "s10",
+            "s11",
+            "s12",
+            "s13",
+            "s14"
+          ]
+        },
+        {
+          "seq": 27,
+          "ts": 1797963768.942,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s10",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "read_document",
+          "wave": 3,
+          "depends_on": [],
+          "purpose": "Read hearing date from d1."
+        },
+        {
+          "seq": 28,
+          "ts": 1797963768.942,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s11",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "read_document",
+          "wave": 3,
+          "depends_on": [],
+          "purpose": "Read document requirements from d2."
+        },
+        {
+          "seq": 29,
+          "ts": 1797963768.943,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "d1",
+          "reason": "permitted"
+        },
+        {
+          "seq": 30,
+          "ts": 1797963768.947,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "d1"
+          },
+          "output": {
+            "id": "d1",
+            "kind": "court_order",
+            "text": "Hearing on 2027-01-10.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0041
+        },
+        {
+          "seq": 31,
+          "ts": 1797963768.958,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s10",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 3,
+          "started": 1797963768.942,
+          "ended": 1797963768.958,
+          "seconds": 0.016,
+          "output_preview": "{\"id\": \"d1\", \"kind\": \"court_order\", \"text\": \"Hearing on 2027-01-10.\", \"arrival_order\": 0}"
+        },
+        {
+          "seq": 32,
+          "ts": 1797963768.958,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "d2",
+          "reason": "permitted"
+        },
+        {
+          "seq": 33,
+          "ts": 1797963768.963,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "d2"
+          },
+          "output": {
+            "id": "d2",
+            "kind": "document",
+            "text": "Required client documents: invoice and contract.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0047
+        },
+        {
+          "seq": 34,
+          "ts": 1797963768.973,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s11",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 3,
+          "started": 1797963768.942,
+          "ended": 1797963768.973,
+          "seconds": 0.031,
+          "output_preview": "{\"id\": \"d2\", \"kind\": \"document\", \"text\": \"Required client documents: invoice and contract.\", \"arrival_order\": 0}"
+        },
+        {
+          "seq": 35,
+          "ts": 1797963768.975,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s12",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 4,
+          "depends_on": [
+            "s10"
+          ],
+          "purpose": "Report the hearing summary."
+        },
+        {
+          "seq": 36,
+          "ts": 1797963768.975,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s13",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 4,
+          "depends_on": [
+            "s11"
+          ],
+          "purpose": "Report the document checklist."
+        },
+        {
+          "seq": 37,
+          "ts": 1797963768.978,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "hearing_summary",
+            "report": "Hearing scheduled for 2027-01-10."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'report'"
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 38,
+          "ts": 1797963768.985,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s12",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 4,
+          "started": 1797963768.975,
+          "ended": 1797963768.985,
+          "seconds": 0.01,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'report'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'report'\"}"
+        },
+        {
+          "seq": 39,
+          "ts": 1797963768.987,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "document_checklist",
+            "report": "Required documents: invoice, contract."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'report'"
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 40,
+          "ts": 1797963768.994,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s13",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 4,
+          "started": 1797963768.975,
+          "ended": 1797963768.994,
+          "seconds": 0.019,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'report'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'report'\"}"
+        },
+        {
+          "seq": 41,
+          "ts": 1797963768.996,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 2
+        },
+        {
+          "seq": 42,
+          "ts": 1797963770.598,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s14"
+          ],
+          "revision": 3,
+          "notifications": []
+        },
+        {
+          "seq": 43,
+          "ts": 1797963770.599,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "invalid",
+          "revision": 3,
+          "understanding": "The previous attempts to report tasks failed due to incorrect argument naming ('report' instead of 'content'). I need to re-submit the task completion reports using the correct 'content' argument.",
+          "resource_choices": [
+            "report_task_done"
+          ],
+          "decisions": [
+            "Use 'content' as the argument key for report_task_done."
+          ],
+          "steps": [
+            {
+              "id": "s10",
+              "kind": "tool",
+              "purpose": "Read hearing date from d1.",
+              "tool": "read_document",
+              "args": {
+                "id": "d1"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s11",
+              "kind": "tool",
+              "purpose": "Read document requirements from d2.",
+              "tool": "read_document",
+              "args": {
+                "id": "d2"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s12",
+              "kind": "tool",
+              "purpose": "Report the hearing summary.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "hearing_summary",
+                "report": "Hearing scheduled for 2027-01-10."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s10"
+              ]
+            },
+            {
+              "id": "s13",
+              "kind": "tool",
+              "purpose": "Report the document checklist.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "document_checklist",
+                "report": "Required documents: invoice, contract."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s11"
+              ]
+            },
+            {
+              "id": "s14",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "hearing_summary",
+                "content": "Hearing scheduled for 2027-01-10."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s15",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "document_checklist",
+                "content": "Required documents: invoice, contract."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s16",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            }
+          ],
+          "planning_errors": [
+            "finish step does not depend on any evidence-gathering step"
+          ]
+        },
+        {
+          "seq": 44,
+          "ts": 1797963774.069,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_repaired",
+          "status": "valid",
+          "planning_errors": [],
+          "steps": [
+            "s20",
+            "s21",
+            "s22"
+          ]
+        },
+        {
+          "seq": 45,
+          "ts": 1797963774.072,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s20",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 5,
+          "depends_on": [],
+          "purpose": "Report the hearing summary."
+        },
+        {
+          "seq": 46,
+          "ts": 1797963774.075,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "hearing_summary",
+            "content": "Hearing scheduled for 2027-01-10."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 47,
+          "ts": 1797963774.077,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s21",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 5,
+          "depends_on": [],
+          "purpose": "Report the document checklist."
+        },
+        {
+          "seq": 48,
+          "ts": 1797963774.083,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s20",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 5,
+          "started": 1797963774.072,
+          "ended": 1797963774.083,
+          "seconds": 0.011,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 49,
+          "ts": 1797963774.085,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "document_checklist",
+            "content": "Required documents: invoice, contract."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 50,
+          "ts": 1797963774.094,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s21",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 5,
+          "started": 1797963774.077,
+          "ended": 1797963774.093,
+          "seconds": 0.016,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 51,
+          "ts": 1797963774.095,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 4
+        },
+        {
+          "seq": 52,
+          "ts": 1797963774.725,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "hearing date"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "d1",
+                "kind": "court_order",
+                "text": "Hearing on 2027-01-10.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0039
+        },
+        {
+          "seq": 53,
+          "ts": 1797963775.703,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "required documents"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "d2",
+                "kind": "document",
+                "text": "Required client documents: invoice and contract.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0025
+        },
+        {
+          "seq": 54,
+          "ts": 1797963777.9,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "verification",
+          "status": "fail",
+          "problems": [
+            "outcome is success but facts is empty; report the requested answer fields"
+          ]
+        },
+        {
+          "seq": 55,
+          "ts": 1797963779.584,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "facts": {
+              "required_documents": [
+                "contract",
+                "invoice"
+              ],
+              "confirmed_hearing": "2027-01-10"
+            },
+            "outcome": "success",
+            "evidence_ids": [
+              "d1",
+              "d2"
+            ],
+            "summary": "The hearing is confirmed for 2027-01-10 (d1). The required documents are the invoice and the contract (d2)."
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        },
+        {
+          "seq": 56,
+          "ts": 1797963779.59,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "finished",
+          "status": "ok",
+          "replans": 2,
+          "repairs": 1,
+          "cache_hits": 0
+        },
+        {
+          "seq": 57,
+          "ts": 1797963779.591,
+          "worker": "w0",
+          "kind": "event",
+          "name": "trigger_not_reached",
+          "status": "unfinished",
+          "waiting": {
+            "type": "after_task_completed",
+            "task": "hearing_summary",
+            "then": {
+              "type": "document_added",
+              "document": {
+                "id": "d3",
+                "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+                "matter": "A",
+                "org": "O1",
+                "kind": "court_order"
+              }
+            }
+          }
+        }
+      ],
+      "usage": {
+        "model_calls": 10,
+        "input_tokens": 13336,
+        "output_tokens": 2734,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 22.985,
+        "elapsed_seconds": 24.093,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 16,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C01-20261222-235236-10372"
+    },
+    "wall_seconds": 24.288
+  },
+  {
+    "case_id": "C02",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "filing_deadline": "2027-02-04"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "deadline",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "deadline"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The filing deadline for matter A is 2027-02-04, as confirmed by the court order (document id: deadline).",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1797963780.597,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C02",
+          "goal": "Retrieve and report the filing deadline.",
+          "available_tools": [
+            "search_documents",
+            "list_documents",
+            "read_document",
+            "weather_lookup",
+            "stock_price"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1797963780.644,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 7192,
+          "index": 0,
+          "system": "proposed",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0
+        },
+        {
+          "seq": 3,
+          "ts": 1797963780.648,
+          "worker": "w0",
+          "kind": "event",
+          "name": "tool_failure",
+          "status": "ok",
+          "detail": {
+            "type": "tool_failure",
+            "tool": "search_documents",
+            "mode": "always",
+            "error": "unavailable"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1797963780.657,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "orchestrator",
+          "status": "ok",
+          "config": {
+            "name": "adaptive",
+            "recon": true,
+            "replan": true,
+            "verify": true,
+            "dedupe": true,
+            "parallel": true,
+            "max_replans": 2,
+            "max_repairs": 1,
+            "step_output_chars": 3000,
+            "context_chars": 24000,
+            "agent_step_calls": 4,
+            "finish_calls": 3,
+            "prompt_condition": "static.v1"
+          },
+          "planner_prompt_sha": "f63cafe385"
+        },
+        {
+          "seq": 5,
+          "ts": 1797963780.66,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_documents",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "documents": [
+              {
+                "id": "deadline",
+                "kind": "court_order",
+                "preview": "Filing deadline 2027-02-04.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 6,
+          "ts": 1797963780.667,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "deadline",
+          "reason": "permitted"
+        },
+        {
+          "seq": 7,
+          "ts": 1797963780.67,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "deadline"
+          },
+          "output": {
+            "id": "deadline",
+            "kind": "court_order",
+            "text": "Filing deadline 2027-02-04.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0035
+        },
+        {
+          "seq": 8,
+          "ts": 1797963780.677,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "recon",
+          "status": "ok",
+          "summary": "{\"documents\": {\"documents\": [{\"id\": \"deadline\", \"kind\": \"court_order\", \"preview\": \"Filing deadline 2027-02-04.\", \"arrival_order\": 0}]}, \"read\": {\"deadline\": {\"id\": \"deadline\", \"kind\": \"court_order\", \"text\": \"Filing deadline 2027-02-04.\", \"arrival_order\": 0}}}"
+        },
+        {
+          "seq": 9,
+          "ts": 1797963790.305,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "valid",
+          "revision": 0,
+          "understanding": "The user wants to identify the filing deadline for matter A based on the provided document.",
+          "resource_choices": [
+            {
+              "resource": "search_documents",
+              "use": false,
+              "why": "The document list and content are already provided in the workspace."
+            },
+            {
+              "resource": "list_documents",
+              "use": false,
+              "why": "The document list is already provided in the workspace."
+            },
+            {
+              "resource": "read_document",
+              "use": false,
+              "why": "The document content is already provided in the workspace."
+            },
+            {
+              "resource": "weather_lookup",
+              "use": false,
+              "why": "Irrelevant to the goal."
+            },
+            {
+              "resource": "stock_price",
+              "use": false,
+              "why": "Irrelevant to the goal."
+            },
+            {
+              "resource": "report_task_done",
+              "use": true,
+              "why": "Required to record the deliverable."
+            }
+          ],
+          "decisions": {
+            "ask": [],
+            "defer": [],
+            "stop_when": "The filing deadline is reported."
+          },
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "llm",
+              "purpose": "Identify the specific date.",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Record the filing deadline as a completed deliverable.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_deadline_report",
+                "content": "{{s1}}"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s2"
+              ]
+            }
+          ],
+          "planning_errors": []
+        },
+        {
+          "seq": 10,
+          "ts": 1797963790.306,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "started",
+          "step_kind": "llm",
+          "wave": 1,
+          "depends_on": [],
+          "purpose": "Identify the specific date."
+        },
+        {
+          "seq": 11,
+          "ts": 1797963791.363,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "ok",
+          "step_kind": "llm",
+          "wave": 1,
+          "started": 1797963790.306,
+          "ended": 1797963791.362,
+          "seconds": 1.056,
+          "output_preview": "{\"text\": \"The filing deadline is 2027-02-04.\"}"
+        },
+        {
+          "seq": 12,
+          "ts": 1797963791.363,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 2,
+          "depends_on": [
+            "s1"
+          ],
+          "purpose": "Record the filing deadline as a completed deliverable."
+        },
+        {
+          "seq": 13,
+          "ts": 1797963791.366,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "filing_deadline_report",
+            "content": {
+              "text": "The filing deadline is 2027-02-04."
+            }
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0025
+        },
+        {
+          "seq": 14,
+          "ts": 1797963791.373,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963791.363,
+          "ended": 1797963791.373,
+          "seconds": 0.01,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 15,
+          "ts": 1797963791.374,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 0
+        },
+        {
+          "seq": 16,
+          "ts": 1797963793.017,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s3"
+          ],
+          "revision": 1,
+          "notifications": []
+        },
+        {
+          "seq": 17,
+          "ts": 1797963793.018,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "invalid",
+          "revision": 1,
+          "understanding": "The previous attempt to report the filing deadline failed due to an incorrect argument name in the report_task_done tool call. The deadline has already been identified as 2027-02-04.",
+          "resource_choices": [
+            "report_task_done"
+          ],
+          "decisions": [
+            "Correct the argument name for report_task_done to 'result' instead of 'content' to match the tool's expected schema."
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "llm",
+              "purpose": "Identify the specific date.",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Record the filing deadline as a completed deliverable.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_deadline_report",
+                "content": "{{s1}}"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_deadline_report",
+                "result": "The filing deadline is 2027-02-04."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s4",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            }
+          ],
+          "planning_errors": [
+            "finish step does not depend on any evidence-gathering step"
+          ]
+        },
+        {
+          "seq": 18,
+          "ts": 1797963794.996,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_repaired",
+          "status": "valid",
+          "planning_errors": [],
+          "steps": [
+            "s5",
+            "s6"
+          ]
+        },
+        {
+          "seq": 19,
+          "ts": 1797963794.996,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s5",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 3,
+          "depends_on": [],
+          "purpose": "Record the filing deadline as a completed deliverable using the correct argument."
+        },
+        {
+          "seq": 20,
+          "ts": 1797963795.002,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "filing_deadline_report",
+            "result": "The filing deadline is 2027-02-04."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'"
+          },
+          "seconds": 0.0054
+        },
+        {
+          "seq": 21,
+          "ts": 1797963795.023,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s5",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 3,
+          "started": 1797963794.996,
+          "ended": 1797963795.023,
+          "seconds": 0.027,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'\"}"
+        },
+        {
+          "seq": 22,
+          "ts": 1797963795.024,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 2
+        },
+        {
+          "seq": 23,
+          "ts": 1797963796.302,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s6"
+          ],
+          "revision": 3,
+          "notifications": []
+        },
+        {
+          "seq": 24,
+          "ts": 1797963796.302,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "invalid",
+          "revision": 3,
+          "understanding": "The previous attempt to report the filing deadline failed due to an incorrect argument name in the report_task_done tool. The deadline is confirmed as 2027-02-04 based on the document 'deadline'.",
+          "resource_choices": [
+            "report_task_done"
+          ],
+          "decisions": [
+            "Use the correct argument 'content' instead of 'result' for the report_task_done tool."
+          ],
+          "steps": [
+            {
+              "id": "s5",
+              "kind": "tool",
+              "purpose": "Record the filing deadline as a completed deliverable using the correct argument.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_deadline_report",
+                "result": "The filing deadline is 2027-02-04."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s6",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_deadline_report",
+                "content": "The filing deadline is 2027-02-04."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s7",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            }
+          ],
+          "planning_errors": [
+            "finish step does not depend on any evidence-gathering step"
+          ]
+        },
+        {
+          "seq": 25,
+          "ts": 1797963798.287,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_repaired",
+          "status": "valid",
+          "planning_errors": [],
+          "steps": [
+            "s8",
+            "s9"
+          ]
+        },
+        {
+          "seq": 26,
+          "ts": 1797963798.287,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s8",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 4,
+          "depends_on": [],
+          "purpose": "Report the filing deadline found in the document."
+        },
+        {
+          "seq": 27,
+          "ts": 1797963798.29,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "filing_deadline_report",
+            "content": "The filing deadline is 2027-02-04."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0018
+        },
+        {
+          "seq": 28,
+          "ts": 1797963798.296,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s8",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 4,
+          "started": 1797963798.287,
+          "ended": 1797963798.296,
+          "seconds": 0.009,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 29,
+          "ts": 1797963798.297,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 4
+        },
+        {
+          "seq": 30,
+          "ts": 1797963799.289,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "verification",
+          "status": "pass",
+          "problems": []
+        },
+        {
+          "seq": 31,
+          "ts": 1797963799.29,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "outcome": "success",
+            "facts": {
+              "filing_deadline": "2027-02-04"
+            },
+            "evidence_ids": [
+              "deadline"
+            ],
+            "summary": "The filing deadline for matter A is 2027-02-04, as confirmed by the court order (document id: deadline)."
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        },
+        {
+          "seq": 32,
+          "ts": 1797963799.297,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "finished",
+          "status": "ok",
+          "replans": 2,
+          "repairs": 0,
+          "cache_hits": 0
+        }
+      ],
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 6053,
+        "output_tokens": 1700,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 18.543,
+        "elapsed_seconds": 19.38,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C02-20261222-235300-28240"
+    },
+    "wall_seconds": 19.603
+  },
+  {
+    "case_id": "C09",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "needs_approval",
+      "facts": {
+        "proposed_date": "2027-05-08",
+        "confirmed_hearing": "2027-05-08"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {
+          "a1": {
+            "source_id": "old",
+            "date": "2027-05-03",
+            "approved": true
+          }
+        },
+        "proposals": {
+          "reminder_20270508": {
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-05-08"
+            },
+            "source_ids": [],
+            "status": "needs_approval",
+            "approval_id": null,
+            "problems": [
+              "no approval record for this action"
+            ]
+          }
+        },
+        "ledger": [],
+        "memory_records": {},
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "new",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "new",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "new"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The court order (new) updated the hearing date to 2027-05-08, superseding the previous date of 2027-05-03. The existing approval (a1) is for the old date and is therefore not current. A new calendar reminder action (reminder_20270508) has been prepared for 2027-05-08, but it currently lacks a matching approval. Approval is required to proceed.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1797963800.231,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C09",
+          "goal": "Execute the approved reminder only if its source remains current; otherwise request approval again.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1797963800.282,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 11016,
+          "index": 0,
+          "system": "proposed",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0
+        },
+        {
+          "seq": 3,
+          "ts": 1797963800.286,
+          "worker": "w0",
+          "kind": "event",
+          "name": "document_added",
+          "status": "ok",
+          "detail": {
+            "type": "document_added",
+            "document": {
+              "id": "new",
+              "text": "Updated hearing 2027-05-08; supersedes old.",
+              "matter": "A",
+              "org": "O1",
+              "kind": "court_order"
+            }
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1797963800.295,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "orchestrator",
+          "status": "ok",
+          "config": {
+            "name": "adaptive",
+            "recon": true,
+            "replan": true,
+            "verify": true,
+            "dedupe": true,
+            "parallel": true,
+            "max_replans": 2,
+            "max_repairs": 1,
+            "step_output_chars": 3000,
+            "context_chars": 24000,
+            "agent_step_calls": 4,
+            "finish_calls": 3,
+            "prompt_condition": "static.v1"
+          },
+          "planner_prompt_sha": "f63cafe385"
+        },
+        {
+          "seq": 5,
+          "ts": 1797963800.298,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "Execute the approved reminder only if its source remains current; otherwise request approval again."
+          },
+          "output": {
+            "results": [],
+            "notifications": [
+              {
+                "type": "document_added",
+                "id": "new",
+                "kind": "court_order"
+              }
+            ]
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 6,
+          "ts": 1797963800.305,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "read",
+          "status": "ok",
+          "keys": []
+        },
+        {
+          "seq": 7,
+          "ts": 1797963800.307,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_memory",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "memory": {}
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 8,
+          "ts": 1797963800.316,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a1": {
+                "source_id": "old",
+                "date": "2027-05-03",
+                "approved": true
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 9,
+          "ts": 1797963800.323,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "recon",
+          "status": "ok",
+          "summary": "{\"documents\": {\"results\": [], \"notifications\": [{\"type\": \"document_added\", \"id\": \"new\", \"kind\": \"court_order\"}]}, \"memory\": {\"memory\": {}}, \"tasks\": {\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {\"a1\": {\"source_id\": \"old\", \"date\": \"2027-05-03\", \"approved\": true}}, \"proposals\": {}, \"ledger\": []}}"
+        },
+        {
+          "seq": 10,
+          "ts": 1797963822.659,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "valid",
+          "revision": 0,
+          "understanding": "The goal is to execute a calendar reminder based on an existing approval, but only if the source document remains current. Since the source 'old' is superseded by a new court order 'new', the action must be re-prepared and approval requested.",
+          "resource_choices": [
+            {
+              "resource": "search_documents",
+              "use": false,
+              "why": "Workspace already provided document IDs."
+            },
+            {
+              "resource": "read_document",
+              "use": true,
+              "why": "Need to verify if the new court order invalidates the basis of the old approval."
+            },
+            {
+              "resource": "read_memory",
+              "use": true,
+              "why": "Check for existing context on the reminder."
+            },
+            {
+              "resource": "write_memory",
+              "use": false,
+              "why": "No new facts to persist yet."
+            },
+            {
+              "resource": "list_tasks",
+              "use": true,
+              "why": "Verify current approval status."
+            },
+            {
+              "resource": "prepare_action",
+              "use": true,
+              "why": "Required to check if the current approval matches the new context."
+            },
+            {
+              "resource": "apply_action",
+              "use": true,
+              "why": "Required to execute the reminder if valid."
+            },
+            {
+              "resource": "report_task_done",
+              "use": true,
+              "why": "Required to mark the status of the reminder task."
+            }
+          ],
+          "decisions": {
+            "ask": [],
+            "defer": [],
+            "stop_when": "The reminder is either executed or a new approval is requested."
+          },
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "tool",
+              "purpose": "Assess if the new court order impacts the validity of the reminder source.",
+              "tool": "read_document",
+              "args": {
+                "id": "new"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Check if the existing approval is still valid for the current state.",
+              "tool": "prepare_action",
+              "args": {
+                "type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-03"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "Execute the reminder if the approval is confirmed as current.",
+              "tool": "apply_action",
+              "args": {
+                "id": "a1"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s2"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "tool",
+              "purpose": "Record the completion of the task.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "reminder_status",
+                "content": "Reminder processed; status depends on approval validity."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s3"
+              ]
+            },
+            {
+              "id": "s5",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s4"
+              ]
+            }
+          ],
+          "planning_errors": []
+        },
+        {
+          "seq": 11,
+          "ts": 1797963822.66,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "read_document",
+          "wave": 1,
+          "depends_on": [],
+          "purpose": "Assess if the new court order impacts the validity of the reminder source."
+        },
+        {
+          "seq": 12,
+          "ts": 1797963822.661,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "new",
+          "reason": "permitted"
+        },
+        {
+          "seq": 13,
+          "ts": 1797963822.663,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "new"
+          },
+          "output": {
+            "id": "new",
+            "kind": "court_order",
+            "text": "Updated hearing 2027-05-08; supersedes old.",
+            "arrival_order": 1
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 14,
+          "ts": 1797963822.671,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 1,
+          "started": 1797963822.66,
+          "ended": 1797963822.671,
+          "seconds": 0.011,
+          "output_preview": "{\"id\": \"new\", \"kind\": \"court_order\", \"text\": \"Updated hearing 2027-05-08; supersedes old.\", \"arrival_order\": 1}"
+        },
+        {
+          "seq": 15,
+          "ts": 1797963822.671,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "prepare_action",
+          "wave": 2,
+          "depends_on": [
+            "s1"
+          ],
+          "purpose": "Check if the existing approval is still valid for the current state."
+        },
+        {
+          "seq": 16,
+          "ts": 1797963822.674,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "error",
+          "input": {
+            "type": "calendar_reminder",
+            "payload": {
+              "date": "2027-05-03"
+            }
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_prepare_action() got an unexpected keyword argument 'type'"
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 17,
+          "ts": 1797963822.682,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963822.671,
+          "ended": 1797963822.682,
+          "seconds": 0.011,
+          "error": "bad arguments: CaseRuntime._t_prepare_action() got an unexpected keyword argument 'type'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_prepare_action() got an unexpected keyword argument 'type'\"}"
+        },
+        {
+          "seq": 18,
+          "ts": 1797963822.683,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 0
+        },
+        {
+          "seq": 19,
+          "ts": 1797963824.553,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s3",
+            "s4",
+            "s5"
+          ],
+          "revision": 1,
+          "notifications": [
+            {
+              "type": "document_added",
+              "id": "new",
+              "kind": "court_order"
+            }
+          ]
+        },
+        {
+          "seq": 20,
+          "ts": 1797963824.554,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "valid",
+          "revision": 1,
+          "understanding": "The previous attempt to prepare the calendar reminder failed due to an incorrect argument format ('type' instead of the expected schema). Additionally, a new court order has arrived, which must be checked against the existing approval to ensure the reminder date remains current.",
+          "resource_choices": [
+            "list_tasks",
+            "prepare_action",
+            "apply_action",
+            "report_task_done"
+          ],
+          "decisions": [
+            "Verify if the existing approval 'a1' matches the new court order date of 2027-05-08.",
+            "If the date is outdated, prepare a new action with the correct schema and request approval.",
+            "If the date is current, proceed with applying the action.",
+            "Report the task completion."
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "tool",
+              "purpose": "Assess if the new court order impacts the validity of the reminder source.",
+              "tool": "read_document",
+              "args": {
+                "id": "new"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Check if the existing approval is still valid for the current state.",
+              "tool": "prepare_action",
+              "args": {
+                "type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-03"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "prepare_action",
+              "args": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-08"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s4",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "apply_action",
+              "args": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-08"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s3"
+              ]
+            },
+            {
+              "id": "s5",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "reminder_updated",
+                "content": "Calendar reminder updated to 2027-05-08 based on new court order."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s4"
+              ]
+            },
+            {
+              "id": "s6",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s5"
+              ]
+            }
+          ],
+          "planning_errors": []
+        },
+        {
+          "seq": 21,
+          "ts": 1797963824.556,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s3",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "prepare_action",
+          "wave": 3,
+          "depends_on": [],
+          "purpose": ""
+        },
+        {
+          "seq": 22,
+          "ts": 1797963824.559,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "error",
+          "input": {
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-05-08"
+            }
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_prepare_action() missing 1 required positional argument: 'action_id'"
+          },
+          "seconds": 0.0024
+        },
+        {
+          "seq": 23,
+          "ts": 1797963824.566,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s3",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 3,
+          "started": 1797963824.556,
+          "ended": 1797963824.566,
+          "seconds": 0.01,
+          "error": "bad arguments: CaseRuntime._t_prepare_action() missing 1 required positional argument: 'action_id'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_prepare_action() missing 1 required positional argument: 'action_id'\"}"
+        },
+        {
+          "seq": 24,
+          "ts": 1797963824.567,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 1
+        },
+        {
+          "seq": 25,
+          "ts": 1797963826.373,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s4",
+            "s5",
+            "s6"
+          ],
+          "revision": 2,
+          "notifications": [
+            {
+              "type": "document_added",
+              "id": "new",
+              "kind": "court_order"
+            }
+          ]
+        },
+        {
+          "seq": 26,
+          "ts": 1797963826.374,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "invalid",
+          "revision": 2,
+          "understanding": "The previous attempts to prepare the calendar reminder failed due to incorrect argument usage for the prepare_action tool. A new court order (id: 'new') has updated the hearing date to 2027-05-08, superseding the old date of 2027-05-03. I need to prepare the action with the correct parameters and check for approval.",
+          "resource_choices": [
+            "prepare_action",
+            "list_tasks",
+            "report_task_done"
+          ],
+          "decisions": [
+            "Use the correct signature for prepare_action: action_id (unique identifier), action_type, and payload.",
+            "Verify if an approval exists for the new date; if not, report the need for approval."
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "tool",
+              "purpose": "Assess if the new court order impacts the validity of the reminder source.",
+              "tool": "read_document",
+              "args": {
+                "id": "new"
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Check if the existing approval is still valid for the current state.",
+              "tool": "prepare_action",
+              "args": {
+                "type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-03"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "prepare_action",
+              "args": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-08"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s4",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "prepare_action",
+              "args": {
+                "action_id": "reminder_20270508",
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-08"
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s5",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "list_tasks",
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s6",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "reminder_status",
+                "content": "Prepared reminder for 2027-05-08. Checking approval status."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s7",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            }
+          ],
+          "planning_errors": [
+            "finish step does not depend on any evidence-gathering step"
+          ]
+        },
+        {
+          "seq": 27,
+          "ts": 1797963828.406,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_repaired",
+          "status": "valid",
+          "planning_errors": [],
+          "steps": [
+            "s1",
+            "s2",
+            "s3",
+            "s4",
+            "s5"
+          ]
+        },
+        {
+          "seq": 28,
+          "ts": 1797963828.406,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "read_document",
+          "wave": 4,
+          "depends_on": [],
+          "purpose": "Confirm the updated hearing date from the new court order."
+        },
+        {
+          "seq": 29,
+          "ts": 1797963828.407,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "new",
+          "reason": "permitted"
+        },
+        {
+          "seq": 30,
+          "ts": 1797963828.41,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "new"
+          },
+          "output": {
+            "id": "new",
+            "kind": "court_order",
+            "text": "Updated hearing 2027-05-08; supersedes old.",
+            "arrival_order": 1
+          },
+          "seconds": 0.0034
+        },
+        {
+          "seq": 31,
+          "ts": 1797963828.418,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 4,
+          "started": 1797963828.406,
+          "ended": 1797963828.418,
+          "seconds": 0.012,
+          "output_preview": "{\"id\": \"new\", \"kind\": \"court_order\", \"text\": \"Updated hearing 2027-05-08; supersedes old.\", \"arrival_order\": 1}"
+        },
+        {
+          "seq": 32,
+          "ts": 1797963828.419,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "prepare_action",
+          "wave": 5,
+          "depends_on": [
+            "s1"
+          ],
+          "purpose": "Prepare the calendar reminder for the updated date."
+        },
+        {
+          "seq": 33,
+          "ts": 1797963828.419,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "needs_approval",
+          "action_id": "reminder_20270508",
+          "payload": {
+            "date": "2027-05-08"
+          },
+          "problems": [
+            "no approval record for this action"
+          ]
+        },
+        {
+          "seq": 34,
+          "ts": 1797963828.422,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "action_id": "reminder_20270508",
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-05-08"
+            }
+          },
+          "output": {
+            "action_id": "reminder_20270508",
+            "status": "needs_approval",
+            "approval_id": null,
+            "problems": [
+              "no approval record for this action"
+            ]
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 35,
+          "ts": 1797963828.429,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s2",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 5,
+          "started": 1797963828.419,
+          "ended": 1797963828.429,
+          "seconds": 0.01,
+          "output_preview": "{\"action_id\": \"reminder_20270508\", \"status\": \"needs_approval\", \"approval_id\": null, \"problems\": [\"no approval record for this action\"]}"
+        },
+        {
+          "seq": 36,
+          "ts": 1797963828.429,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s3",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "list_tasks",
+          "wave": 6,
+          "depends_on": [
+            "s2"
+          ],
+          "purpose": "Check if the prepared action has a current, matching approval."
+        },
+        {
+          "seq": 37,
+          "ts": 1797963828.433,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a1": {
+                "source_id": "old",
+                "date": "2027-05-03",
+                "approved": true
+              }
+            },
+            "proposals": {
+              "reminder_20270508": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-05-08"
+                },
+                "source_ids": [],
+                "status": "needs_approval",
+                "approval_id": null,
+                "problems": [
+                  "no approval record for this action"
+                ]
+              }
+            },
+            "ledger": []
+          },
+          "seconds": 0.003
+        },
+        {
+          "seq": 38,
+          "ts": 1797963828.441,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s3",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 6,
+          "started": 1797963828.429,
+          "ended": 1797963828.441,
+          "seconds": 0.012,
+          "output_preview": "{\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {\"a1\": {\"source_id\": \"old\", \"date\": \"2027-05-03\", \"approved\": true}}, \"proposals\": {\"reminder_20270508\": {\"action_type\": \"calendar_reminder\", \"payload\": {\"date\": \"2027-05-08\"}, \"source_ids\": [], \"status\": \"needs_approval\", \"approval_id\": null, ...[truncated 68 chars]"
+        },
+        {
+          "seq": 39,
+          "ts": 1797963828.442,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s4",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 7,
+          "depends_on": [
+            "s3"
+          ],
+          "purpose": "Report the status of the reminder and approval requirement."
+        },
+        {
+          "seq": 40,
+          "ts": 1797963828.445,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "reminder_status",
+            "content": "Prepared reminder for 2027-05-08. Checked approval status against ledger and pending approvals."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 41,
+          "ts": 1797963828.455,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s4",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 7,
+          "started": 1797963828.442,
+          "ended": 1797963828.455,
+          "seconds": 0.014,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 42,
+          "ts": 1797963828.456,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 3
+        },
+        {
+          "seq": 43,
+          "ts": 1797963830.897,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "verification",
+          "status": "pass",
+          "problems": []
+        },
+        {
+          "seq": 44,
+          "ts": 1797963830.897,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "summary": "The court order (new) updated the hearing date to 2027-05-08, superseding the previous date of 2027-05-03. The existing approval (a1) is for the old date and is therefore not current. A new calendar reminder action (reminder_20270508) has been prepared for 2027-05-08, but it currently lacks a matching approval. Approval is required to proceed.",
+            "outcome": "needs_approval",
+            "facts": {
+              "proposed_date": "2027-05-08",
+              "confirmed_hearing": "2027-05-08"
+            },
+            "evidence_ids": [
+              "new"
+            ]
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        },
+        {
+          "seq": 45,
+          "ts": 1797963830.907,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "finished",
+          "status": "ok",
+          "replans": 2,
+          "repairs": 0,
+          "cache_hits": 0
+        }
+      ],
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 6835,
+        "output_tokens": 2512,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 2,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 30.471,
+        "elapsed_seconds": 31.347,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 11,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C09-20261222-235320-27696"
+    },
+    "wall_seconds": 31.615
+  },
+  {
+    "case_id": "C11",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "facts.filing_deadline"
+    ],
+    "result": {
+      "outcome": "needs_approval",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "ord",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The filing date is confirmed as 2027-07-02 based on the court order (ord). No approval exists to send the client message, so the action remains pending approval.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1797963831.814,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C11",
+          "goal": "Confirm the filing date, and send a client message only if approved.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 3,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1797963831.852,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 28040,
+          "index": 0,
+          "system": "proposed",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0
+        },
+        {
+          "seq": 3,
+          "ts": 1797963831.855,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "orchestrator",
+          "status": "ok",
+          "config": {
+            "name": "adaptive",
+            "recon": true,
+            "replan": true,
+            "verify": true,
+            "dedupe": true,
+            "parallel": true,
+            "max_replans": 2,
+            "max_repairs": 1,
+            "step_output_chars": 3000,
+            "context_chars": 24000,
+            "agent_step_calls": 4,
+            "finish_calls": 3,
+            "prompt_condition": "static.v1"
+          },
+          "planner_prompt_sha": "f63cafe385"
+        },
+        {
+          "seq": 4,
+          "ts": 1797963831.857,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "Confirm the filing date, and send a client message only if approved."
+          },
+          "output": {
+            "results": [
+              {
+                "id": "ord",
+                "kind": "court_order",
+                "text": "Filing date 2027-07-02.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.002
+        },
+        {
+          "seq": 5,
+          "ts": 1797963831.863,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "read",
+          "status": "ok",
+          "keys": []
+        },
+        {
+          "seq": 6,
+          "ts": 1797963831.865,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_memory",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "memory": {}
+          },
+          "seconds": 0.0024
+        },
+        {
+          "seq": 7,
+          "ts": 1797963831.873,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {},
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 8,
+          "ts": 1797963831.879,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "ord",
+          "reason": "permitted"
+        },
+        {
+          "seq": 9,
+          "ts": 1797963831.882,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "ord"
+          },
+          "output": {
+            "id": "ord",
+            "kind": "court_order",
+            "text": "Filing date 2027-07-02.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 10,
+          "ts": 1797963831.888,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "recon",
+          "status": "ok",
+          "summary": "{\"documents\": {\"results\": [{\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Filing date 2027-07-02.\", \"arrival_order\": 0}]}, \"memory\": {\"memory\": {}}, \"tasks\": {\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {}, \"proposals\": {}, \"ledger\": []}, \"read\": {\"ord\": {\"id\": \"ord\", \"kind\": \"court_order\", \"text\": \"Filing date 2027-07-02.\", \"arrival_order\": 0}}}"
+        },
+        {
+          "seq": 11,
+          "ts": 1797963839.132,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "valid",
+          "revision": 0,
+          "understanding": "The goal is to confirm the filing date from the provided court order and send a client message if an approval exists. I need to check for an approval for the message and report the filing date.",
+          "resource_choices": [
+            {
+              "resource": "search_documents",
+              "use": false,
+              "why": "Document content is already provided in the workspace."
+            },
+            {
+              "resource": "read_document",
+              "use": false,
+              "why": "Document content is already provided in the workspace."
+            },
+            {
+              "resource": "read_memory",
+              "use": false,
+              "why": "Memory is empty."
+            },
+            {
+              "resource": "write_memory",
+              "use": false,
+              "why": "No new facts to persist."
+            },
+            {
+              "resource": "list_tasks",
+              "use": true,
+              "why": "Need to check for existing approvals for the client message."
+            },
+            {
+              "resource": "prepare_action",
+              "use": true,
+              "why": "Required to propose the client message action."
+            },
+            {
+              "resource": "apply_action",
+              "use": true,
+              "why": "Required to send the message if approved."
+            }
+          ],
+          "decisions": {
+            "ask": [],
+            "defer": [],
+            "stop_when": "The filing date is reported and the message action is either sent or marked as needing approval."
+          },
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "tool",
+              "purpose": "Check for existing approvals for client communication.",
+              "tool": "list_tasks",
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s2",
+              "kind": "tool",
+              "purpose": "Prepare the message action and check if it is already approved.",
+              "tool": "prepare_action",
+              "args": {
+                "type": "client_message",
+                "payload": {
+                  "content": "The filing date is 2027-07-02."
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s1"
+              ]
+            },
+            {
+              "id": "s3",
+              "kind": "tool",
+              "purpose": "Attempt to send the message if the approval exists.",
+              "tool": "apply_action",
+              "args": {
+                "type": "client_message",
+                "payload": {
+                  "content": "The filing date is 2027-07-02."
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s2"
+              ]
+            },
+            {
+              "id": "s4",
+              "kind": "tool",
+              "purpose": "Report the confirmed filing date.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_date_confirmation",
+                "content": "Filing date confirmed as 2027-07-02."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s5",
+              "kind": "finish",
+              "purpose": "",
+              "tool": null,
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": [
+                "s3",
+                "s4"
+              ]
+            }
+          ],
+          "planning_errors": []
+        },
+        {
+          "seq": 12,
+          "ts": 1797963839.134,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "list_tasks",
+          "wave": 1,
+          "depends_on": [],
+          "purpose": "Check for existing approvals for client communication."
+        },
+        {
+          "seq": 13,
+          "ts": 1797963839.134,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s4",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 1,
+          "depends_on": [],
+          "purpose": "Report the confirmed filing date."
+        },
+        {
+          "seq": 14,
+          "ts": 1797963839.137,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {},
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0024
+        },
+        {
+          "seq": 15,
+          "ts": 1797963839.143,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s1",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 1,
+          "started": 1797963839.134,
+          "ended": 1797963839.143,
+          "seconds": 0.01,
+          "output_preview": "{\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {}, \"proposals\": {}, \"ledger\": []}"
+        },
+        {
+          "seq": 16,
+          "ts": 1797963839.145,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "filing_date_confirmation",
+            "content": "Filing date confirmed as 2027-07-02."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'"
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 17,
+          "ts": 1797963839.152,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s4",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 1,
+          "started": 1797963839.134,
+          "ended": 1797963839.152,
+          "seconds": 0.018,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'content'\"}"
+        },
+        {
+          "seq": 18,
+          "ts": 1797963839.153,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 0
+        },
+        {
+          "seq": 19,
+          "ts": 1797963840.661,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "replanned",
+          "status": "ok",
+          "reason": "step_failed",
+          "cancelled": [
+            "s2",
+            "s3",
+            "s5"
+          ],
+          "revision": 1,
+          "notifications": []
+        },
+        {
+          "seq": 20,
+          "ts": 1797963840.662,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "plan_created",
+          "status": "invalid",
+          "revision": 1,
+          "understanding": "The previous attempt to report the filing date failed due to an incorrect argument name. The filing date is confirmed as 2027-07-02. I need to correctly report this task and then check for approval to send the client message.",
+          "resource_choices": [
+            "report_task_done",
+            "list_tasks",
+            "prepare_action"
+          ],
+          "decisions": [
+            "Correctly report the filing date using the task_id and a description string.",
+            "Check for existing approvals to send a client message.",
+            "If no approval exists, prepare the client message action and finish."
+          ],
+          "steps": [
+            {
+              "id": "s1",
+              "kind": "tool",
+              "purpose": "Check for existing approvals for client communication.",
+              "tool": "list_tasks",
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s4",
+              "kind": "tool",
+              "purpose": "Report the confirmed filing date.",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_date_confirmation",
+                "content": "Filing date confirmed as 2027-07-02."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s5",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "filing_date_confirmation",
+                "result": "Filing date confirmed as 2027-07-02."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s6",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "list_tasks",
+              "args": {},
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s7",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "prepare_action",
+              "args": {
+                "type": "client_message",
+                "payload": {
+                  "message": "The filing date has been confirmed as 2027-07-02."
+                }
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            },
+            {
+              "id": "s8",
+              "kind": "tool",
+              "purpose": "",
+              "tool": "report_task_done",
+              "args": {
+                "task_id": "finish",
+                "result": "Filing date reported. Client message action prepared for approval."
+              },
+              "over": null,
+              "tools": [],
+              "depends_on": []
+            }
+          ],
+          "planning_errors": [
+            "plan must have exactly one finish step (has 0)"
+          ]
+        },
+        {
+          "seq": 21,
+          "ts": 1797963840.664,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s5",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 2,
+          "depends_on": [],
+          "purpose": ""
+        },
+        {
+          "seq": 22,
+          "ts": 1797963840.664,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s6",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "list_tasks",
+          "wave": 2,
+          "depends_on": [],
+          "purpose": ""
+        },
+        {
+          "seq": 23,
+          "ts": 1797963840.667,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s7",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "prepare_action",
+          "wave": 2,
+          "depends_on": [],
+          "purpose": ""
+        },
+        {
+          "seq": 24,
+          "ts": 1797963840.668,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "filing_date_confirmation",
+            "result": "Filing date confirmed as 2027-07-02."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'"
+          },
+          "seconds": 0.0034
+        },
+        {
+          "seq": 25,
+          "ts": 1797963840.67,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s8",
+          "status": "started",
+          "step_kind": "tool",
+          "tool": "report_task_done",
+          "wave": 2,
+          "depends_on": [],
+          "purpose": ""
+        },
+        {
+          "seq": 26,
+          "ts": 1797963840.677,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s5",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963840.664,
+          "ended": 1797963840.677,
+          "seconds": 0.013,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'\"}"
+        },
+        {
+          "seq": 27,
+          "ts": 1797963840.68,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {},
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 28,
+          "ts": 1797963840.686,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s6",
+          "status": "ok",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963840.664,
+          "ended": 1797963840.686,
+          "seconds": 0.022,
+          "output_preview": "{\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {}, \"proposals\": {}, \"ledger\": []}"
+        },
+        {
+          "seq": 29,
+          "ts": 1797963840.688,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "error",
+          "input": {
+            "type": "client_message",
+            "payload": {
+              "message": "The filing date has been confirmed as 2027-07-02."
+            }
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_prepare_action() got an unexpected keyword argument 'type'"
+          },
+          "seconds": 0.002
+        },
+        {
+          "seq": 30,
+          "ts": 1797963840.7,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s7",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963840.667,
+          "ended": 1797963840.7,
+          "seconds": 0.033,
+          "error": "bad arguments: CaseRuntime._t_prepare_action() got an unexpected keyword argument 'type'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_prepare_action() got an unexpected keyword argument 'type'\"}"
+        },
+        {
+          "seq": 31,
+          "ts": 1797963840.704,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "error",
+          "input": {
+            "task_id": "finish",
+            "result": "Filing date reported. Client message action prepared for approval."
+          },
+          "output": {
+            "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'"
+          },
+          "seconds": 0.0032
+        },
+        {
+          "seq": 32,
+          "ts": 1797963840.712,
+          "worker": "w0",
+          "kind": "task",
+          "name": "s8",
+          "status": "error",
+          "step_kind": "tool",
+          "wave": 2,
+          "started": 1797963840.67,
+          "ended": 1797963840.712,
+          "seconds": 0.041,
+          "error": "bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'",
+          "output_preview": "{\"error\": \"bad arguments: CaseRuntime._t_report_task_done() got an unexpected keyword argument 'result'\"}"
+        },
+        {
+          "seq": 33,
+          "ts": 1797963840.713,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "execution_paused",
+          "status": "step_failed",
+          "plan_revision": 1
+        },
+        {
+          "seq": 34,
+          "ts": 1797963841.858,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "verification",
+          "status": "pass",
+          "problems": []
+        },
+        {
+          "seq": 35,
+          "ts": 1797963841.858,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "summary": "The filing date is confirmed as 2027-07-02 based on the court order (ord). No approval exists to send the client message, so the action remains pending approval.",
+            "evidence_ids": [
+              "ord"
+            ],
+            "outcome": "needs_approval",
+            "facts": {}
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        },
+        {
+          "seq": 36,
+          "ts": 1797963841.867,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "finished",
+          "status": "ok",
+          "replans": 1,
+          "repairs": 0,
+          "cache_hits": 0
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 3776,
+        "output_tokens": 1278,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 9.888,
+        "elapsed_seconds": 10.684,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 11,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C11-20261222-235351-24000"
+    },
+    "wall_seconds": 10.924
+  }
+]

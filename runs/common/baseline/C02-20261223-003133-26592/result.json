@@ -1,0 +1,223 @@
+{
+ "outcome": "success",
+ "facts": {
+  "filing_deadline": "2027-02-04"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": [
+   {
+    "op": "read_document",
+    "id": "deadline",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "deadline"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The filing deadline for matter A is 2027-02-04, as specified in the court order.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797966093.974,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C02",
+   "goal": "Retrieve and report the filing deadline.",
+   "available_tools": [
+    "search_documents",
+    "list_documents",
+    "read_document",
+    "weather_lookup",
+    "stock_price"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797966093.979,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 29112,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797966093.981,
+   "worker": "w0",
+   "kind": "event",
+   "name": "tool_failure",
+   "status": "ok",
+   "detail": {
+    "type": "tool_failure",
+    "tool": "search_documents",
+    "mode": "always",
+    "error": "unavailable"
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 4,
+   "ts": 1797966093.988,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 5,
+   "ts": 1797966100.001,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_documents",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "documents": [
+     {
+      "id": "deadline",
+      "kind": "court_order",
+      "preview": "Filing deadline 2027-02-04.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0015
+  },
+  {
+   "seq": 6,
+   "ts": 1797966102.061,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "deadline",
+   "reason": "permitted"
+  },
+  {
+   "seq": 7,
+   "ts": 1797966102.065,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "deadline"
+   },
+   "output": {
+    "id": "deadline",
+    "kind": "court_order",
+    "text": "Filing deadline 2027-02-04.",
+    "arrival_order": 0
+   },
+   "seconds": 0.0034
+  },
+  {
+   "seq": 8,
+   "ts": 1797966102.788,
+   "worker": "w0",
+   "kind": "task",
+   "name": "filing_deadline_report",
+   "status": "completed",
+   "output": "The filing deadline is 2027-02-04.",
+   "evidence_ids": [
+    "deadline"
+   ]
+  },
+  {
+   "seq": 9,
+   "ts": 1797966102.792,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "output": "The filing deadline is 2027-02-04.",
+    "evidence_ids": [
+     "deadline"
+    ],
+    "task_id": "filing_deadline_report"
+   },
+   "output": {
+    "recorded": "filing_deadline_report"
+   },
+   "seconds": 0.004
+  },
+  {
+   "seq": 10,
+   "ts": 1797966103.543,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "facts": {
+     "filing_deadline": "2027-02-04"
+    },
+    "evidence_ids": [
+     "deadline"
+    ],
+    "outcome": "success",
+    "summary": "The filing deadline for matter A is 2027-02-04, as specified in the court order."
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 4,
+  "input_tokens": 4493,
+  "output_tokens": 155,
+  "failed_model_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 9.504,
+  "elapsed_seconds": 10.035,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 4,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C02-20261223-003133-26592"
+}

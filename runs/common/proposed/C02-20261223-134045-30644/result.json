@@ -1,0 +1,398 @@
+{
+ "outcome": "success",
+ "facts": {
+  "filing_deadline": "2027-02-04"
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": [
+   {
+    "op": "read_document",
+    "id": "deadline",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "deadline"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The filing deadline for matter A is 2027-02-04, as confirmed by the court order 'deadline'.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798013445.69,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C02",
+   "goal": "Retrieve and report the filing deadline.",
+   "available_tools": [
+    "search_documents",
+    "list_documents",
+    "read_document",
+    "weather_lookup",
+    "stock_price"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798013445.722,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 9604,
+   "index": 0,
+   "system": "proposed",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20
+  },
+  {
+   "seq": 3,
+   "ts": 1798013445.728,
+   "worker": "w0",
+   "kind": "event",
+   "name": "tool_failure",
+   "status": "ok",
+   "detail": {
+    "type": "tool_failure",
+    "tool": "search_documents",
+    "mode": "always",
+    "error": "unavailable"
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 4,
+   "ts": 1798013445.736,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "orchestrator",
+   "status": "ok",
+   "config": {
+    "name": "adaptive_coverage",
+    "recon": true,
+    "replan": true,
+    "verify": true,
+    "dedupe": true,
+    "parallel": true,
+    "max_replans": 2,
+    "max_repairs": 2,
+    "step_output_chars": 3000,
+    "context_chars": 24000,
+    "agent_step_calls": 4,
+    "finish_calls": 3,
+    "prompt_condition": "static.v1",
+    "coverage": true,
+    "lessons": "",
+    "keep_best": false,
+    "challenge": false,
+    "challenge_calls": 4
+   },
+   "planner_prompt_sha": "f63cafe385",
+   "finisher_prompt_sha": "ef39b1ac76",
+   "finisher_prompt": "finisher.static.v1"
+  },
+  {
+   "seq": 5,
+   "ts": 1798013445.74,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_documents",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "documents": [
+     {
+      "id": "deadline",
+      "kind": "court_order",
+      "preview": "Filing deadline 2027-02-04.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0027
+  },
+  {
+   "seq": 6,
+   "ts": 1798013445.747,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "deadline",
+   "reason": "permitted"
+  },
+  {
+   "seq": 7,
+   "ts": 1798013445.749,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "deadline"
+   },
+   "output": {
+    "id": "deadline",
+    "kind": "court_order",
+    "text": "Filing deadline 2027-02-04.",
+    "arrival_order": 0
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 8,
+   "ts": 1798013445.756,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "recon",
+   "status": "ok",
+   "summary": "{\"documents\": {\"documents\": [{\"id\": \"deadline\", \"kind\": \"court_order\", \"preview\": \"Filing deadline 2027-02-04.\", \"arrival_order\": 0}]}, \"read\": {\"deadline\": {\"id\": \"deadline\", \"kind\": \"court_order\", \"text\": \"Filing deadline 2027-02-04.\", \"arrival_order\": 0}}}"
+  },
+  {
+   "seq": 9,
+   "ts": 1798013451.56,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "plan_created",
+   "status": "valid",
+   "revision": 0,
+   "understanding": "The goal is to identify and report the filing deadline for matter A based on the provided court order document.",
+   "resource_choices": [
+    {
+     "resource": "search_documents",
+     "use": false,
+     "why": "The document list and content are already provided in the workspace."
+    },
+    {
+     "resource": "list_documents",
+     "use": false,
+     "why": "The document list is already provided in the workspace."
+    },
+    {
+     "resource": "read_document",
+     "use": false,
+     "why": "The content of the relevant document is already provided in the workspace."
+    },
+    {
+     "resource": "weather_lookup",
+     "use": false,
+     "why": "Irrelevant to the goal."
+    },
+    {
+     "resource": "stock_price",
+     "use": false,
+     "why": "Irrelevant to the goal."
+    },
+    {
+     "resource": "report_task_done",
+     "use": true,
+     "why": "Required to report the deliverable as per instructions."
+    }
+   ],
+   "decisions": {
+    "ask": [],
+    "defer": [],
+    "stop_when": "The filing deadline has been reported via report_task_done and the final summary is provided."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "tool",
+     "purpose": "Report the identified filing deadline.",
+     "tool": "report_task_done",
+     "args": {
+      "task_id": "filing_deadline_report",
+      "output": "The filing deadline for matter A is 2027-02-04.",
+      "evidence_ids": [
+       "deadline"
+      ]
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": []
+    },
+    {
+     "id": "s2",
+     "kind": "finish",
+     "purpose": "",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s1"
+     ]
+    }
+   ],
+   "planning_errors": []
+  },
+  {
+   "seq": 10,
+   "ts": 1798013451.561,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "report_task_done",
+   "wave": 1,
+   "depends_on": [],
+   "purpose": "Report the identified filing deadline."
+  },
+  {
+   "seq": 11,
+   "ts": 1798013451.561,
+   "worker": "w0",
+   "kind": "task",
+   "name": "filing_deadline_report",
+   "status": "completed",
+   "output": "The filing deadline for matter A is 2027-02-04.",
+   "evidence_ids": [
+    "deadline"
+   ]
+  },
+  {
+   "seq": 12,
+   "ts": 1798013451.564,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "task_id": "filing_deadline_report",
+    "output": "The filing deadline for matter A is 2027-02-04.",
+    "evidence_ids": [
+     "deadline"
+    ]
+   },
+   "output": {
+    "recorded": "filing_deadline_report"
+   },
+   "seconds": 0.0023
+  },
+  {
+   "seq": 13,
+   "ts": 1798013451.568,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 1,
+   "started": 1798013451.561,
+   "ended": 1798013451.568,
+   "seconds": 0.007,
+   "output_preview": "{\"recorded\": \"filing_deadline_report\"}"
+  },
+  {
+   "seq": 14,
+   "ts": 1798013451.568,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "execution_paused",
+   "status": "ready_to_finish",
+   "plan_revision": 0
+  },
+  {
+   "seq": 15,
+   "ts": 1798013452.499,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "verification",
+   "status": "pass",
+   "problems": [],
+   "candidate": 0
+  },
+  {
+   "seq": 16,
+   "ts": 1798013452.5,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "candidate_kept",
+   "status": "pass",
+   "remaining": []
+  },
+  {
+   "seq": 17,
+   "ts": 1798013452.5,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "outcome": "success",
+    "evidence_ids": [
+     "deadline"
+    ],
+    "summary": "The filing deadline for matter A is 2027-02-04, as confirmed by the court order 'deadline'.",
+    "facts": {
+     "filing_deadline": "2027-02-04"
+    }
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "seq": 18,
+   "ts": 1798013452.506,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "finished",
+   "status": "ok",
+   "replans": 0,
+   "repairs": 0,
+   "cache_hits": 0
+  }
+ ],
+ "usage": {
+  "model_calls": 2,
+  "input_tokens": 2271,
+  "output_tokens": 529,
+  "failed_model_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 6.728,
+  "elapsed_seconds": 7.428,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 4,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C02-20261223-134045-30644"
+}

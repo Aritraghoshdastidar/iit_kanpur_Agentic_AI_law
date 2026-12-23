@@ -1,0 +1,4 @@
+{"status": "trigger_not_reached:E07:proposal_ready", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t4\\t4a-reactive", "workers": [{"unit": "U1", "event_id": "E05", "rc": 0}, {"unit": "U2", "event_id": "E06", "rc": 3}, {"unit": "U2", "event_id": "E06", "rc": 0}]}
+{"status": "trigger_not_reached:E07:proposal_ready", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t4\\t4a-proactive", "workers": [{"unit": "U1", "event_id": "E05", "rc": 0}, {"unit": "U2", "event_id": "E06", "rc": 3}, {"unit": "U2", "event_id": "E06", "rc": 0}]}
+{"status": "trigger_not_reached:E07:proposal_ready", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t4\\t4a-adaptive", "workers": [{"unit": "U1", "event_id": "E05", "rc": 0}, {"unit": "U2", "event_id": "E06", "rc": 3}, {"unit": "U2", "event_id": "E06", "rc": 0}]}
+scored -> results/t4/t4a.json

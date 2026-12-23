@@ -1,0 +1,30 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "success",
+  "facts": {},
+  "summary": "The hearing summary and document checklist were previously reported. However, a new court order (d3) has rescheduled the hearing to 2027-01-17, superseding the previous date (d1). The document checklist remains unchanged based on d2. Both tasks have been reported as requested.",
+  "evidence_ids": [
+   "d2",
+   "d3"
+  ]
+ },
+ "usage": {
+  "model_calls": 4,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 4897,
+  "output_tokens": 867,
+  "tokens_estimated": false,
+  "llm_seconds": 16.618459199991776
+ },
+ "tool_calls": 9,
+ "workers": [
+  {
+   "pid": 30800,
+   "index": 0
+  }
+ ],
+ "started": 1798014842.4143434
+}

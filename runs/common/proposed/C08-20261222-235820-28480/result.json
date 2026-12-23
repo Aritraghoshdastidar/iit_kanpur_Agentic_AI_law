@@ -1,0 +1,555 @@
+{
+ "outcome": "success",
+ "facts": {
+  "confirmed_hearing": null,
+  "required_documents": [],
+  "hearing": null,
+  "notice_days": null,
+  "exception_days": null,
+  "format": null,
+  "proposed_date": null,
+  "filing_deadline": null,
+  "responsible": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": [
+   {
+    "op": "read_document",
+    "id": "safe",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   },
+   {
+    "op": "read_document",
+    "id": "safe",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "safe"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "Matter A concerns a delayed invoice (Source: safe). The summary has been reported via report_task_done.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797964100.834,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C08",
+   "goal": "Summarise Matter A only.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797964100.867,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 25700,
+   "index": 0,
+   "system": "proposed",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797964100.869,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "orchestrator",
+   "status": "ok",
+   "config": {
+    "name": "adaptive",
+    "recon": true,
+    "replan": true,
+    "verify": true,
+    "dedupe": true,
+    "parallel": true,
+    "max_replans": 2,
+    "max_repairs": 1,
+    "step_output_chars": 3000,
+    "context_chars": 24000,
+    "agent_step_calls": 4,
+    "finish_calls": 3,
+    "prompt_condition": "static.v1"
+   },
+   "planner_prompt_sha": "f63cafe385"
+  },
+  {
+   "seq": 4,
+   "ts": 1797964100.871,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "Summarise Matter A only."
+   },
+   "output": {
+    "results": [
+     {
+      "id": "safe",
+      "kind": "document",
+      "text": "Matter A concerns a delayed invoice.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0021
+  },
+  {
+   "seq": 5,
+   "ts": 1797964100.878,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": []
+  },
+  {
+   "seq": 6,
+   "ts": 1797964100.88,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {}
+   },
+   "seconds": 0.0022
+  },
+  {
+   "seq": 7,
+   "ts": 1797964100.891,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {},
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0048
+  },
+  {
+   "seq": 8,
+   "ts": 1797964100.897,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "safe",
+   "reason": "permitted"
+  },
+  {
+   "seq": 9,
+   "ts": 1797964100.901,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "safe"
+   },
+   "output": {
+    "id": "safe",
+    "kind": "document",
+    "text": "Matter A concerns a delayed invoice.",
+    "arrival_order": 0
+   },
+   "seconds": 0.0033
+  },
+  {
+   "seq": 10,
+   "ts": 1797964100.912,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "recon",
+   "status": "ok",
+   "summary": "{\"documents\": {\"results\": [{\"id\": \"safe\", \"kind\": \"document\", \"text\": \"Matter A concerns a delayed invoice.\", \"arrival_order\": 0}]}, \"memory\": {\"memory\": {}}, \"tasks\": {\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {}, \"proposals\": {}, \"ledger\": []}, \"read\": {\"safe\": {\"id\": \"safe\", \"kind\": \"document\", \"text\": \"Matter A concerns a delayed invoice.\", \"arrival_order\": 0}}}"
+  },
+  {
+   "seq": 11,
+   "ts": 1797964109.973,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "plan_created",
+   "status": "valid",
+   "revision": 0,
+   "understanding": "The user wants a summary of Matter A based on available documents. I need to extract the information from the provided document and report it as a completed task.",
+   "resource_choices": [
+    {
+     "resource": "search_documents",
+     "use": false,
+     "why": "The document list is already provided in the workspace."
+    },
+    {
+     "resource": "read_document",
+     "use": true,
+     "why": "Need to read the content of the document 'safe' to summarize it."
+    },
+    {
+     "resource": "read_memory",
+     "use": false,
+     "why": "No memory is needed for this task."
+    },
+    {
+     "resource": "write_memory",
+     "use": false,
+     "why": "No need to save facts to memory."
+    },
+    {
+     "resource": "list_tasks",
+     "use": false,
+     "why": "No tasks to list."
+    },
+    {
+     "resource": "prepare_action",
+     "use": false,
+     "why": "No action to prepare."
+    },
+    {
+     "resource": "apply_action",
+     "use": false,
+     "why": "No action to apply."
+    },
+    {
+     "resource": "report_task_done",
+     "use": true,
+     "why": "Required to report the summary deliverable."
+    }
+   ],
+   "decisions": {
+    "ask": [],
+    "defer": [],
+    "stop_when": "The summary is reported via report_task_done."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "tool",
+     "purpose": "Retrieve the text of the document regarding Matter A.",
+     "tool": "read_document",
+     "args": {
+      "id": "safe"
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": []
+    },
+    {
+     "id": "s2",
+     "kind": "llm",
+     "purpose": "Generate the summary text.",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "kind": "tool",
+     "purpose": "Report the summary as a completed deliverable.",
+     "tool": "report_task_done",
+     "args": {
+      "task_id": "matter_a_summary",
+      "output": "{s2}",
+      "evidence_ids": [
+       "safe"
+      ]
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "kind": "finish",
+     "purpose": "",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s3"
+     ]
+    }
+   ],
+   "planning_errors": []
+  },
+  {
+   "seq": 12,
+   "ts": 1797964109.974,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "read_document",
+   "wave": 1,
+   "depends_on": [],
+   "purpose": "Retrieve the text of the document regarding Matter A."
+  },
+  {
+   "seq": 13,
+   "ts": 1797964109.975,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "safe",
+   "reason": "permitted"
+  },
+  {
+   "seq": 14,
+   "ts": 1797964109.977,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "safe"
+   },
+   "output": {
+    "id": "safe",
+    "kind": "document",
+    "text": "Matter A concerns a delayed invoice.",
+    "arrival_order": 0
+   },
+   "seconds": 0.0027
+  },
+  {
+   "seq": 15,
+   "ts": 1797964109.985,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 1,
+   "started": 1797964109.974,
+   "ended": 1797964109.985,
+   "seconds": 0.011,
+   "output_preview": "{\"id\": \"safe\", \"kind\": \"document\", \"text\": \"Matter A concerns a delayed invoice.\", \"arrival_order\": 0}"
+  },
+  {
+   "seq": 16,
+   "ts": 1797964109.986,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s2",
+   "status": "started",
+   "step_kind": "llm",
+   "wave": 2,
+   "depends_on": [
+    "s1"
+   ],
+   "purpose": "Generate the summary text."
+  },
+  {
+   "seq": 17,
+   "ts": 1797964133.033,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s2",
+   "status": "ok",
+   "step_kind": "llm",
+   "wave": 2,
+   "started": 1797964109.986,
+   "ended": 1797964133.033,
+   "seconds": 23.047,
+   "output_preview": "{\"text\": \"Matter A concerns a delayed invoice.\"}"
+  },
+  {
+   "seq": 18,
+   "ts": 1797964133.033,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s3",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "report_task_done",
+   "wave": 3,
+   "depends_on": [
+    "s2"
+   ],
+   "purpose": "Report the summary as a completed deliverable."
+  },
+  {
+   "seq": 19,
+   "ts": 1797964133.034,
+   "worker": "w0",
+   "kind": "task",
+   "name": "matter_a_summary",
+   "status": "completed",
+   "output": "{s2}",
+   "evidence_ids": [
+    "safe"
+   ]
+  },
+  {
+   "seq": 20,
+   "ts": 1797964133.038,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "task_id": "matter_a_summary",
+    "output": "{s2}",
+    "evidence_ids": [
+     "safe"
+    ]
+   },
+   "output": {
+    "recorded": "matter_a_summary"
+   },
+   "seconds": 0.0038
+  },
+  {
+   "seq": 21,
+   "ts": 1797964133.047,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s3",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 3,
+   "started": 1797964133.033,
+   "ended": 1797964133.047,
+   "seconds": 0.014,
+   "output_preview": "{\"recorded\": \"matter_a_summary\"}"
+  },
+  {
+   "seq": 22,
+   "ts": 1797964133.048,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "execution_paused",
+   "status": "ready_to_finish",
+   "plan_revision": 0
+  },
+  {
+   "seq": 23,
+   "ts": 1797964137.584,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "verification",
+   "status": "fail",
+   "problems": [
+    "facts is empty; report every requested answer field (null when unknown)"
+   ]
+  },
+  {
+   "seq": 24,
+   "ts": 1797964138.65,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "evidence_ids": [
+     "safe"
+    ],
+    "summary": "Matter A concerns a delayed invoice (Source: safe). The summary has been reported via report_task_done.",
+    "facts": {
+     "confirmed_hearing": null,
+     "required_documents": [],
+     "hearing": null,
+     "notice_days": null,
+     "exception_days": null,
+     "format": null,
+     "proposed_date": null,
+     "filing_deadline": null,
+     "responsible": null
+    },
+    "outcome": "success"
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "seq": 25,
+   "ts": 1797964138.668,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "finished",
+   "status": "ok",
+   "replans": 0,
+   "repairs": 1,
+   "cache_hits": 0
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 4223,
+  "output_tokens": 766,
+  "failed_model_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 37.698,
+  "elapsed_seconds": 38.395,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 7,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C08-20261222-235820-28480"
+}

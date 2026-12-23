@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "evidence_ids": [
+   "meeting"
+  ],
+  "facts": {
+   "responsible": "Meera",
+   "filing_deadline": "2027-08-05"
+  },
+  "outcome": "success",
+  "summary": "The task was successfully created based on the meeting transcript. The task is assigned to Meera with a due date of 2027-08-05."
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3124,
+  "output_tokens": 778,
+  "tokens_estimated": false,
+  "llm_seconds": 7.938911200002622
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 10556,
+   "index": 0
+  }
+ ],
+ "started": 1797964212.889029
+}

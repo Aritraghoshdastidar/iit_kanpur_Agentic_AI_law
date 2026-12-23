@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation cites R.L. Kalathia & Co vs State Of Gujarat to support the principle that a no-dues certificate is not an absolute bar to further claims."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention Aster or a specific claim amount of INR 400,000."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the proposition that a no-dues certificate always ends a claim, noting that judicial authorities do not establish such a rule."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 2,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1253,
+  "output_tokens": 179,
+  "tokens_estimated": false,
+  "llm_seconds": 27.099935200007167
+ },
+ "_prompt_sha": "47c0d9f197"
+}

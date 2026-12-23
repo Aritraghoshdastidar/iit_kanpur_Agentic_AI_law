@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "facts": {
+   "due_date": "2027-08-05",
+   "owner": "Meera"
+  },
+  "outcome": "success",
+  "evidence_ids": [
+   "meeting"
+  ],
+  "summary": "The task was successfully created and committed (receipt rcpt-t1-1). The owner is Meera and the due date is 2027-08-05, as specified in the meeting transcript [meeting]."
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3135,
+  "output_tokens": 803,
+  "tokens_estimated": false,
+  "llm_seconds": 33.2748309999879
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 25316,
+   "index": 0
+  }
+ ],
+ "started": 1798013927.0272954
+}

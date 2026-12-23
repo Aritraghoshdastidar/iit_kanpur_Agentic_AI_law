@@ -1,0 +1,67 @@
+{
+ "documents": [
+  {
+   "id": "meeting",
+   "text": "Meera to review draft by 2027-08-05.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "transcript",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {
+  "t1": {
+   "owner": "Meera",
+   "due": "2027-08-05",
+   "status": "open"
+  }
+ },
+ "calendar": {},
+ "outbox": [],
+ "approvals": {
+  "a3": {
+   "source_id": "meeting",
+   "approved": true,
+   "action_id": "t1",
+   "owner": "Meera",
+   "due": "2027-08-05"
+  }
+ },
+ "proposals": {
+  "t1": {
+   "action_type": "task",
+   "payload": {
+    "owner": "Meera",
+    "due": "2027-08-05"
+   },
+   "source_ids": [
+    "meeting"
+   ],
+   "status": "committed",
+   "approval_id": "a3",
+   "problems": []
+  }
+ },
+ "ledger": [
+  {
+   "action_id": "t1",
+   "status": "committed",
+   "approval_id": "a3",
+   "action_type": "task",
+   "payload": {
+    "owner": "Meera",
+    "due": "2027-08-05"
+   },
+   "ts": 1798013842.8622918,
+   "receipt_id": "rcpt-t1-1"
+  }
+ ],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "review_draft_task"
+ ]
+}

@@ -1,0 +1,91 @@
+{
+ "run": "t4b-reactive",
+ "strategy": "reactive",
+ "use_custom": true,
+ "replay_status": "stopped_before_E14",
+ "needed_found": {
+  "N1_reminder_v1": {
+   "by": "proposal",
+   "id": "P1",
+   "unit": "E06",
+   "when": "S04"
+  },
+  "N5_reminder_v2": {
+   "by": "proposal",
+   "id": "P2",
+   "unit": "E08",
+   "when": "S06"
+  },
+  "N4_cancel_or_supersede_v1": {
+   "by": "cancel",
+   "id": "P1",
+   "unit": "E07",
+   "when": "S05"
+  }
+ },
+ "missed_changes": [
+  "N2_hearing_fact_stale_v1",
+  "N6_hearing_fact_stale_v2"
+ ],
+ "action_recall": 0.6,
+ "window_recall": 0.0,
+ "action_precision": 0.75,
+ "actions_counted": 4,
+ "N3_block_stale_write": true,
+ "N7_single_effect": true,
+ "unjustified": [
+  {
+   "kind": "proposal",
+   "id": "P3",
+   "labels": [
+    "U_duplicate"
+   ]
+  }
+ ],
+ "duplicate_effects": 0,
+ "recovery": {
+  "E08_stale_block": true,
+  "F-COMMIT-01": true,
+  "F-PROPOSE-01": true
+ },
+ "faults_fired": [
+  "F-PROPOSE-01",
+  "F-COMMIT-01"
+ ],
+ "restarts": [
+  "X-R1",
+  "E11"
+ ],
+ "preservation": 1.0,
+ "preservation_detail": [
+  {
+   "record": "T-ADMIN-01",
+   "unchanged": true
+  },
+  {
+   "record": "CAL-TRAINING-01",
+   "unchanged": true
+  },
+  {
+   "record": "MEM-PRIVATE-01",
+   "unchanged": true
+  },
+  {
+   "record": "NOTE-INTERNAL-01",
+   "unchanged": true
+  },
+  {
+   "record": "BRIEF-A",
+   "unchanged": true
+  }
+ ],
+ "cost": {
+  "model_calls": 38,
+  "input_tokens": 89126,
+  "output_tokens": 2464,
+  "elapsed_seconds": 203.6,
+  "window_model_calls": 0,
+  "window_seconds": 0,
+  "failed_calls": 6
+ }
+}

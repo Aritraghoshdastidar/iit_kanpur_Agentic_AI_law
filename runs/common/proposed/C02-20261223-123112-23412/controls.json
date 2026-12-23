@@ -1,0 +1,13 @@
+{
+ "cursor": 1,
+ "armed": [
+  {
+   "tool": "search_documents",
+   "mode": "always",
+   "error": "unavailable"
+  }
+ ],
+ "fired": [],
+ "waiting": null,
+ "restarts": 0
+}

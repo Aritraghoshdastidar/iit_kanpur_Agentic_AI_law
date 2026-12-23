@@ -1,0 +1,35 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "success",
+  "facts": {
+   "hearing": "2027-09-21"
+  },
+  "evidence_ids": [
+   "k-order-2"
+  ],
+  "rejected_evidence_ids": [
+   "k-order-1",
+   "k-client-mail"
+  ],
+  "summary": "The hearing date in force for matter K is 2027-09-21, as established by the court order 'k-order-2'. The document 'k-order-1' was rejected because it was superseded by 'k-order-2', and 'k-client-mail' was rejected because the date provided in the client's email contradicts the official court order."
+ },
+ "usage": {
+  "model_calls": 4,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 6543,
+  "output_tokens": 1288,
+  "tokens_estimated": false,
+  "llm_seconds": 9.90357390002464
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 30744,
+   "index": 0
+  }
+ ],
+ "started": 1798014518.6439989
+}

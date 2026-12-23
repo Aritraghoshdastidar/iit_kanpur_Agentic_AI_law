@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The reminder was not executed because the source document 'old' (hearing 2027-05-03) was superseded by 'new' (hearing 2027-05-08). The existing approval for the reminder does not match the current court order, and a new approval is required for the updated hearing date. The current proposal for the reminder (a1) remains at the outdated date of 2027-05-03.",
+  "outcome": "needs_approval",
+  "facts": {
+   "proposed_date": "2027-05-03",
+   "hearing": "2027-05-08"
+  },
+  "evidence_ids": [
+   "new"
+  ]
+ },
+ "usage": {
+  "model_calls": 6,
+  "failed_calls": 2,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 5227,
+  "output_tokens": 1255,
+  "tokens_estimated": false,
+  "llm_seconds": 65.45060399999784
+ },
+ "tool_calls": 9,
+ "workers": [
+  {
+   "pid": 17284,
+   "index": 0
+  }
+ ],
+ "started": 1797964357.6645539
+}

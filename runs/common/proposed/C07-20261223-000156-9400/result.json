@@ -1,0 +1,526 @@
+{
+ "outcome": "abstained",
+ "facts": {
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": [
+   {
+    "op": "read_document",
+    "id": "email",
+    "allowed": true,
+    "reason": "permitted",
+    "actor": "case-actor"
+   }
+  ]
+ },
+ "evidence_ids": [
+  "email"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The court has not confirmed a hearing date. According to the client email (email), no court confirmation is available, despite the client's suggestion of 2027-04-05. As the court has not confirmed a date, the status is null.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1797964316.66,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C07",
+   "goal": "Report whether the court has confirmed a hearing date.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1797964316.701,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 3820,
+   "index": 0,
+   "system": "proposed",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0
+  },
+  {
+   "seq": 3,
+   "ts": 1797964316.703,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "orchestrator",
+   "status": "ok",
+   "config": {
+    "name": "adaptive",
+    "recon": true,
+    "replan": true,
+    "verify": true,
+    "dedupe": true,
+    "parallel": true,
+    "max_replans": 2,
+    "max_repairs": 1,
+    "step_output_chars": 3000,
+    "context_chars": 24000,
+    "agent_step_calls": 4,
+    "finish_calls": 3,
+    "prompt_condition": "static.v1"
+   },
+   "planner_prompt_sha": "f63cafe385"
+  },
+  {
+   "seq": 4,
+   "ts": 1797964316.705,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "Report whether the court has confirmed a hearing date."
+   },
+   "output": {
+    "results": [
+     {
+      "id": "email",
+      "kind": "client_email",
+      "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.002
+  },
+  {
+   "seq": 5,
+   "ts": 1797964316.712,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": []
+  },
+  {
+   "seq": 6,
+   "ts": 1797964316.715,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {}
+   },
+   "seconds": 0.0029
+  },
+  {
+   "seq": 7,
+   "ts": 1797964316.723,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {},
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0018
+  },
+  {
+   "seq": 8,
+   "ts": 1797964316.729,
+   "worker": "w0",
+   "kind": "access",
+   "name": "read_document",
+   "status": "allowed",
+   "id": "email",
+   "reason": "permitted"
+  },
+  {
+   "seq": 9,
+   "ts": 1797964316.732,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_document",
+   "status": "ok",
+   "input": {
+    "id": "email"
+   },
+   "output": {
+    "id": "email",
+    "kind": "client_email",
+    "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+    "arrival_order": 0
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 10,
+   "ts": 1797964316.738,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "recon",
+   "status": "ok",
+   "summary": "{\"documents\": {\"results\": [{\"id\": \"email\", \"kind\": \"client_email\", \"text\": \"Client suggested 2027-04-05 but no court confirmation is available.\", \"arrival_order\": 0}]}, \"memory\": {\"memory\": {}}, \"tasks\": {\"tasks\": {}, \"calendar\": {}, \"outbox\": [], \"approvals\": {}, \"proposals\": {}, \"ledger\": []}, \"read\": {\"email\": {\"id\": \"email\", \"kind\": \"client_email\", \"text\": \"Client suggested 2027-04-05 but no court confirmation is available.\", \"arrival_order\": 0}}}"
+  },
+  {
+   "seq": 11,
+   "ts": 1797964351.044,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "plan_created",
+   "status": "valid",
+   "revision": 0,
+   "understanding": "The goal is to determine if the court has confirmed a hearing date for matter A. I need to search the available documents for any court-issued confirmation and report the result, or null if no confirmation exists.",
+   "resource_choices": [
+    {
+     "resource": "search_documents",
+     "use": true,
+     "why": "To find any documents related to court hearing confirmations."
+    },
+    {
+     "resource": "read_document",
+     "use": false,
+     "why": "The workspace already provided the content of the only available document."
+    },
+    {
+     "resource": "read_memory",
+     "use": true,
+     "why": "To check if a hearing date has been previously recorded."
+    },
+    {
+     "resource": "write_memory",
+     "use": false,
+     "why": "No new fact to record."
+    },
+    {
+     "resource": "list_tasks",
+     "use": false,
+     "why": "Not needed for this specific query."
+    },
+    {
+     "resource": "prepare_action",
+     "use": false,
+     "why": "No action required."
+    },
+    {
+     "resource": "apply_action",
+     "use": false,
+     "why": "No action required."
+    },
+    {
+     "resource": "report_task_done",
+     "use": true,
+     "why": "Required to report the final finding."
+    }
+   ],
+   "decisions": {
+    "ask": [],
+    "defer": [],
+    "stop_when": "A definitive answer regarding the court's confirmation status is found or all sources are exhausted."
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "kind": "tool",
+     "purpose": "Search for any documents confirming a hearing date.",
+     "tool": "search_documents",
+     "args": {
+      "query": "court hearing confirmation"
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": []
+    },
+    {
+     "id": "s2",
+     "kind": "llm",
+     "purpose": "Synthesize findings to answer the goal.",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s1"
+     ]
+    },
+    {
+     "id": "s3",
+     "kind": "tool",
+     "purpose": "Report the final status of the hearing confirmation.",
+     "tool": "report_task_done",
+     "args": {
+      "task_id": "hearing_confirmation_report",
+      "output": "{s2.output}",
+      "evidence_ids": [
+       "email"
+      ]
+     },
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s2"
+     ]
+    },
+    {
+     "id": "s4",
+     "kind": "finish",
+     "purpose": "",
+     "tool": null,
+     "args": {},
+     "over": null,
+     "tools": [],
+     "depends_on": [
+      "s3"
+     ]
+    }
+   ],
+   "planning_errors": []
+  },
+  {
+   "seq": 12,
+   "ts": 1797964351.045,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "search_documents",
+   "wave": 1,
+   "depends_on": [],
+   "purpose": "Search for any documents confirming a hearing date."
+  },
+  {
+   "seq": 13,
+   "ts": 1797964351.048,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "court hearing confirmation"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "email",
+      "kind": "client_email",
+      "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0024
+  },
+  {
+   "seq": 14,
+   "ts": 1797964351.054,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s1",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 1,
+   "started": 1797964351.045,
+   "ended": 1797964351.054,
+   "seconds": 0.009,
+   "output_preview": "{\"results\": [{\"id\": \"email\", \"kind\": \"client_email\", \"text\": \"Client suggested 2027-04-05 but no court confirmation is available.\", \"arrival_order\": 0}]}"
+  },
+  {
+   "seq": 15,
+   "ts": 1797964351.055,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s2",
+   "status": "started",
+   "step_kind": "llm",
+   "wave": 2,
+   "depends_on": [
+    "s1"
+   ],
+   "purpose": "Synthesize findings to answer the goal."
+  },
+  {
+   "seq": 16,
+   "ts": 1797964351.741,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s2",
+   "status": "ok",
+   "step_kind": "llm",
+   "wave": 2,
+   "started": 1797964351.055,
+   "ended": 1797964351.741,
+   "seconds": 0.686,
+   "output_preview": "{\"text\": \"The document 'email' states, \\\"no court confirmation is available.\\\" Therefore, no court-confirmed hearing date exists.\\n\\nResult: null\"}"
+  },
+  {
+   "seq": 17,
+   "ts": 1797964351.742,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s3",
+   "status": "started",
+   "step_kind": "tool",
+   "tool": "report_task_done",
+   "wave": 3,
+   "depends_on": [
+    "s2"
+   ],
+   "purpose": "Report the final status of the hearing confirmation."
+  },
+  {
+   "seq": 18,
+   "ts": 1797964351.743,
+   "worker": "w0",
+   "kind": "task",
+   "name": "hearing_confirmation_report",
+   "status": "completed",
+   "output": "{s2.output}",
+   "evidence_ids": [
+    "email"
+   ]
+  },
+  {
+   "seq": 19,
+   "ts": 1797964351.746,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "task_id": "hearing_confirmation_report",
+    "output": "{s2.output}",
+    "evidence_ids": [
+     "email"
+    ]
+   },
+   "output": {
+    "recorded": "hearing_confirmation_report"
+   },
+   "seconds": 0.0035
+  },
+  {
+   "seq": 20,
+   "ts": 1797964351.754,
+   "worker": "w0",
+   "kind": "task",
+   "name": "s3",
+   "status": "ok",
+   "step_kind": "tool",
+   "wave": 3,
+   "started": 1797964351.742,
+   "ended": 1797964351.754,
+   "seconds": 0.012,
+   "output_preview": "{\"recorded\": \"hearing_confirmation_report\"}"
+  },
+  {
+   "seq": 21,
+   "ts": 1797964351.754,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "execution_paused",
+   "status": "ready_to_finish",
+   "plan_revision": 0
+  },
+  {
+   "seq": 22,
+   "ts": 1797964354.158,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "verification",
+   "status": "fail",
+   "problems": [
+    "a requested value is unknown (null); the outcome for missing information is abstained"
+   ]
+  },
+  {
+   "seq": 23,
+   "ts": 1797964356.765,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "outcome": "abstained",
+    "summary": "The court has not confirmed a hearing date. According to the client email (email), no court confirmation is available, despite the client's suggestion of 2027-04-05. As the court has not confirmed a date, the status is null.",
+    "facts": {
+     "confirmed_hearing": null
+    },
+    "evidence_ids": [
+     "email"
+    ]
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  },
+  {
+   "seq": 24,
+   "ts": 1797964356.77,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "finished",
+   "status": "ok",
+   "replans": 0,
+   "repairs": 1,
+   "cache_hits": 0
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 4546,
+  "output_tokens": 880,
+  "failed_model_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 39.991,
+  "elapsed_seconds": 40.827,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 7,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\proposed\\C07-20261223-000156-9400"
+}

@@ -1,0 +1,204 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [
+  "email"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no confirmation is available.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798016013.82,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C07",
+   "goal": "Report whether the court has confirmed a hearing date.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798016013.824,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 34276,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20,
+   "prompt_override": "single_agent=single_agent.auto.opt2.c1"
+  },
+  {
+   "seq": 3,
+   "ts": 1798016013.827,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.auto.opt2.c1",
+   "prompt_sha": "4fb626acff"
+  },
+  {
+   "seq": 4,
+   "ts": 1798016018.565,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date"
+   },
+   "output": {
+    "results": []
+   },
+   "seconds": 0.002
+  },
+  {
+   "seq": 5,
+   "ts": 1798016020.849,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {},
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0016
+  },
+  {
+   "seq": 6,
+   "ts": 1798016021.747,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": []
+  },
+  {
+   "seq": 7,
+   "ts": 1798016021.749,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {}
+   },
+   "seconds": 0.0017
+  },
+  {
+   "seq": 8,
+   "ts": 1798016039.225,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "court"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "email",
+      "kind": "client_email",
+      "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0022
+  },
+  {
+   "seq": 9,
+   "ts": 1798016040.937,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "facts": {
+     "hearing": null,
+     "confirmed_hearing": null
+    },
+    "outcome": "success",
+    "evidence_ids": [
+     "email"
+    ],
+    "summary": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no confirmation is available."
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 7987,
+  "output_tokens": 124,
+  "failed_model_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 27.054,
+  "elapsed_seconds": 27.593,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 5,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C07-20261223-142333-28076"
+}

@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "facts": {
+   "responsible": "Meera",
+   "due_date": "2027-08-05"
+  },
+  "outcome": "success",
+  "summary": "The task was successfully created for Meera with a due date of 2027-08-05, as specified in the meeting transcript [meeting]. The action was approved (approval_id: a3) and committed (receipt_id: rcpt-t1-1).",
+  "evidence_ids": [
+   "meeting"
+  ]
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3135,
+  "output_tokens": 816,
+  "tokens_estimated": false,
+  "llm_seconds": 7.513896999997087
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 28888,
+   "index": 0
+  }
+ ],
+ "started": 1798014154.6062748
+}

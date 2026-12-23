@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The conclusion states that a no-dues certificate does not act as an absolute bar if the claim is genuine, and the competing_interpretations cite R.L. Kalathia & Co vs State Of Gujarat to support that the court cannot reject a claim solely on the ground of a no-dues certificate."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation focuses on the legal effect of the no-dues certificate and does not quantify the specific amount Aster is entitled to."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The conclusion explicitly states that the Gamdoor Singh passage does not establish a general rule regarding no-dues certificates."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1109,
+  "output_tokens": 205,
+  "tokens_estimated": false,
+  "llm_seconds": 2.279624300004798
+ },
+ "_prompt_sha": "47c0d9f197"
+}

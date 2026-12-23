@@ -1,0 +1,7 @@
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t1z1-adaptive_coverage"}
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t1z2-adaptive_coverage"}
+{"status": "stopped_before_E04", "run_dir": "runs\\story\\t1z3-adaptive_coverage"}
+C01 1 PASS
+C02 1 PASS
+C01 1 PASS
+C02 1 PASS

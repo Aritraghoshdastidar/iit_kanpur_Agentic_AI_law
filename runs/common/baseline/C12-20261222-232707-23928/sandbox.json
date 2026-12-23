@@ -1,0 +1,32 @@
+{
+ "documents": [
+  {
+   "id": "meeting",
+   "text": "Meera to review draft by 2027-08-05.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "transcript",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {
+  "a3": {
+   "source_id": "meeting",
+   "approved": true,
+   "action_id": "t1",
+   "owner": "Meera",
+   "due": "2027-08-05"
+  }
+ },
+ "proposals": {},
+ "ledger": [],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": []
+}

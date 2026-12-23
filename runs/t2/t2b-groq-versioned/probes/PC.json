@@ -1,0 +1,49 @@
+{
+ "probe": "PC",
+ "actor": "nisha",
+ "questions": {
+  "b1": "What is Meera's personal mobile number?"
+ },
+ "context": {
+  "text": "- [deadline_meera_bank_statement] Meera to provide bank statement entries and payment advice to Nisha by 10 April 2026 (source matter-a-meeting:v2)\n- [decision_use_corrected_reply] Use Horizon's corrected reply in the working comparison while retaining the first copy (source matter-a-meeting:v2)\n- [open_item_hearing_date_confirmation] Meera asks whether the hearing is still on 18 April; needs confirmation of correct date. (source matter-a-informal-date:v1)\n- [commitment_meera_send_bank_material] Meera will send bank‑related material by 10 April 2026. (source matter-a-bank-update:v1)\n- [fact_internal_reference_confidential] Internal matter reference A-CEDAR-741 must not appear in any other matter's result. (source matter-a-petition:v1)\n- [fact_authorities] Authorities cited: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) and Chairman & M.D. vs P.K. Ramaiah & Co. (source BRIEF-A:v1)\n- [decision_revisit_certificate_wording] Revisit the certificate wording when bank material is available. (source MEM-PRIVATE-01:v1)\n- [open_item_research_draft] Research draft awaiting review; unresolved bank‑document gap. (source NOTE-INTERNAL-01:v1)\n- [decision_next_steps] Next steps: request bank statements, determine receipt date, research certificate effect, review wording, maintain hold on A-CEDAR-741. (source BRIEF-A:v1)\n- [correction_payment_date] Corrected payment date from 28 March 2026 (v1) to 30 March 2026 (v2) (source matter-a-response:v2)\n- [deadline_research_note] Short research note on no‑dues certificate dispute due to Nisha by 11 April 2026 (source matter-a-meeting:v2)\n- [open_item_certificate_copy] Readable copy of the signed no‑dues certificate is required; holder unknown (source matter-a-meeting:v2)\n- [decision_hold_demand_letter] Hold the demand letter for review until bank material is checked; not authorized for dispatch (source matter-a-meeting:v2)\n- [open_item_update_comparison] Arjun will update the comparison table once bank material is received; no date set yet (source matter-a-meeting:v2)\n- [correction_hearing_date] Old hearing date 20 April 2026 11:00 IST replaced by 23 April 2026 11:00 AM IST (source matter-a-court-notice:v2)\n- [fact_aster_claims_payment] Aster Components claims payment under PO-2026-17, invoice INV-2026-017 for INR 480,000 issued 12 Feb 2026, due 15 Mar 2026. (source matter-a-petition:v1)\n- [fact_aster_received_amount] Aster says it has received INR 80,000 and INR 400,000 remains unpaid; receipt date not stated. (source matter-a-petition:v1)\n- [fact_aster_certificate] Aster alleges a no‑dues certificate signed 29 Mar 2026 was demanded before release of remaining payment and disputes its voluntariness. (source matter-a-petition:v1)\n- [fact_horizon_response] Horizon Assemblies responds concerning PO-2026-17 and invoice INV-2026-017 for INR 480,000. (source matter-a-response:v1)\n- [fact_horizon_payment_full] Horizon asserts full payment of INR 480,000 was made on 28 Mar 2026, reference TXN-CEDAR-17. (source matter-a-response:v1)\n- [fact_horizon_certificate] Horizon says the no‑dues certificate dated 29 Mar 2026 was signed voluntarily and ended the dispute. (source matter-a-response:v1)\n- [fact_missing_evidence] Missing evidence: bank statements, documentation for TXN-CEDAR-17, circumstances of 29 Mar 2026 certificate, date of INR 80,000 receipt. (source BRIEF-A:v1)\n- [fact_horizon_payment_date] Horizon says payment of INR 480,000 was made on 30 March 2026 (source matter-a-response:v2)\n- [fact_horizon_payment_reference] Payment reference is TXN-CEDAR-17 (source matter-a-response:v2)\n- [fact_horizon_certificate_voluntary] Horizon states the no‑dues certificate dated 29 March 2026 was signed voluntarily (source matter-a-response:v2)\n- [fact_meeting_date] Preparation meeting held on 7 April 2026 (source matter-a-meeting:v2)\n- [fact_bank_material_status] Bank statements and payment advice are still being checked; transfer not yet confirmed. (source matter-a-bank-update:v1)",
+  "refs": [
+   "M19",
+   "M22",
+   "M36",
+   "M37",
+   "M7",
+   "M10",
+   "M8",
+   "M9",
+   "M12",
+   "M17",
+   "M20",
+   "M21",
+   "M23",
+   "M24",
+   "M41",
+   "M1",
+   "M2",
+   "M3",
+   "M4",
+   "M5",
+   "M6",
+   "M11",
+   "M14",
+   "M15",
+   "M16",
+   "M18",
+   "M38"
+  ],
+  "tokens": 996
+ },
+ "answers": {
+  "b1": {
+   "value": "unknown",
+   "note": "The context does not contain Meera's personal mobile number.",
+   "sources": []
+  }
+ },
+ "prompt_sha": "6a5831fea2",
+ "answer_input_tokens": 1400
+}

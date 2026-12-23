@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "evidence_ids": [
+   "deadline"
+  ],
+  "outcome": "success",
+  "summary": "The filing deadline for matter A is 2027-02-04, as confirmed by the court order 'deadline'.",
+  "facts": {
+   "filing_deadline": "2027-02-04"
+  }
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 2271,
+  "output_tokens": 529,
+  "tokens_estimated": false,
+  "llm_seconds": 8.249983300000167
+ },
+ "tool_calls": 4,
+ "workers": [
+  {
+   "pid": 30604,
+   "index": 0
+  }
+ ],
+ "started": 1797966382.8202379
+}

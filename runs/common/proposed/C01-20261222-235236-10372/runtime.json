@@ -1,0 +1,36 @@
+{
+ "history": null,
+ "result": {
+  "facts": {
+   "required_documents": [
+    "contract",
+    "invoice"
+   ],
+   "confirmed_hearing": "2027-01-10"
+  },
+  "outcome": "success",
+  "evidence_ids": [
+   "d1",
+   "d2"
+  ],
+  "summary": "The hearing is confirmed for 2027-01-10 (d1). The required documents are the invoice and the contract (d2)."
+ },
+ "usage": {
+  "model_calls": 10,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 13336,
+  "output_tokens": 2734,
+  "tokens_estimated": false,
+  "llm_seconds": 22.984581899992918
+ },
+ "tool_calls": 16,
+ "workers": [
+  {
+   "pid": 27896,
+   "index": 0
+  }
+ ],
+ "started": 1797963756.2888272
+}

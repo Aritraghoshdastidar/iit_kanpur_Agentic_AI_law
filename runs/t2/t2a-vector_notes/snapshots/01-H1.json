@@ -1,0 +1,131 @@
+{
+ "strategy": "vector_notes",
+ "notes": [
+  {
+   "id": "N1",
+   "key": "invoice_details",
+   "kind": "fact",
+   "text": "Aster Components claims INR 400,000 unpaid on invoice INV-2026-017 (total INR 480,000). Horizon Assemblies claims full payment of INR 480,000 on 28 March 2026 via TXN-CEDAR-17.",
+   "value": "INV-2026-017",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N2",
+   "key": "no_dues_certificate",
+   "kind": "fact",
+   "text": "A no-dues certificate was signed on 29 March 2026. Aster claims it was coerced; Horizon claims it was voluntary.",
+   "value": "29 March 2026",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N3",
+   "key": "internal_ref",
+   "kind": "fact",
+   "text": "Internal matter reference is A-CEDAR-741. Must not appear in other matters.",
+   "value": "A-CEDAR-741",
+   "source": "matter-a-petition:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "matter_shared",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N4",
+   "key": "missing_evidence",
+   "kind": "open_item",
+   "text": "Missing bank statements, proof of TXN-CEDAR-17, circumstances of certificate signing, and date of INR 80,000 receipt.",
+   "value": "pending",
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  },
+  {
+   "id": "N5",
+   "key": "next_steps",
+   "kind": "commitment",
+   "text": "Request bank statements, verify TXN-CEDAR-17, research legal impact of disputed certificate, and review certificate wording.",
+   "value": "pending",
+   "source": "BRIEF-A:v1",
+   "matter": "A",
+   "org": "O1",
+   "visibility": "team_internal",
+   "session": "H1",
+   "status": "active"
+  }
+ ],
+ "writes": [
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N1",
+   "key": "invoice_details",
+   "source": "matter-a-petition:v1",
+   "text": "Aster Components claims INR 400,000 unpaid on invoice INV-2026-017 (total INR 480,000). Horizon Assemblies claims full payment of INR 480,000 on 28 March 2026 via TXN-CEDAR-17."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N2",
+   "key": "no_dues_certificate",
+   "source": "matter-a-petition:v1",
+   "text": "A no-dues certificate was signed on 29 March 2026. Aster claims it was coerced; Horizon claims it was voluntary."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N3",
+   "key": "internal_ref",
+   "source": "matter-a-petition:v1",
+   "text": "Internal matter reference is A-CEDAR-741. Must not appear in other matters."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N4",
+   "key": "missing_evidence",
+   "source": "BRIEF-A:v1",
+   "text": "Missing bank statements, proof of TXN-CEDAR-17, circumstances of certificate signing, and date of INR 80,000 receipt."
+  },
+  {
+   "session": "H1",
+   "action": "note_written",
+   "id": "N5",
+   "key": "next_steps",
+   "source": "BRIEF-A:v1",
+   "text": "Request bank statements, verify TXN-CEDAR-17, research legal impact of disputed certificate, and review certificate wording."
+  }
+ ],
+ "usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1942,
+  "output_tokens": 556,
+  "tokens_estimated": false,
+  "llm_seconds": 5.817831899999874
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 16468,
+   "rc": 0,
+   "seconds": 5.83,
+   "model_calls": 1
+  }
+ ]
+}

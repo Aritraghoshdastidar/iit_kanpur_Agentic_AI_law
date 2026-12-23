@@ -1,0 +1,62 @@
+{
+ "documents": [
+  {
+   "id": "new",
+   "text": "Hearing is 2027-03-11; supersedes previous date.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  }
+ ],
+ "memory": {
+  "hearing": {
+   "value": "2027-03-11",
+   "evidence_ids": [
+    "new"
+   ],
+   "version": 2,
+   "history": [
+    {
+     "value": "2027-03-03",
+     "evidence_ids": [],
+     "version": 1
+    }
+   ],
+   "origin": "initial_state"
+  },
+  "fee": {
+   "value": "8000",
+   "evidence_ids": [],
+   "version": 1,
+   "history": [],
+   "origin": "initial_state"
+  }
+ },
+ "artifacts": {
+  "summary": {
+   "hearing": "2027-03-11",
+   "depends_on": [
+    "hearing"
+   ]
+  },
+  "checklist": {
+   "items": [
+    "contract"
+   ],
+   "version": 1
+  }
+ },
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {},
+ "ledger": [],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "update_hearing_and_summary"
+ ]
+}

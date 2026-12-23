@@ -1,0 +1,22 @@
+{
+ "history": null,
+ "result": null,
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3571,
+  "output_tokens": 1175,
+  "tokens_estimated": false,
+  "llm_seconds": 11.532936999999947
+ },
+ "tool_calls": 7,
+ "workers": [
+  {
+   "pid": 23384,
+   "index": 0
+  }
+ ],
+ "started": 1797966370.4677355
+}
