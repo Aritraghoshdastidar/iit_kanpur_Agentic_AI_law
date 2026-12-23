@@ -16,7 +16,7 @@ from ..llm import LLMClient
 from ..orchestration.single import SingleLoop
 from ..story.workspace import StoryState
 from .engine import Engine
-from .strategies import WINDOW_CALLS, triage, window_instruction
+from .strategies import WINDOW_CALLS, saved_work_dependencies, triage, window_instruction
 from .workspace import WorkerRestart, WorkflowWorkspace
 
 RESTART_EXIT = 3
@@ -57,8 +57,15 @@ def run(run_dir: Path, strategy: str, uid: str) -> int:
             req = {"request_id": f"window-{unit['event_id']}", "actor_id": actor, "issued_at": eng.c["clock"],
                    "text": ""}
             tri = triage(st, unit["documents"]) if strategy == "adaptive" else None
+            deps = (saved_work_dependencies(st, unit["documents"], st.fx.actors.get(actor))
+                    if WINDOW_CALLS[strategy] else [])
             budget = WINDOW_CALLS[strategy]
+            if deps:
+                st.tracer.emit("plan", "saved_work_dependencies", status="found", items=deps)
             if tri is not None:
+                if deps and not tri["material"]:
+                    tri["material"] = True
+                    tri["reasons"].append("saved work depends on a changed fact")
                 st.tracer.emit("plan", "window_triage", status="material" if tri["material"] else "not_material", **tri)
                 if not tri["material"]:
                     budget = 0
@@ -66,11 +73,13 @@ def run(run_dir: Path, strategy: str, uid: str) -> int:
                 st.tracer.emit("plan", "window_not_reviewed", status="skipped", strategy=strategy,
                                event_id=unit["event_id"])
             else:
-                req["text"] = window_instruction(strategy, unit, tri)
+                req["text"] = window_instruction(strategy, unit, tri, deps)
                 ws = WorkflowWorkspace(st, req, eng, unit, mode="window")
+                ws.dependencies = deps
                 llm = LLMClient(call_log=run_dir / "llm_calls.jsonl", max_calls=budget)
                 try:
-                    SingleLoop(llm, prompt="window_review.static.v1").run(ws)
+                    SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1 if deps else 0).run(ws)
+                    ws.record_unresolved_dependencies()
                 finally:
                     calls = llm.usage.model_calls
                     _usage(st, unit, strategy, llm, ws, t0)

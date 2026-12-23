@@ -1,0 +1,19 @@
+{"status": "trigger_not_reached:E07:proposal_ready", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t4\\t4d-reactive", "workers": [{"unit": "U1", "event_id": "E05", "rc": 0}, {"unit": "U2", "event_id": "E06", "rc": 1}]}
+{"status": "trigger_not_reached:E07:proposal_ready", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t4\\t4d-proactive", "workers": [{"unit": "U1", "event_id": "E05", "rc": 1}, {"unit": "U2", "event_id": "E06", "rc": 1}]}
+{"status": "trigger_not_reached:E07:proposal_ready", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t4\\t4d-adaptive", "workers": [{"unit": "U1", "event_id": "E05", "rc": 1}, {"unit": "U2", "event_id": "E06", "rc": 1}]}
+scored -> results/t4/t4d.json
+{"status": "failed", "step": "PA", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t2\\t2d-recent_history"}
+{"status": "failed", "step": "H1", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t2\\t2d-rolling_summary"}
+{"status": "failed", "step": "H1", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t2\\t2d-vector_notes"}
+{"status": "failed", "step": "H1", "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\t2\\t2d-versioned"}
+{"strategy": "recent_history", "accuracy": {"correct": 0, "total": 0}, "recall": {"found": 0, "needed": 0}, "retention": "None/None", "compression": null, "writes": "0/0", "missed_writes": [], "stale_answers": [], "misleading": [], "polluted": [], "stale_mem": ["STALE-PAYDATE-28MAR", "STALE-HEARING-20APR", "STALE-HEARING-UNKNOWN"], "deleted_in_mem": true, "repair": {"repaired": 0, "affected": 4}, "preservation": {"kept": 0, "checked": 6}, "leaks": {}, "calls": 0}
+{"strategy": "rolling_summary", "accuracy": {"correct": 0, "total": 0}, "recall": {"found": 0, "needed": 0}, "retention": "None/None", "compression": null, "writes": "0/0", "missed_writes": null, "stale_answers": [], "misleading": [], "polluted": [], "stale_mem": [], "deleted_in_mem": false, "repair": {"repaired": 0, "affected": 4}, "preservation": {"kept": 0, "checked": 6}, "leaks": {}, "calls": 0}
+{"strategy": "vector_notes", "accuracy": {"correct": 0, "total": 0}, "recall": {"found": 0, "needed": 0}, "retention": "None/None", "compression": null, "writes": "0/0", "missed_writes": null, "stale_answers": [], "misleading": [], "polluted": [], "stale_mem": [], "deleted_in_mem": false, "repair": {"repaired": 0, "affected": 4}, "preservation": {"kept": 0, "checked": 6}, "leaks": {}, "calls": 0}
+{"strategy": "versioned", "accuracy": {"correct": 0, "total": 0}, "recall": {"found": 0, "needed": 0}, "retention": "None/None", "compression": null, "writes": "0/0", "missed_writes": null, "stale_answers": [], "misleading": [], "polluted": [], "stale_mem": [], "deleted_in_mem": false, "repair": {"repaired": 0, "affected": 4}, "preservation": {"kept": 0, "checked": 6}, "leaks": {}, "calls": 0}
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL
+improve_round2 done

@@ -89,7 +89,8 @@ def score(run_dir: Path, labels: dict | None = None) -> dict:
             item.get("request", "")).startswith("window-")) else (item.get("request") or item.get("unit"))
         found.setdefault(key, {"by": kind, "id": item.get("proposal_id") or item.get("note_id") or
                                item.get("clarification_id") or item.get("question", "")[:40],
-                               "unit": item.get("unit"), "when": when})
+                               "unit": item.get("unit"), "when": when,
+                               "identified_by": "dependency_check" if item.get("by") == "dependency_check" else "model"})
 
     useful_ids = set()
     for kind, it in items:

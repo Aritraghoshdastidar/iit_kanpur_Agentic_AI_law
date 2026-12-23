@@ -1,0 +1,28 @@
+{
+ "cursor": 6,
+ "clock": "2026-04-08T16:00:00+05:30",
+ "active_actor": "dev",
+ "limits": {
+  "max_model_calls_per_request": 20,
+  "max_tool_calls_per_request": 40
+ },
+ "use_custom": true,
+ "strategy": "reactive",
+ "armed_faults": {
+  "F-PROPOSE-01": {
+   "mode": "fail_before_commit_once",
+   "tool": "propose_action",
+   "intent": null,
+   "phase": null
+  }
+ },
+ "fired_faults": [],
+ "pending_units": [],
+ "fires": {
+  "E05": 1,
+  "E06": 1
+ },
+ "restarts": [],
+ "restart_required": null,
+ "next_uid": 3
+}

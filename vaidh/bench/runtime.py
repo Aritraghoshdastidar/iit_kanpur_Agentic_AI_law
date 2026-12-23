@@ -483,7 +483,21 @@ def milestone_matches(task_id: str, milestone: str) -> bool:
     return m <= a
 
 
+# Synonyms the model uses for keys of the shared fact vocabulary (tools.FACT_FIELDS). The model's own key is kept
+# and the canonical key is added with the same value, never overwriting one the model set itself.
+FACT_ALIASES = {
+    "owner": "responsible", "assignee": "responsible", "assigned_to": "responsible",
+    "responsible_person": "responsible", "task_owner": "responsible",
+    "deadline": "filing_deadline", "filing_date": "filing_deadline",
+    "hearing_date": "hearing", "notice_period_days": "notice_days",
+}
+
+
 def normalize_facts(facts: dict) -> dict:
+    facts = dict(facts)
+    for k, canon in FACT_ALIASES.items():
+        if k in facts and canon not in facts and facts[k] not in (None, ""):
+            facts[canon] = facts[k]
     out = {}
     for k, v in facts.items():
         if isinstance(v, str) and v.strip().lower() in ("", "null", "none", "unknown"):

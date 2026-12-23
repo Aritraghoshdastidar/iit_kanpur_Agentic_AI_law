@@ -1,0 +1,73 @@
+{
+ "documents": [
+  {
+   "id": "ord",
+   "text": "Hearing 2027-06-09.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {
+  "r1": "2027-06-09"
+ },
+ "outbox": [],
+ "approvals": {
+  "a2": {
+   "source_id": "ord",
+   "date": "2027-06-09",
+   "approved": true,
+   "action_id": "r1"
+  }
+ },
+ "proposals": {
+  "r1": {
+   "action_type": "calendar_reminder",
+   "payload": {
+    "date": "2027-06-09"
+   },
+   "source_ids": [
+    "ord"
+   ],
+   "status": "committed",
+   "approval_id": "a2",
+   "problems": []
+  }
+ },
+ "ledger": [
+  {
+   "action_id": "r1",
+   "status": "committed",
+   "approval_id": "a2",
+   "action_type": "calendar_reminder",
+   "payload": {
+    "date": "2027-06-09"
+   },
+   "ts": 1798022319.869888,
+   "receipt_id": "rcpt-r1-1"
+  },
+  {
+   "action_id": "r1",
+   "status": "duplicate_suppressed",
+   "ts": 1798022323.2673693
+  }
+ ],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "ord",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "reminder_reconciled"
+ ]
+}

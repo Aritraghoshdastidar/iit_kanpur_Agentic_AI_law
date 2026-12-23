@@ -124,3 +124,16 @@ def test_vector_notes_naive_delete_has_no_tombstone(tmp_path):
     v.ingest(sess("X3", "nisha", [], request="delete"))
     v.ingest(sess("X1R", "meera", m))
     assert [n["status"] for n in v.s["notes"]] == ["deleted", "active"]   # resurrected: the baseline weakness
+
+
+def test_versioned_context_shows_value_missing_from_text(tmp_path):
+    v = make(Versioned, [extraction([
+        {"key": "hearing_room", "kind": "fact", "text": "The court notice lists the hearing location.",
+         "value": "Room 3", "source": "matter-a-court-notice:v2"},
+        {"key": "hearing_date", "kind": "fact", "text": "Hearing on 23 April 2026.", "value": "23 April 2026",
+         "source": "matter-a-court-notice:v2"}])], tmp_path)
+    v.ingest(sess("H4", "nisha", [rec("matter-a-court-notice:v2", "listed 23 April 2026, Room 3",
+                                      kind="court_notice")]))
+    ctx = v.context(ACTORS["arjun"], {"q": "hearing room and date"})["text"]
+    assert "[value: Room 3]" in ctx
+    assert "[value: 23 April 2026]" not in ctx          # already stated in the text

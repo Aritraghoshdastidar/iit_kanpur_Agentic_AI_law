@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The hearing date has been updated to 2027-03-11 based on the court order (new). The summary has been updated to reflect this change. The fee (8000) and the checklist (['contract']) remain unchanged.",
+  "evidence_ids": [
+   "new"
+  ],
+  "facts": {
+   "hearing": "2027-03-11",
+   "confirmed_hearing": "2027-03-11"
+  },
+  "outcome": "success"
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3236,
+  "output_tokens": 1005,
+  "tokens_estimated": false,
+  "llm_seconds": 9.065182999998797
+ },
+ "tool_calls": 9,
+ "workers": [
+  {
+   "pid": 25184,
+   "index": 0
+  }
+ ],
+ "started": 1798021869.6725893
+}

@@ -1,0 +1,22 @@
+{
+ "strategy": "vector_notes",
+ "usage": {
+  "model_calls": 0,
+  "failed_calls": 0,
+  "rate_limit_rejections": 4,
+  "cache_hits": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 0.0
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 16756,
+   "rc": 1,
+   "seconds": 80.02,
+   "model_calls": 0
+  }
+ ]
+}

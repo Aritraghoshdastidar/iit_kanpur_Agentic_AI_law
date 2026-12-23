@@ -168,7 +168,8 @@ def page_workflow() -> None:
     st.header("Workflow: proposals, approvals and recovery (Task 4)")
     st.caption("Each unit (request or observation window) runs in a fresh worker process; the supervisor keeps "
                "the event cursor and fault controls, applies restarts and relaunches workers.")
-    runs = sorted((ROOT / "runs" / "t4").glob("*"), key=lambda p: p.stat().st_mtime, reverse=True) \
+    runs = sorted([p for p in (ROOT / "runs" / "t4").glob("*") if (p / "sandbox.json").exists()],
+                  key=lambda p: p.stat().st_mtime, reverse=True) \
         if (ROOT / "runs" / "t4").exists() else []
     with st.expander("Start a new replay (E05 -> before E14, declared fault + real restarts)"):
         c = st.columns(3)
@@ -272,7 +273,8 @@ def page_explorer() -> None:
               "common proposed": "runs/common/proposed", "UI": "runs/ui"}
     g = st.selectbox("Group", list(groups))
     base = ROOT / groups[g]
-    dirs = sorted([d for d in base.glob("*") if d.is_dir()], key=lambda p: p.stat().st_mtime, reverse=True) \
+    dirs = sorted([d for d in base.glob("*") if (d / "trace.jsonl").exists()],
+                  key=lambda p: p.stat().st_mtime, reverse=True) \
         if base.exists() else []
     if not dirs:
         st.warning("No runs in this group.")

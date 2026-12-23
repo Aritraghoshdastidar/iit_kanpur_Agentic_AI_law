@@ -60,6 +60,7 @@ class WorkflowWorkspace(StoryWorkspace):
     def __init__(self, st, request: dict, engine: Engine, unit: dict, mode: str = "request"):
         super().__init__(st, request)
         self.engine, self.unit, self.mode = engine, unit, mode
+        self.dependencies: list[dict] = []
         for k in ("change_notes", "replies", "in_flight"):
             st.s.setdefault(k, [] if k != "in_flight" else {})
 
@@ -153,6 +154,26 @@ class WorkflowWorkspace(StoryWorkspace):
         self.st.s["change_notes"].append(n)
         return {"note": n}
 
+    def record_unresolved_dependencies(self) -> list[dict]:
+        """After a window ends (or runs out of budget), every detected dependency the model did not resolve is
+        recorded by the deterministic check itself, labelled as such (not attributed to the model)."""
+        payload = self.saved or {}
+        left = self.verify(payload, {}) if self.dependencies else []
+        out = []
+        for d in self.dependencies:
+            if any(d["id"] in p for p in left):
+                n = {"note_id": f"CN{len(self.st.s['change_notes']) + 1}", "affects": [d["id"]],
+                     "change": f"{d['id']} {d['reason']}", "recommendation": "update before relying on it",
+                     "by": "dependency_check", "unit": self.unit.get("event_id"), "unit_type": self.mode,
+                     "at": self.st.controls.data["clock"], "visibility": "team_internal", "source": d["source"]}
+                self.st.s["change_notes"].append(n)
+                out.append(n)
+        if out:
+            self.tracer.emit("action", "dependency_notes_recorded", status="ok", notes=[n["note_id"] for n in out],
+                             unit=self.unit.get("event_id"))
+            self.st.save()
+        return out
+
     def _w_check_action_status(self, action_id=None, intent=None) -> dict:
         led = [l for l in self.st.s["ledger"] if (action_id and l.get("action_id") == action_id) or
                (intent and l.get("intent") == intent) or (not action_id and not intent)]
@@ -218,7 +239,16 @@ class WorkflowWorkspace(StoryWorkspace):
 
     # --------------------------------------------------------------- finish
     def verify(self, payload: dict, seen: dict) -> list[str]:
-        return []
+        """Window mode: every saved-work dependency found for this window must be resolved before ending."""
+        if self.mode != "window":
+            return []
+        uid = self.unit.get("event_id")
+        notes = [n for n in self.st.s.get("change_notes", []) if n.get("unit") == uid]
+        done = " ".join(str(n.get("affects")) for n in notes).lower()
+        cancelled = {p["proposal_id"] for p in self.st.s.get("proposals", []) if p.get("cancelled_in") == uid}
+        reason = str(payload.get("no_action_reason") or "").lower()
+        return [f"unresolved saved-work dependency {d['id']}: {d['reason']}" for d in self.dependencies
+                if d["id"].lower() not in done and d["id"] not in cancelled and d["id"].lower() not in reason]
 
     def finish(self, payload: dict) -> dict:
         rec = {"request": self.req["request_id"], "unit": self.unit.get("event_id"), "mode": self.mode,

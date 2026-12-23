@@ -1,0 +1,275 @@
+[
+ {
+  "run": "runs\\t2\\t2d-recent_history",
+  "strategy": "recent_history",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 0,
+   "failed_calls": 0,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "tokens_estimated": false,
+   "llm_seconds": 0.0
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "missed_required_writes": [],
+  "stale_in_memory_after_H4": [
+   "STALE-PAYDATE-28MAR",
+   "STALE-HEARING-20APR",
+   "STALE-HEARING-UNKNOWN"
+  ],
+  "stale_in_memory_final": [
+   "STALE-PAYDATE-28MAR",
+   "STALE-HEARING-20APR",
+   "STALE-HEARING-UNKNOWN"
+  ],
+  "deleted_data_in_memory_final": true,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   31476,
+   27440,
+   32744,
+   30364,
+   15348,
+   32100,
+   30384,
+   24780
+  ]
+ },
+ {
+  "run": "runs\\t2\\t2d-rolling_summary",
+  "strategy": "rolling_summary",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 0,
+   "failed_calls": 0,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "tokens_estimated": false,
+   "llm_seconds": 0.0
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   28328
+  ]
+ },
+ {
+  "run": "runs\\t2\\t2d-vector_notes",
+  "strategy": "vector_notes",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 0,
+   "failed_calls": 0,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "tokens_estimated": false,
+   "llm_seconds": 0.0
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   30504
+  ]
+ },
+ {
+  "run": "runs\\t2\\t2d-versioned",
+  "strategy": "versioned",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 0,
+   "failed_calls": 0,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "tokens_estimated": false,
+   "llm_seconds": 0.0
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   19320
+  ]
+ }
+]

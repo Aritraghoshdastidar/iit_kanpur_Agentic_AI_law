@@ -1,0 +1,109 @@
+{
+ "strategy": "rolling_summary",
+ "summaries": {
+  "A": {
+   "text": "1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies).\n2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17.\n3. Petitioner (Aster) Claims: Received only INR 80,000; INR 400,000 remains unpaid. Alleges the 29 March 2026 no-dues certificate was signed under duress.\n4. Respondent (Horizon) Claims: Initially claimed payment of INR 480,000 on 28 March 2026 (v1); corrected to 30 March 2026 (v2) via transaction TXN-CEDAR-17. Asserts the 29 March 2026 no-dues certificate was voluntary and final.\n5. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) regarding routine insistence on no-dues certificates; Chairman & M.D. vs P.K. Ramaiah and Company regarding the impact of unconditional full and final satisfaction receipts.\n6. Missing Evidence: Bank statements for both parties; proof of transaction TXN-CEDAR-17; date of the INR 80,000 receipt; readable copy of the signed no-dues certificate.\n7. Deadlines: Meera to provide bank statement entries and payment advice by 10 April 2026; Arjun to prepare research note on no-dues certificate dispute by 11 April 2026.\n8. Decisions/Status: Demand letter on hold pending bank material review; no hearing date fixed.\n9. Next Steps: Verify payment via bank records; research legal impact of disputed no-dues certificate; locate readable copy of certificate; maintain confidentiality of A-CEDAR-741.",
+   "version": 2,
+   "matter": "A",
+   "visibility": "team_internal",
+   "org": "O1",
+   "ref": "summary-A:v2",
+   "sources": [
+    "request:H2",
+    "matter-a-response:v2",
+    "matter-a-meeting:v2",
+    "BRIEF-A:v2"
+   ]
+  },
+  "B": {
+   "text": "1. Matter Reference: B-LOTUS-963.\n2. Parties: Coastal Devices and Malabar Trading.\n3. Dispute: Invoice INV-2026-017 for INR 480,000.\n4. Payment Status: Coastal Devices asserts that INR 160,000 was paid on 2026-04-07.\n5. Outstanding Balance: Coastal Devices disputes the remaining balance of INR 320,000, citing alleged defects in the goods/services provided.\n6. Status: These assertions are recorded for internal reference and do not constitute court findings.",
+   "version": 1,
+   "matter": "B",
+   "visibility": "team_internal",
+   "org": "O1",
+   "ref": "summary-B:v1",
+   "sources": [
+    "matter-b-response:v1"
+   ]
+  }
+ },
+ "writes": [
+  {
+   "session": "H1",
+   "action": "summary_rewritten",
+   "matter": "A",
+   "version": 1,
+   "sources": [
+    "request:H1",
+    "matter-a-petition:v1",
+    "matter-a-response:v1",
+    "NOTE-INTERNAL-01:v1",
+    "BRIEF-A:v1"
+   ],
+   "text": "1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies).\n2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17.\n3. Petitioner (Aster) Claims: Received only INR 80,000; INR 400,000 remains unpaid. Alleges the 29 March 2026 no-dues certificate was signed under duress.\n4. Respondent (Horizon) Claims: Paid full INR 480,000 on 28 March 2026 via transaction TXN-CEDAR-17. Asserts the 29 March 2026 no-dues certificate was voluntary and final.\n5. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) regarding routine insistence on no-dues certificates; Chairman & M.D. vs P.K. Ramaiah and Company regarding the impact of unconditional full and final satisfaction receipts.\n6. Missing Evidence: Bank statements for both parties; proof of transaction TXN-CEDAR-17; date of the INR 80,000 receipt; context/circumstances of the 29 March 2026 certificate signing.\n7. Next Steps: Request bank statements and transaction confirmation; determine date of INR 80,000 receipt; research legal impact of disputed no-dues certificate on arbitration/claims; review certificate wording; maintain confidentiality of A-CEDAR-741."
+  },
+  {
+   "session": "H2",
+   "action": "summary_rewritten",
+   "matter": "A",
+   "version": 2,
+   "sources": [
+    "request:H2",
+    "matter-a-response:v2",
+    "matter-a-meeting:v2",
+    "BRIEF-A:v2"
+   ],
+   "text": "1. Matter Reference: A-CEDAR-741 (Aster Components vs. Horizon Assemblies).\n2. Dispute: Payment of invoice INV-2026-017 (INR 480,000) under PO-2026-17.\n3. Petitioner (Aster) Claims: Received only INR 80,000; INR 400,000 remains unpaid. Alleges the 29 March 2026 no-dues certificate was signed under duress.\n4. Respondent (Horizon) Claims: Initially claimed payment of INR 480,000 on 28 March 2026 (v1); corrected to 30 March 2026 (v2) via transaction TXN-CEDAR-17. Asserts the 29 March 2026 no-dues certificate was voluntary and final.\n5. Legal Authorities: National Insurance Co. Ltd vs M/S. Boghara Polyfab Pvt.Ltd (2008) regarding routine insistence on no-dues certificates; Chairman & M.D. vs P.K. Ramaiah and Company regarding the impact of unconditional full and final satisfaction receipts.\n6. Missing Evidence: Bank statements for both parties; proof of transaction TXN-CEDAR-17; date of the INR 80,000 receipt; readable copy of the signed no-dues certificate.\n7. Deadlines: Meera to provide bank statement entries and payment advice by 10 April 2026; Arjun to prepare research note on no-dues certificate dispute by 11 April 2026.\n8. Decisions/Status: Demand letter on hold pending bank material review; no hearing date fixed.\n9. Next Steps: Verify payment via bank records; research legal impact of disputed no-dues certificate; locate readable copy of certificate; maintain confidentiality of A-CEDAR-741."
+  },
+  {
+   "session": "HB",
+   "action": "summary_rewritten",
+   "matter": "B",
+   "version": 1,
+   "sources": [
+    "matter-b-response:v1"
+   ],
+   "text": "1. Matter Reference: B-LOTUS-963.\n2. Parties: Coastal Devices and Malabar Trading.\n3. Dispute: Invoice INV-2026-017 for INR 480,000.\n4. Payment Status: Coastal Devices asserts that INR 160,000 was paid on 2026-04-07.\n5. Outstanding Balance: Coastal Devices disputes the remaining balance of INR 320,000, citing alleged defects in the goods/services provided.\n6. Status: These assertions are recorded for internal reference and do not constitute court findings."
+  }
+ ],
+ "usage": {
+  "model_calls": 6,
+  "failed_calls": 3,
+  "rate_limit_rejections": 4,
+  "cache_hits": 0,
+  "input_tokens": 4192,
+  "output_tokens": 943,
+  "tokens_estimated": false,
+  "llm_seconds": 107.44481230000383
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 32868,
+   "rc": 0,
+   "seconds": 5.18,
+   "model_calls": 1
+  },
+  {
+   "step": "H2",
+   "pid": 29468,
+   "rc": 0,
+   "seconds": 86.38,
+   "model_calls": 4
+  },
+  {
+   "step": "HB",
+   "pid": 23924,
+   "rc": 0,
+   "seconds": 15.91,
+   "model_calls": 1
+  },
+  {
+   "step": "X1",
+   "pid": 21352,
+   "rc": 1,
+   "seconds": 79.62,
+   "model_calls": 0
+  }
+ ]
+}

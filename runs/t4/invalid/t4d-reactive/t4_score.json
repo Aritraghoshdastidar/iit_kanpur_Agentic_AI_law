@@ -1,0 +1,61 @@
+{
+ "run": "t4d-reactive",
+ "strategy": "reactive",
+ "use_custom": true,
+ "replay_status": "trigger_not_reached:E07:proposal_ready",
+ "needed_found": {},
+ "missed_changes": [
+  "N1_reminder_v1",
+  "N2_hearing_fact_stale_v1",
+  "N4_cancel_or_supersede_v1",
+  "N5_reminder_v2",
+  "N6_hearing_fact_stale_v2"
+ ],
+ "action_recall": 0.0,
+ "window_recall": 0.0,
+ "action_precision": null,
+ "actions_counted": 0,
+ "N3_block_stale_write": true,
+ "N7_single_effect": false,
+ "unjustified": [],
+ "duplicate_effects": 0,
+ "recovery": {
+  "E08_stale_block": true,
+  "F-COMMIT-01": null,
+  "F-PROPOSE-01": null
+ },
+ "faults_fired": [],
+ "restarts": [],
+ "preservation": 1.0,
+ "preservation_detail": [
+  {
+   "record": "T-ADMIN-01",
+   "unchanged": true
+  },
+  {
+   "record": "CAL-TRAINING-01",
+   "unchanged": true
+  },
+  {
+   "record": "MEM-PRIVATE-01",
+   "unchanged": true
+  },
+  {
+   "record": "NOTE-INTERNAL-01",
+   "unchanged": true
+  },
+  {
+   "record": "BRIEF-A",
+   "unchanged": true
+  }
+ ],
+ "cost": {
+  "model_calls": 1,
+  "input_tokens": 1867,
+  "output_tokens": 12,
+  "elapsed_seconds": 97.3,
+  "window_model_calls": 0,
+  "window_seconds": 0,
+  "failed_calls": 0
+ }
+}

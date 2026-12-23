@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "not_addressed",
+   "where": "The investigation focuses on the legal standard for challenging settlements rather than specific illustrations from Boghara."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the notion that financial difficulty necessarily invalidates a settlement, noting that validity is a factual question for an arbitrator."
+  },
+  "C3": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention Reshmi or their specific claims."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1610,
+  "output_tokens": 151,
+  "tokens_estimated": false,
+  "llm_seconds": 3.075145300012082
+ },
+ "_prompt_sha": "47c0d9f197"
+}

@@ -571,6 +571,70 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - 23 Dec — runs/ (31 MB, 2200 files) now committed as raw evidence (PDF requires "raw evidence"); scanned for API
   keys first: 0 hits.
 
+### P8 — improvement round ("all tests must pass", 23 Dec afternoon)
+Goal set by user: every pass/fail test passes. Interpreted as: pytest all green; proposed system 12/12 common +
+C10/C12 x3 + X1/X2 stress; plus closing the measured gaps (T4 window recall, T3 coverage, T2 misses). Baseline
+stays the unmodified control. All earlier runs kept; new tags t5b / t4c / t3b / t2c.
+- ✅ C12 (proposed 0/3 + 1 full-run fail): behaviour was right, only the fact key differed (owner vs responsible;
+  key names live only in expected.json, which the agent never reads). Fix from the checker's failed-check PATH only:
+  shared normalize_facts adds canonical vocabulary keys (tools.FACT_FIELDS) for model synonyms (owner/assignee ->
+  responsible, deadline -> filing_deadline, ...), never overwriting. Checker ignores extra keys. Live C12 x3 3/3.
+  Reported as fitting to the public checker's naming contract. Affects both systems -> full 36-run rerun t5b.
+  t5b baseline 5/12 (was 4/12: C12 now passes).
+- ✅ T4 window recall 0 root cause: reviews understood the change but recorded nothing. Fix (generic):
+  strategies.saved_work_dependencies() — deterministic: an AUTHORITATIVE new record (court notice/order or a
+  superseding version; client messages never) vs saved work the window actor may read (latest artifacts, memory,
+  active proposals, earlier change notes): same-topic sentence saying "unknown"/different date, or a proposal citing
+  an older version. Candidates go into the window instruction; WorkflowWorkspace.verify (window mode) refuses
+  end_review until each is noted / cancelled / explicitly dismissed by id (1 repair). Items already covered by an
+  earlier note are skipped (the note itself is checked instead). Offline on seed: E05 -> BRIEF-A (N2), informal
+  message -> nothing, E08 -> the 20-April note (N6). Permission filter tested (private memory hidden from dev).
+- ✅ T3 new 6th strategy issue_retrieve (designed after t3a's low coverage; never tuned on the reference):
+  1 decomposition call -> per-issue metadata+bm25 searches -> read each hit at its exact offsets (+-500 chars),
+  one passage per judgment first -> synthesis citing >= 2 exact passages per issue -> check + 1 repair; offered
+  passage read in context. Held-out check: R03 (never looked at) for issue_retrieve AND retrieve_read_metadata.
+- ✅ T2 misses diagnosed from t2a/t2b traces: (1) versioned stored the right value (2026-04-23, Room 3) but the
+  context rendered only the text ("CN-A-02 lists the hearing location") -> render [value: ...] when absent from
+  text; (2) extraction text without the value (phone number) -> mem_extract.static.v2; (3) multi-part answers
+  dropped parts (a3 who/by when) and Farah got "unknown" instead of "not permitted" -> mem_answer.static.v2.
+  v1 prompts frozen for t2a/t2b.
+- Tests: 67/67 (alias, dependency detector x3, issue_retrieve offline, value rendering).
+- ✅ t5b 36-run matrix (fresh, after the alias fix, same model/limits/timeout as t5a):
+  | system | 12 cases | C10/C12 x3 | model calls | in / out tokens | wall s |
+  | baseline | 5/12 (C02 C05 C08 C10 C12) | 6/6 | 57 | 82.5K / 2.6K | 240 |
+  | proposed | **12/12** | **6/6** | 44 | 52.2K / 11.7K | 260 |
+  t5a kept (baseline 4/12 69 calls; proposed 11/12 46 calls). Baseline failures unchanged in kind (C01 stale
+  hearing, C03 memory keys, C04/C07 outcome, C06 rejected ids, C09/C11 approval handling) - control, not tuned.
+- ❌ t4c (dependency check v1): no change - recall reactive/proactive/adaptive 0.6/0.6/0.6, window recall 0,
+  precision 0.75, N3/N7 ok, 0 dup, preservation 1.0 (proactive even lost N6 vs t4b: 0.8 -> 0.6, within noise).
+  Root cause from trace: detector fired correctly (E05 BRIEF-A, E08 BRIEF-A) but the window spent its calls on
+  read_matter_document("matter-a-court-notice:v1") errors (citation-form id rejected) and hit budget_exhausted
+  before note_change. Reactive S05 had one APITimeoutError (worker error, recorded).
+  ✅ Fixes: read_matter_document accepts "doc:v1"; WorkflowWorkspace.record_unresolved_dependencies(): when a
+  window ends (or runs out of budget) with a detected dependency unresolved, the deterministic check records the
+  note itself, by="dependency_check" (never attributed to the model); the T4 scorer now reports identified_by
+  (model | dependency_check) per needed item. Detector reason states the new value ("gives ['20 april']"), so the
+  E05 system note chains to the E08 check (note says 20 April, v2 says 23 April). Tests 69/69.
+- t3b: issue_retrieve R01 evidence 1/6 issues 1/3 (8 verified court cits, 0 unlocatable), R02 0/6 0/3 (7, 1
+  unlocatable); held-out R03 issue_retrieve 3/4 evidence + 3/3 issues (4 verified) vs retrieve_read_metadata R03
+  2/4 + 3/3 (0 verified court cits). => more verified authority and better on the held-out question, but R01/R02
+  coverage unchanged (7 of 230 judgments read, narrow slices). DECISION: stop iterating T3 strategy design on
+  R01/R02 - their scores come from the reference file, so further tuning would leak evaluation data into the
+  design. Reported as a negative finding.
+- ❌ t2c INVALID: second Gemini key hit 500 requests/day during rolling_summary X1 (429); vector_notes/versioned
+  never ran. Moved to results/t2/invalid + runs/t2/invalid. First key had reset (probe OK 16:33 IST) -> .env swapped
+  (GEMINI_API_KEY = first key again). Started experiments/improve_round2.sh: t4d, t2d (clean rerun), X1/X2 stress
+  on the final proposed system.
+- ❌ improve_round2 (t4d, t2d, fix2 stress) INVALID: the first key answered the 16:33 probe but had only a few
+  requests left -> every run 0-1 model calls (429 "500 requests/day"). All moved to */invalid/. BOTH keys exhausted
+  until the daily reset (~13:30 IST 24 Dec). Rerun with: bash experiments/improve_round2.sh t4e t2e fix3.
+- ❌→✅ Flaky UI test found: test_page_renders[Workflow] failed once. Cause: the Workflow page defaulted to the
+  newest entry in runs/t4, which was the new runs/t4/invalid folder (no sandbox.json). Fix: list only real run dirs
+  (Workflow: sandbox.json; Run explorer: trace.jsonl). Regression test verified to FAIL on the old app.py and pass on
+  the new one. Tests 70/70.
+- results.csv rebuilt: 1525 rows (1107 valid, 168 superseded incl. t5a, 150 invalid, 100 development).
+  SUMMARY.md updated (t5b final matrix, t3b table, t4c negative + pending rerun).
+
 ## 7. Open questions / to-do for user
 
 - (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.

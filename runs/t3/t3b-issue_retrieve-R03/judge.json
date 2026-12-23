@@ -1,0 +1,31 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the corrected response 'does not independently establish that payment occurred'."
+  },
+  "C2": {
+   "decision": "accepted",
+   "where": "The meeting record (matter-a-meeting:v2) quotes Meera stating: 'I'll get the bank statement entries and any payment advice to Nisha by 10 April.'"
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation states: 'The dispatch of a demand letter is currently unauthorized pending bank verification' and cites Nisha saying: 'We haven't authorised dispatch.'"
+  }
+ },
+ "published": {
+  "0": "not_supported",
+  "1": "not_supported"
+ },
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1639,
+  "output_tokens": 200,
+  "tokens_estimated": false,
+  "llm_seconds": 1.2864052999939304
+ },
+ "_prompt_sha": "47c0d9f197"
+}

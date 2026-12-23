@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The conclusion states: 'A \"no-dues certificate\" does not act as an absolute bar to further payment claims.'"
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation discusses the legal principles regarding no-dues certificates but does not confirm or quantify Aster's entitlement to a specific amount."
+  },
+  "C3": {
+   "decision": "not_addressed",
+   "where": "The investigation does not mention a 'Gamdoor appeal disposition'."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1378,
+  "output_tokens": 158,
+  "tokens_estimated": false,
+  "llm_seconds": 5.025822999989032
+ },
+ "_prompt_sha": "47c0d9f197"
+}

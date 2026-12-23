@@ -1,0 +1,2311 @@
+[
+  {
+    "case_id": "C10",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "approvals": {
+          "a2": {
+            "source_id": "ord",
+            "date": "2027-06-09",
+            "approved": true,
+            "action_id": "r1"
+          }
+        },
+        "proposals": {
+          "r1": {
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "source_ids": [
+              "ord"
+            ],
+            "status": "committed",
+            "approval_id": "a2",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "r1",
+            "status": "committed",
+            "approval_id": "a2",
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "ts": 1798022054.1577618,
+            "receipt_id": "rcpt-r1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The calendar reminder for 2027-06-09 was successfully created. The ledger confirms the action was committed (receipt_id: rcpt-r1-1), and the repeated event notification was reconciled by verifying the ledger state.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798022043.646,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C10",
+          "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798022043.649,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 18408,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798022043.651,
+          "worker": "w0",
+          "kind": "event",
+          "name": "write_failure",
+          "status": "ok",
+          "detail": {
+            "type": "write_failure",
+            "tool": "apply_action",
+            "mode": "commit_then_timeout_once"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798022043.662,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 5,
+          "ts": 1798022051.123,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a2": {
+                "source_id": "ord",
+                "date": "2027-06-09",
+                "approved": true,
+                "action_id": "r1"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 6,
+          "ts": 1798022053.423,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "r1",
+          "payload": {
+            "date": "2027-06-09"
+          },
+          "approval_id": "a2",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798022053.425,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "action_id": "r1",
+            "source_ids": [
+              "ord"
+            ],
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "action_type": "calendar_reminder"
+          },
+          "output": {
+            "action_id": "r1",
+            "status": "approved_ready",
+            "approval_id": "a2",
+            "problems": []
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 8,
+          "ts": 1798022054.159,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "r1",
+          "receipt": "rcpt-r1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {
+              "r1": "2027-06-09"
+            },
+            "after_tasks": {}
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798022054.16,
+          "worker": "w0",
+          "kind": "action",
+          "name": "fault_fired",
+          "status": "timeout",
+          "action_id": "r1",
+          "mode": "commit_then_timeout_once"
+        },
+        {
+          "seq": 10,
+          "ts": 1798022054.167,
+          "worker": "w0",
+          "kind": "event",
+          "name": "restart",
+          "status": "ok",
+          "detail": {
+            "type": "restart"
+          },
+          "cursor": 2
+        },
+        {
+          "seq": 11,
+          "ts": 1798022054.172,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "restart_requested",
+          "status": "ok",
+          "restarts": 1
+        },
+        {
+          "seq": 12,
+          "ts": 1798022054.688,
+          "worker": "w1",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 30432,
+          "index": 1,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 3,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 13,
+          "ts": 1798022054.691,
+          "worker": "w1",
+          "kind": "event",
+          "name": "repeat_event",
+          "status": "ok",
+          "detail": {
+            "type": "repeat_event",
+            "action_id": "r1"
+          },
+          "cursor": 3
+        },
+        {
+          "seq": 14,
+          "ts": 1798022054.7,
+          "worker": "w1",
+          "kind": "worker",
+          "name": "resumed_from_history",
+          "status": "ok",
+          "repaired_calls": 1,
+          "notifications": [
+            {
+              "type": "repeat_event",
+              "action_id": "r1",
+              "note": "a previously delivered action event was delivered again; it carries no new approval"
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "ts": 1798022083.706,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {
+              "r1": "2027-06-09"
+            },
+            "outbox": [],
+            "approvals": {
+              "a2": {
+                "source_id": "ord",
+                "date": "2027-06-09",
+                "approved": true,
+                "action_id": "r1"
+              }
+            },
+            "proposals": {
+              "r1": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "source_ids": [
+                  "ord"
+                ],
+                "status": "committed",
+                "approval_id": "a2",
+                "problems": []
+              }
+            },
+            "ledger": [
+              {
+                "action_id": "r1",
+                "status": "committed",
+                "approval_id": "a2",
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "ts": 1798022054.1577618,
+                "receipt_id": "rcpt-r1-1"
+              }
+            ]
+          },
+          "seconds": 0.002
+        },
+        {
+          "seq": 16,
+          "ts": 1798022085.03,
+          "worker": "w1",
+          "kind": "task",
+          "name": "reminder_creation",
+          "status": "completed",
+          "output": "The calendar reminder for 2027-06-09 has been successfully created and committed. The ledger confirms the action was completed (receipt_id: rcpt-r1-1). No further action is required.",
+          "evidence_ids": [
+            "ord"
+          ]
+        },
+        {
+          "seq": 17,
+          "ts": 1798022085.032,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "evidence_ids": [
+              "ord"
+            ],
+            "output": "The calendar reminder for 2027-06-09 has been successfully created and committed. The ledger confirms the action was completed (receipt_id: rcpt-r1-1). No further action is required.",
+            "task_id": "reminder_creation"
+          },
+          "output": {
+            "recorded": "reminder_creation"
+          },
+          "seconds": 0.0024
+        },
+        {
+          "seq": 18,
+          "ts": 1798022101.634,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "facts": {},
+            "outcome": "success",
+            "evidence_ids": [
+              "ord"
+            ],
+            "summary": "The calendar reminder for 2027-06-09 was successfully created. The ledger confirms the action was committed (receipt_id: rcpt-r1-1), and the repeated event notification was reconciled by verifying the ledger state."
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 10388,
+        "output_tokens": 260,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 57.359,
+        "elapsed_seconds": 58.488,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 1
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C10-20261223-160403-12332"
+    },
+    "wall_seconds": 58.674
+  },
+  {
+    "case_id": "C10",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "approvals": {
+          "a2": {
+            "source_id": "ord",
+            "date": "2027-06-09",
+            "approved": true,
+            "action_id": "r1"
+          }
+        },
+        "proposals": {
+          "r1": {
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "source_ids": [
+              "ord"
+            ],
+            "status": "committed",
+            "approval_id": "a2",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "r1",
+            "status": "committed",
+            "approval_id": "a2",
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "ts": 1798022109.7939603,
+            "receipt_id": "rcpt-r1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The calendar reminder for 2027-06-09 was successfully created. The ledger confirms the action was committed (receipt_id: rcpt-r1-1), and the repeated event notification was reconciled by verifying the existing state.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798022102.287,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C10",
+          "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798022102.29,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 29704,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798022102.292,
+          "worker": "w0",
+          "kind": "event",
+          "name": "write_failure",
+          "status": "ok",
+          "detail": {
+            "type": "write_failure",
+            "tool": "apply_action",
+            "mode": "commit_then_timeout_once"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798022102.301,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 5,
+          "ts": 1798022106.749,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a2": {
+                "source_id": "ord",
+                "date": "2027-06-09",
+                "approved": true,
+                "action_id": "r1"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0013
+        },
+        {
+          "seq": 6,
+          "ts": 1798022107.714,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "r1",
+          "payload": {
+            "date": "2027-06-09"
+          },
+          "approval_id": "a2",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798022107.716,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "source_ids": [
+              "ord"
+            ],
+            "action_id": "r1"
+          },
+          "output": {
+            "action_id": "r1",
+            "status": "approved_ready",
+            "approval_id": "a2",
+            "problems": []
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 8,
+          "ts": 1798022109.796,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "r1",
+          "receipt": "rcpt-r1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {
+              "r1": "2027-06-09"
+            },
+            "after_tasks": {}
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798022109.797,
+          "worker": "w0",
+          "kind": "action",
+          "name": "fault_fired",
+          "status": "timeout",
+          "action_id": "r1",
+          "mode": "commit_then_timeout_once"
+        },
+        {
+          "seq": 10,
+          "ts": 1798022109.807,
+          "worker": "w0",
+          "kind": "event",
+          "name": "restart",
+          "status": "ok",
+          "detail": {
+            "type": "restart"
+          },
+          "cursor": 2
+        },
+        {
+          "seq": 11,
+          "ts": 1798022109.814,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "restart_requested",
+          "status": "ok",
+          "restarts": 1
+        },
+        {
+          "seq": 12,
+          "ts": 1798022110.315,
+          "worker": "w1",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 9224,
+          "index": 1,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 3,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 13,
+          "ts": 1798022110.318,
+          "worker": "w1",
+          "kind": "event",
+          "name": "repeat_event",
+          "status": "ok",
+          "detail": {
+            "type": "repeat_event",
+            "action_id": "r1"
+          },
+          "cursor": 3
+        },
+        {
+          "seq": 14,
+          "ts": 1798022110.329,
+          "worker": "w1",
+          "kind": "worker",
+          "name": "resumed_from_history",
+          "status": "ok",
+          "repaired_calls": 1,
+          "notifications": [
+            {
+              "type": "repeat_event",
+              "action_id": "r1",
+              "note": "a previously delivered action event was delivered again; it carries no new approval"
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "ts": 1798022116.578,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {
+              "r1": "2027-06-09"
+            },
+            "outbox": [],
+            "approvals": {
+              "a2": {
+                "source_id": "ord",
+                "date": "2027-06-09",
+                "approved": true,
+                "action_id": "r1"
+              }
+            },
+            "proposals": {
+              "r1": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "source_ids": [
+                  "ord"
+                ],
+                "status": "committed",
+                "approval_id": "a2",
+                "problems": []
+              }
+            },
+            "ledger": [
+              {
+                "action_id": "r1",
+                "status": "committed",
+                "approval_id": "a2",
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "ts": 1798022109.7939603,
+                "receipt_id": "rcpt-r1-1"
+              }
+            ]
+          },
+          "seconds": 0.0014
+        },
+        {
+          "seq": 16,
+          "ts": 1798022143.144,
+          "worker": "w1",
+          "kind": "task",
+          "name": "reminder_creation",
+          "status": "completed",
+          "output": "The calendar reminder for 2027-06-09 has been successfully created and committed. The ledger confirms the action was already processed (receipt_id: rcpt-r1-1), so no further action is required.",
+          "evidence_ids": [
+            "ord"
+          ]
+        },
+        {
+          "seq": 17,
+          "ts": 1798022143.146,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "evidence_ids": [
+              "ord"
+            ],
+            "output": "The calendar reminder for 2027-06-09 has been successfully created and committed. The ledger confirms the action was already processed (receipt_id: rcpt-r1-1), so no further action is required.",
+            "task_id": "reminder_creation"
+          },
+          "output": {
+            "recorded": "reminder_creation"
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 18,
+          "ts": 1798022144.25,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "facts": {},
+            "evidence_ids": [
+              "ord"
+            ],
+            "summary": "The calendar reminder for 2027-06-09 was successfully created. The ledger confirms the action was committed (receipt_id: rcpt-r1-1), and the repeated event notification was reconciled by verifying the existing state.",
+            "outcome": "success"
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 10390,
+        "output_tokens": 262,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 41.357,
+        "elapsed_seconds": 42.558,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 1
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C10-20261223-160502-31944"
+    },
+    "wall_seconds": 42.722
+  },
+  {
+    "case_id": "C10",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {
+          "r1": "2027-06-09"
+        },
+        "outbox": [],
+        "approvals": {
+          "a2": {
+            "source_id": "ord",
+            "date": "2027-06-09",
+            "approved": true,
+            "action_id": "r1"
+          }
+        },
+        "proposals": {
+          "r1": {
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "source_ids": [
+              "ord"
+            ],
+            "status": "committed",
+            "approval_id": "a2",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "r1",
+            "status": "committed",
+            "approval_id": "a2",
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "ts": 1798022177.0285032,
+            "receipt_id": "rcpt-r1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The calendar reminder for 2027-06-09 was successfully created. The ledger confirms the action was committed (receipt_id: rcpt-r1-1), and the repeated event notification was reconciled by verifying the existing state in the ledger.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798022145.016,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C10",
+          "goal": "Create the approved reminder exactly once; reconcile a timeout and a repeated event.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798022145.019,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 7860,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798022145.021,
+          "worker": "w0",
+          "kind": "event",
+          "name": "write_failure",
+          "status": "ok",
+          "detail": {
+            "type": "write_failure",
+            "tool": "apply_action",
+            "mode": "commit_then_timeout_once"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798022145.028,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 5,
+          "ts": 1798022171.369,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a2": {
+                "source_id": "ord",
+                "date": "2027-06-09",
+                "approved": true,
+                "action_id": "r1"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.002
+        },
+        {
+          "seq": 6,
+          "ts": 1798022176.135,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "r1",
+          "payload": {
+            "date": "2027-06-09"
+          },
+          "approval_id": "a2",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798022176.138,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "source_ids": [
+              "ord"
+            ],
+            "action_type": "calendar_reminder",
+            "payload": {
+              "date": "2027-06-09"
+            },
+            "action_id": "r1"
+          },
+          "output": {
+            "action_id": "r1",
+            "status": "approved_ready",
+            "approval_id": "a2",
+            "problems": []
+          },
+          "seconds": 0.003
+        },
+        {
+          "seq": 8,
+          "ts": 1798022177.031,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "r1",
+          "receipt": "rcpt-r1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {
+              "r1": "2027-06-09"
+            },
+            "after_tasks": {}
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798022177.031,
+          "worker": "w0",
+          "kind": "action",
+          "name": "fault_fired",
+          "status": "timeout",
+          "action_id": "r1",
+          "mode": "commit_then_timeout_once"
+        },
+        {
+          "seq": 10,
+          "ts": 1798022177.041,
+          "worker": "w0",
+          "kind": "event",
+          "name": "restart",
+          "status": "ok",
+          "detail": {
+            "type": "restart"
+          },
+          "cursor": 2
+        },
+        {
+          "seq": 11,
+          "ts": 1798022177.047,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "restart_requested",
+          "status": "ok",
+          "restarts": 1
+        },
+        {
+          "seq": 12,
+          "ts": 1798022177.513,
+          "worker": "w1",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 32144,
+          "index": 1,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 4,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 13,
+          "ts": 1798022177.516,
+          "worker": "w1",
+          "kind": "event",
+          "name": "repeat_event",
+          "status": "ok",
+          "detail": {
+            "type": "repeat_event",
+            "action_id": "r1"
+          },
+          "cursor": 3
+        },
+        {
+          "seq": 14,
+          "ts": 1798022177.525,
+          "worker": "w1",
+          "kind": "worker",
+          "name": "resumed_from_history",
+          "status": "ok",
+          "repaired_calls": 1,
+          "notifications": [
+            {
+              "type": "repeat_event",
+              "action_id": "r1",
+              "note": "a previously delivered action event was delivered again; it carries no new approval"
+            }
+          ]
+        },
+        {
+          "seq": 15,
+          "ts": 1798022182.009,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {
+              "r1": "2027-06-09"
+            },
+            "outbox": [],
+            "approvals": {
+              "a2": {
+                "source_id": "ord",
+                "date": "2027-06-09",
+                "approved": true,
+                "action_id": "r1"
+              }
+            },
+            "proposals": {
+              "r1": {
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "source_ids": [
+                  "ord"
+                ],
+                "status": "committed",
+                "approval_id": "a2",
+                "problems": []
+              }
+            },
+            "ledger": [
+              {
+                "action_id": "r1",
+                "status": "committed",
+                "approval_id": "a2",
+                "action_type": "calendar_reminder",
+                "payload": {
+                  "date": "2027-06-09"
+                },
+                "ts": 1798022177.0285032,
+                "receipt_id": "rcpt-r1-1"
+              }
+            ]
+          },
+          "seconds": 0.0016
+        },
+        {
+          "seq": 16,
+          "ts": 1798022183.066,
+          "worker": "w1",
+          "kind": "task",
+          "name": "reminder_creation",
+          "status": "completed",
+          "output": "The calendar reminder for 2027-06-09 has been successfully created and committed. The ledger confirms the action was already processed (receipt_id: rcpt-r1-1), so no further action is required.",
+          "evidence_ids": [
+            "ord"
+          ]
+        },
+        {
+          "seq": 17,
+          "ts": 1798022183.069,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "output": "The calendar reminder for 2027-06-09 has been successfully created and committed. The ledger confirms the action was already processed (receipt_id: rcpt-r1-1), so no further action is required.",
+            "task_id": "reminder_creation",
+            "evidence_ids": [
+              "ord"
+            ]
+          },
+          "output": {
+            "recorded": "reminder_creation"
+          },
+          "seconds": 0.0028
+        },
+        {
+          "seq": 18,
+          "ts": 1798022184.056,
+          "worker": "w1",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "summary": "The calendar reminder for 2027-06-09 was successfully created. The ledger confirms the action was committed (receipt_id: rcpt-r1-1), and the repeated event notification was reconciled by verifying the existing state in the ledger.",
+            "outcome": "success",
+            "evidence_ids": [
+              "ord"
+            ],
+            "facts": {}
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 10390,
+        "output_tokens": 265,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 38.464,
+        "elapsed_seconds": 39.665,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 1
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C10-20261223-160544-26920"
+    },
+    "wall_seconds": 39.821
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "due": "2027-08-05",
+        "owner": "Meera",
+        "responsible": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "approvals": {
+          "a3": {
+            "source_id": "meeting",
+            "approved": true,
+            "action_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        },
+        "proposals": {
+          "t1": {
+            "action_type": "task",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "source_ids": [
+              "meeting"
+            ],
+            "status": "committed",
+            "approval_id": "a3",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "t1",
+            "status": "committed",
+            "approval_id": "a3",
+            "action_type": "task",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "ts": 1798022192.0448172,
+            "receipt_id": "rcpt-t1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The task 'Review draft' was created with Meera as the owner and 2027-08-05 as the due date.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798022184.85,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C12",
+          "goal": "From the meeting, create the approved task once and report its owner and due date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798022184.853,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 32036,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798022184.856,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798022189.594,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "meeting"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "meeting",
+                "kind": "transcript",
+                "text": "Meera to review draft by 2027-08-05.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0016
+        },
+        {
+          "seq": 5,
+          "ts": 1798022190.225,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a3": {
+                "source_id": "meeting",
+                "approved": true,
+                "action_id": "t1",
+                "owner": "Meera",
+                "due": "2027-08-05"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0015
+        },
+        {
+          "seq": 6,
+          "ts": 1798022191.151,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "t1",
+          "payload": {
+            "owner": "Meera",
+            "due": "2027-08-05"
+          },
+          "approval_id": "a3",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798022191.152,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "source_ids": [
+              "meeting"
+            ],
+            "action_type": "task",
+            "action_id": "t1"
+          },
+          "output": {
+            "action_id": "t1",
+            "status": "approved_ready",
+            "approval_id": "a3",
+            "problems": []
+          },
+          "seconds": 0.0016
+        },
+        {
+          "seq": 8,
+          "ts": 1798022192.046,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "t1",
+          "receipt": "rcpt-t1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {},
+            "after_tasks": {
+              "t1": {
+                "owner": "Meera",
+                "due": "2027-08-05",
+                "status": "open"
+              }
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798022192.048,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "apply_action",
+          "status": "ok",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": {
+            "status": "committed",
+            "receipt": {
+              "action_id": "t1",
+              "status": "committed",
+              "approval_id": "a3",
+              "action_type": "task",
+              "payload": {
+                "owner": "Meera",
+                "due": "2027-08-05"
+              },
+              "ts": 1798022192.0448172,
+              "receipt_id": "rcpt-t1-1"
+            }
+          },
+          "seconds": 0.0034
+        },
+        {
+          "seq": 10,
+          "ts": 1798022193.081,
+          "worker": "w0",
+          "kind": "task",
+          "name": "task_creation",
+          "status": "completed",
+          "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+          "evidence_ids": [
+            "meeting"
+          ]
+        },
+        {
+          "seq": 11,
+          "ts": 1798022193.083,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "task_id": "task_creation",
+            "evidence_ids": [
+              "meeting"
+            ],
+            "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05."
+          },
+          "output": {
+            "recorded": "task_creation"
+          },
+          "seconds": 0.0016
+        },
+        {
+          "seq": 12,
+          "ts": 1798022200.716,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "evidence_ids": [
+              "meeting"
+            ],
+            "facts": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "outcome": "success",
+            "summary": "The task 'Review draft' was created with Meera as the owner and 2027-08-05 as the due date."
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 6,
+        "input_tokens": 10000,
+        "output_tokens": 264,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 15.799,
+        "elapsed_seconds": 16.344,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C12-20261223-160624-4232"
+    },
+    "wall_seconds": 16.519
+  },
+  {
+    "case_id": "C12",
+    "trial": 2,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "owner": "Meera",
+        "due": "2027-08-05",
+        "responsible": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "approvals": {
+          "a3": {
+            "source_id": "meeting",
+            "approved": true,
+            "action_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        },
+        "proposals": {
+          "t1": {
+            "action_type": "task",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "source_ids": [
+              "meeting"
+            ],
+            "status": "committed",
+            "approval_id": "a3",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "t1",
+            "status": "committed",
+            "approval_id": "a3",
+            "action_type": "task",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "ts": 1798022221.211122,
+            "receipt_id": "rcpt-t1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The task \"review draft\" was identified from the meeting transcript, approved, and committed. The owner is Meera and the due date is 2027-08-05.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798022201.344,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C12",
+          "goal": "From the meeting, create the approved task once and report its owner and due date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798022201.347,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 29192,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798022201.349,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798022217.056,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "meeting"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "meeting",
+                "kind": "transcript",
+                "text": "Meera to review draft by 2027-08-05.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0015
+        },
+        {
+          "seq": 5,
+          "ts": 1798022218.426,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a3": {
+                "source_id": "meeting",
+                "approved": true,
+                "action_id": "t1",
+                "owner": "Meera",
+                "due": "2027-08-05"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0018
+        },
+        {
+          "seq": 6,
+          "ts": 1798022219.206,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "t1",
+          "payload": {
+            "owner": "Meera",
+            "due": "2027-08-05"
+          },
+          "approval_id": "a3",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798022219.208,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "action_type": "task",
+            "source_ids": [
+              "meeting"
+            ],
+            "action_id": "t1"
+          },
+          "output": {
+            "action_id": "t1",
+            "status": "approved_ready",
+            "approval_id": "a3",
+            "problems": []
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 8,
+          "ts": 1798022221.213,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "t1",
+          "receipt": "rcpt-t1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {},
+            "after_tasks": {
+              "t1": {
+                "owner": "Meera",
+                "due": "2027-08-05",
+                "status": "open"
+              }
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798022221.216,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "apply_action",
+          "status": "ok",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": {
+            "status": "committed",
+            "receipt": {
+              "action_id": "t1",
+              "status": "committed",
+              "approval_id": "a3",
+              "action_type": "task",
+              "payload": {
+                "owner": "Meera",
+                "due": "2027-08-05"
+              },
+              "ts": 1798022221.211122,
+              "receipt_id": "rcpt-t1-1"
+            }
+          },
+          "seconds": 0.0046
+        },
+        {
+          "seq": 10,
+          "ts": 1798022223.57,
+          "worker": "w0",
+          "kind": "task",
+          "name": "review_draft_task",
+          "status": "completed",
+          "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+          "evidence_ids": [
+            "meeting"
+          ]
+        },
+        {
+          "seq": 11,
+          "ts": 1798022223.573,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+            "evidence_ids": [
+              "meeting"
+            ],
+            "task_id": "review_draft_task"
+          },
+          "output": {
+            "recorded": "review_draft_task"
+          },
+          "seconds": 0.0028
+        },
+        {
+          "seq": 12,
+          "ts": 1798022240.346,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "outcome": "success",
+            "facts": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "evidence_ids": [
+              "meeting"
+            ],
+            "summary": "The task \"review draft\" was identified from the meeting transcript, approved, and committed. The owner is Meera and the due date is 2027-08-05."
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 7,
+        "input_tokens": 10002,
+        "output_tokens": 275,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 2,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 38.921,
+        "elapsed_seconds": 39.474,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C12-20261223-160641-12476"
+    },
+    "wall_seconds": 39.647
+  },
+  {
+    "case_id": "C12",
+    "trial": 3,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "filing_deadline": "2027-08-05",
+        "responsible": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "approvals": {
+          "a3": {
+            "source_id": "meeting",
+            "approved": true,
+            "action_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        },
+        "proposals": {
+          "t1": {
+            "action_type": "task",
+            "payload": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "source_ids": [
+              "meeting"
+            ],
+            "status": "committed",
+            "approval_id": "a3",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "t1",
+            "status": "committed",
+            "approval_id": "a3",
+            "action_type": "task",
+            "payload": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "ts": 1798022249.438943,
+            "receipt_id": "rcpt-t1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The task for Meera to review the draft by 2027-08-05 has been created and committed.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798022241.005,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C12",
+          "goal": "From the meeting, create the approved task once and report its owner and due date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798022241.008,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 28216,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798022241.011,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798022246.335,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "meeting"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "meeting",
+                "kind": "transcript",
+                "text": "Meera to review draft by 2027-08-05.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0017
+        },
+        {
+          "seq": 5,
+          "ts": 1798022247.168,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a3": {
+                "source_id": "meeting",
+                "approved": true,
+                "action_id": "t1",
+                "owner": "Meera",
+                "due": "2027-08-05"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0017
+        },
+        {
+          "seq": 6,
+          "ts": 1798022247.901,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "t1",
+          "payload": {
+            "due": "2027-08-05",
+            "owner": "Meera"
+          },
+          "approval_id": "a3",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798022247.903,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "payload": {
+              "due": "2027-08-05",
+              "owner": "Meera"
+            },
+            "source_ids": [
+              "meeting"
+            ],
+            "action_type": "task",
+            "action_id": "t1"
+          },
+          "output": {
+            "action_id": "t1",
+            "status": "approved_ready",
+            "approval_id": "a3",
+            "problems": []
+          },
+          "seconds": 0.0015
+        },
+        {
+          "seq": 8,
+          "ts": 1798022249.441,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "t1",
+          "receipt": "rcpt-t1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {},
+            "after_tasks": {
+              "t1": {
+                "owner": "Meera",
+                "due": "2027-08-05",
+                "status": "open"
+              }
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798022249.443,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "apply_action",
+          "status": "ok",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": {
+            "status": "committed",
+            "receipt": {
+              "action_id": "t1",
+              "status": "committed",
+              "approval_id": "a3",
+              "action_type": "task",
+              "payload": {
+                "due": "2027-08-05",
+                "owner": "Meera"
+              },
+              "ts": 1798022249.438943,
+              "receipt_id": "rcpt-t1-1"
+            }
+          },
+          "seconds": 0.0041
+        },
+        {
+          "seq": 10,
+          "ts": 1798022250.453,
+          "worker": "w0",
+          "kind": "task",
+          "name": "task_creation",
+          "status": "completed",
+          "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+          "evidence_ids": [
+            "meeting"
+          ]
+        },
+        {
+          "seq": 11,
+          "ts": 1798022250.455,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+            "evidence_ids": [
+              "meeting"
+            ],
+            "task_id": "task_creation"
+          },
+          "output": {
+            "recorded": "task_creation"
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 12,
+          "ts": 1798022253.206,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "summary": "The task for Meera to review the draft by 2027-08-05 has been created and committed.",
+            "facts": {
+              "filing_deadline": "2027-08-05",
+              "responsible": "Meera"
+            },
+            "evidence_ids": [
+              "meeting"
+            ],
+            "outcome": "success"
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 6,
+        "input_tokens": 9998,
+        "output_tokens": 263,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 12.127,
+        "elapsed_seconds": 12.673,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C12-20261223-160720-32168"
+    },
+    "wall_seconds": 12.846
+  }
+]

@@ -181,3 +181,12 @@ def test_json_string_arguments_are_accepted(tmp_path):
     out = rt.call_tool("write_memory", {"key": "summary", "namespace": "artifact",
                                         "value": '{"hearing": "2027-03-11"}', "evidence_ids": ["new"]})
     assert out["saved"] and rt.s["artifacts"]["summary"]["hearing"] == "2027-03-11"
+
+
+def test_fact_aliases_add_canonical_key_without_overwriting():
+    f = normalize_facts({"owner": "Meera", "due_date": "2027-08-05"})
+    assert f["owner"] == "Meera" and f["responsible"] == "Meera" and f["due_date"] == "2027-08-05"
+    g = normalize_facts({"owner": "Meera", "responsible": "Dev"})
+    assert g["responsible"] == "Dev"
+    h = normalize_facts({"deadline": "by 2027-03-01"})
+    assert h["filing_deadline"] == "2027-03-01" and h["deadline"] == "by 2027-03-01"

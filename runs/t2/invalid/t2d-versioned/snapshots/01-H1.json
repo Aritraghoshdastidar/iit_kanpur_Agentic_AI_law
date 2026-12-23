@@ -1,0 +1,23 @@
+{
+ "strategy": "versioned",
+ "items": {},
+ "usage": {
+  "model_calls": 0,
+  "failed_calls": 0,
+  "rate_limit_rejections": 4,
+  "cache_hits": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 0.0
+ },
+ "steps": [
+  {
+   "step": "H1",
+   "pid": 19320,
+   "rc": 1,
+   "seconds": 79.79,
+   "model_calls": 0
+  }
+ ]
+}

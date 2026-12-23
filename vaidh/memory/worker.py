@@ -15,7 +15,7 @@ from pathlib import Path
 
 from .. import config
 from ..llm import LLMClient, Usage
-from ..prompts import load
+from ..prompts import load, override
 from ..story.fixture import StoryFixture
 from ..store import JsonDoc
 from ..trace import Tracer
@@ -57,7 +57,7 @@ def run(run_dir: Path, strategy: str, step: str) -> int:
             strat.ingest(sessions[step])
         else:
             probes = [p for p in labels["probes"] if p == step or p.startswith(step + "_")]
-            p_answer, sha = load("mem_answer.static.v1")
+            p_answer, sha = load(override("mem_answer.static.v2"))
             for probe in probes:
                 spec = labels["probes"][probe]
                 actor = actors[spec["actor"]]

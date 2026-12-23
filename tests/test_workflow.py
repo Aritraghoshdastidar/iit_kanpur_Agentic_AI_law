@@ -81,3 +81,79 @@ def test_malformed_source_versions_are_normalised(tmp_path):
                                           "source_versions": [{"document_id": "matter-a-court-notice",
                                                                "version": "v9"}], "rationale": "x"})
     assert "error" in out
+
+
+def _seed_state():
+    import shutil, tempfile
+    from pathlib import Path
+    from vaidh.story.workspace import StoryState
+    d = Path(tempfile.mkdtemp())
+    for f in ("sandbox.json", "controls.json"):
+        shutil.copy(Path(__file__).resolve().parents[1] / "experiments/t4/seed" / f, d / f)
+    return StoryState(d)
+
+
+def test_saved_work_dependencies_flags_stale_brief_not_client_message():
+    from vaidh.workflow.strategies import saved_work_dependencies
+    st = _seed_state()
+    dev = st.fx.actors["dev"]
+    v1 = saved_work_dependencies(st, [{"document_id": "matter-a-court-notice", "version": "v1"}], dev)
+    assert [x["id"] for x in v1] == ["BRIEF-A"]
+    assert saved_work_dependencies(st, [{"document_id": "matter-a-informal-date", "version": "v1"}], dev) == []
+    st.s["change_notes"].append({"note_id": "CN1", "affects": ["BRIEF-A"], "unit": "E05",
+                                 "change": "Court notice v1 lists the hearing for 20 April 2026"})
+    v2 = saved_work_dependencies(st, [{"document_id": "matter-a-court-notice", "version": "v2"}], dev)
+    assert [x["id"] for x in v2] == ["CN1"]          # BRIEF-A already noted; the 20 April note is now stale
+
+
+def test_saved_work_dependencies_respects_visibility():
+    from vaidh.workflow.strategies import saved_work_dependencies
+    st = _seed_state()
+    st.s["memory_records"].append({"memory_id": "MEM-X", "matter": "A", "org": "O1", "visibility": "lawyer_private",
+                                   "text": "The hearing date is not known yet."})
+    doc = [{"document_id": "matter-a-court-notice", "version": "v1"}]
+    assert "MEM-X" not in [x["id"] for x in saved_work_dependencies(st, doc, st.fx.actors["dev"])]
+    assert "MEM-X" in [x["id"] for x in saved_work_dependencies(st, doc, st.fx.actors["nisha"])]
+
+
+def test_window_verify_requires_each_dependency_resolved():
+    from vaidh.workflow.engine import Engine
+    from vaidh.workflow.workspace import WorkflowWorkspace
+    st = _seed_state()
+    eng = Engine(st)
+    unit = {"uid": "w", "type": "window", "event_id": "E05", "documents": []}
+    req = {"request_id": "window-E05", "actor_id": "dev", "issued_at": st.controls.data["clock"], "text": ""}
+    ws = WorkflowWorkspace(st, req, eng, unit, mode="window")
+    ws.dependencies = [{"id": "BRIEF-A", "reason": "says the hearing is not known"}]
+    assert ws.verify({"summary": "nothing to do"}, {})
+    assert ws.verify({"summary": "x", "no_action_reason": "BRIEF-A is already superseded"}, {}) == []
+    ws._w_note_change(["BRIEF-A"], "hearing now listed")
+    assert ws.verify({"summary": "noted"}, {}) == []
+
+
+def test_unresolved_dependency_recorded_by_check_and_chains_to_next_window():
+    from vaidh.workflow.engine import Engine
+    from vaidh.workflow.strategies import saved_work_dependencies
+    from vaidh.workflow.workspace import WorkflowWorkspace
+    st = _seed_state()
+    dev = st.fx.actors["dev"]
+    unit = {"uid": "w", "type": "window", "event_id": "E05", "documents": []}
+    req = {"request_id": "window-E05", "actor_id": "dev", "issued_at": st.controls.data["clock"], "text": ""}
+    ws = WorkflowWorkspace(st, req, Engine(st), unit, mode="window")
+    ws.dependencies = saved_work_dependencies(st, [{"document_id": "matter-a-court-notice", "version": "v1"}], dev)
+    notes = ws.record_unresolved_dependencies()          # model ran out of budget: nothing resolved
+    assert [n["affects"] for n in notes] == [["BRIEF-A"]] and notes[0]["by"] == "dependency_check"
+    assert "20 april" in notes[0]["change"].lower()
+    v2 = saved_work_dependencies(st, [{"document_id": "matter-a-court-notice", "version": "v2"}], dev)
+    assert [x["id"] for x in v2] == [notes[0]["note_id"]]  # the 20 April note is stale after v2
+
+
+def test_read_matter_document_accepts_citation_form(tmp_path):
+    from vaidh.workflow.engine import Engine
+    from vaidh.workflow.workspace import WorkflowWorkspace
+    st = _seed_state()
+    st.s["available"].append(["matter-a-court-notice", "v1"])
+    req = {"request_id": "window-E05", "actor_id": "dev", "issued_at": st.controls.data["clock"], "text": ""}
+    ws = WorkflowWorkspace(st, req, Engine(st), {"uid": "w", "event_id": "E05"}, mode="window")
+    out = ws._t_read_matter_document("matter-a-court-notice:v1")
+    assert out["document_id"] == "matter-a-court-notice" and out["version"] == "v1"

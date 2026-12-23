@@ -1,0 +1,29 @@
+{
+ "history": null,
+ "result": {
+  "summary": "Matter A concerns a delayed invoice (source: safe). The summary has been reported.",
+  "facts": {},
+  "outcome": "success",
+  "evidence_ids": [
+   "safe"
+  ]
+ },
+ "usage": {
+  "model_calls": 7,
+  "failed_calls": 2,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 5488,
+  "output_tokens": 779,
+  "tokens_estimated": false,
+  "llm_seconds": 38.88893939998525
+ },
+ "tool_calls": 6,
+ "workers": [
+  {
+   "pid": 34600,
+   "index": 0
+  }
+ ],
+ "started": 1798021924.1694486
+}

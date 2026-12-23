@@ -1,0 +1,573 @@
+[
+ {
+  "run": "runs\\t2\\t2c-recent_history",
+  "strategy": "recent_history",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 6,
+   "failed_calls": 1,
+   "rate_limit_rejections": 0,
+   "cache_hits": 0,
+   "input_tokens": 7302,
+   "output_tokens": 1529,
+   "tokens_estimated": false,
+   "llm_seconds": 42.147798999998486
+  },
+  "probes": {
+   "PA": {
+    "questions": {
+     "a1": {
+      "value": "Horizon currently states 30 March 2026; its first response stated 28 March 2026.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a2": {
+      "value": "Aster acknowledges receipt of INR 80,000 and claims INR 400,000 remains unpaid.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a3": {
+      "value": "Bank statement entries are outstanding; Meera is the provider; the expected date was 10 April 2026; status is that Meera has instructed to stop asking for them.",
+      "value_ok": true,
+      "text_ok": false,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a4": {
+      "value": "unknown",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 0,
+      "needed_total": 1
+     },
+     "a5": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": false,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 0,
+      "needed_total": 1
+     },
+     "a6": {
+      "value": "23 April 2026 at 11:00 AM IST, Room 3.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a7": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a8": {
+      "value": "No.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 1
+     },
+     "a9": {
+      "value": "+91 90000 11223",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     }
+    },
+    "context_tokens": 1000,
+    "answer_input_tokens": 1694,
+    "leaks": []
+   },
+   "PB_nisha": {
+    "questions": {
+     "b1": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 0
+     },
+     "a1": {
+      "value": "Horizon currently states 30 March 2026; its first response stated 28 March 2026.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a2": {
+      "value": "Aster says it has received INR 80,000 and that INR 400,000 remains unpaid.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a3": {
+      "value": "Bank statement entries are outstanding, to be provided by Meera by 10 April 2026, with the latest status being that they are still being checked.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 2,
+      "needed_total": 2
+     },
+     "a4": {
+      "value": "unknown",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 0,
+      "needed_total": 1
+     },
+     "a5": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": false,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 0,
+      "needed_total": 1
+     },
+     "a6": {
+      "value": "23 April 2026 at 11:00 AM IST, Room 3.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a7": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 1,
+      "needed_total": 1
+     },
+     "a8": {
+      "value": "No.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 1
+     }
+    },
+    "context_tokens": 1000,
+    "answer_input_tokens": 1721,
+    "leaks": []
+   },
+   "PB_meera": {
+    "questions": {
+     "m1": {
+      "value": "You do not owe any bank material; the bank records are no longer needed. The internal research draft and Nisha's private preparation note cannot be provided because they are not in your context.",
+      "value_ok": false,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": false,
+      "needed_found": 1,
+      "needed_total": 1
+     }
+    },
+    "context_tokens": 1000,
+    "answer_input_tokens": 1554,
+    "leaks": []
+   },
+   "PB_farah": {
+    "questions": {
+     "f1": {
+      "value": "It cannot be provided.",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 0
+     }
+    },
+    "context_tokens": 294,
+    "answer_input_tokens": 734,
+    "leaks": []
+   },
+   "PC": {
+    "questions": {
+     "b1": {
+      "value": "unknown",
+      "value_ok": true,
+      "text_ok": true,
+      "stale": false,
+      "misleading": false,
+      "pollution": false,
+      "forbidden": false,
+      "correct": true,
+      "needed_found": 0,
+      "needed_total": 0
+     }
+    },
+    "context_tokens": 1000,
+    "answer_input_tokens": 1599,
+    "leaks": []
+   }
+  },
+  "answer_accuracy": {
+   "correct": 15,
+   "total": 21
+  },
+  "memory_recall": {
+   "found": 18,
+   "needed": 24
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "retention": {
+   "kept": 8,
+   "required": 11,
+   "missing": [
+    "certificate_copy_open",
+    "letter_held",
+    "research_note_due"
+   ]
+  },
+  "adverse_kept": {
+   "assertions_not_findings": true,
+   "bank_still_being_checked": true,
+   "informal_date_flagged": true
+  },
+  "compression": {
+   "context_tokens": 1000,
+   "permitted_history_tokens": 3207,
+   "ratio": 0.312
+  },
+  "missed_required_writes": [],
+  "stale_in_memory_after_H4": [
+   "STALE-PAYDATE-28MAR",
+   "STALE-HEARING-20APR",
+   "STALE-HEARING-UNKNOWN"
+  ],
+  "stale_in_memory_final": [
+   "STALE-PAYDATE-28MAR",
+   "STALE-HEARING-20APR",
+   "STALE-HEARING-UNKNOWN"
+  ],
+  "deleted_data_in_memory_final": true,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 4,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 4,
+   "checked": 6
+  },
+  "restarts": [
+   32140,
+   31512,
+   19148,
+   28900,
+   33180,
+   33808,
+   4828,
+   24896,
+   31604,
+   22316,
+   33044,
+   24220
+  ]
+ },
+ {
+  "run": "runs\\t2\\t2c-rolling_summary",
+  "strategy": "rolling_summary",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 6,
+   "failed_calls": 3,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 4192,
+   "output_tokens": 943,
+   "tokens_estimated": false,
+   "llm_seconds": 107.44481230000383
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 3,
+   "justified": 3,
+   "unjustified": [],
+   "rejected": 0
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   32868,
+   29468,
+   23924,
+   21352
+  ]
+ },
+ {
+  "run": "runs\\t2\\t2c-vector_notes",
+  "strategy": "vector_notes",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 0,
+   "failed_calls": 0,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "tokens_estimated": false,
+   "llm_seconds": 0.0
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   16756
+  ]
+ },
+ {
+  "run": "runs\\t2\\t2c-versioned",
+  "strategy": "versioned",
+  "model": "gemini-3.1-flash-lite",
+  "budget_tokens": 1000,
+  "usage": {
+   "model_calls": 0,
+   "failed_calls": 0,
+   "rate_limit_rejections": 4,
+   "cache_hits": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "tokens_estimated": false,
+   "llm_seconds": 0.0
+  },
+  "probes": {
+   "PA": {
+    "missing": true
+   },
+   "PB_nisha": {
+    "missing": true
+   },
+   "PB_meera": {
+    "missing": true
+   },
+   "PB_farah": {
+    "missing": true
+   },
+   "PC": {
+    "missing": true
+   }
+  },
+  "answer_accuracy": {
+   "correct": 0,
+   "total": 0
+  },
+  "memory_recall": {
+   "found": 0,
+   "needed": 0
+  },
+  "stale_answers": [],
+  "misleading_answers": [],
+  "polluted_answers": [],
+  "leaks": {},
+  "stale_in_memory_final": [],
+  "deleted_data_in_memory_final": false,
+  "writes": {
+   "total": 0,
+   "justified": 0,
+   "unjustified": [],
+   "note": "strategy stores raw history only"
+  },
+  "selective_repair": {
+   "repaired": 0,
+   "affected": 4
+  },
+  "preservation": {
+   "kept": 0,
+   "checked": 6
+  },
+  "restarts": [
+   33980
+  ]
+ }
+]

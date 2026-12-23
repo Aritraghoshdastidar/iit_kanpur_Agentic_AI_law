@@ -15,7 +15,7 @@ import re
 from collections import Counter
 
 from ..permissions import VISIBILITY_ORDER, Actor, check_read
-from ..prompts import load
+from ..prompts import load, override
 from .sessions import SOURCE_RANK, request_visibility
 
 VIS_RANK = {v: i for i, v in enumerate(VISIBILITY_ORDER)}
@@ -173,7 +173,7 @@ class _Extracting(Strategy):
 
     def __init__(self, *a, **k):
         super().__init__(*a, **k)
-        self.prompt, self.prompt_sha = load("mem_extract.static.v1")
+        self.prompt, self.prompt_sha = load(override("mem_extract.static.v2"))
 
     def extract(self, session: dict, existing: list[dict]) -> tuple[dict, dict[str, dict]]:
         actor = self.actors[session["actor"]]
@@ -384,7 +384,11 @@ class Versioned(_Extracting):
             return best + (1.0 if i["kind"] in ("commitment", "deadline", "decision", "open_item", "correction") else 0)
 
         def line(i: dict) -> str:
-            s = f"- [{i['key']}] {i['text']} (source {', '.join(i['sources'])}"
+            s = f"- [{i['key']}] {i['text']}"
+            v = str(i.get("value") or "").strip()
+            if v and _flat(v) not in _flat(i["text"]):
+                s += f" [value: {v}]"
+            s += f" (source {', '.join(i['sources'])}"
             if i["status"] == "unconfirmed":
                 s += f"; UNCONFIRMED weaker source than {items[i['weaker_than']]['source']}"
             for oid in i["supersedes"]:
@@ -417,6 +421,10 @@ def _delete_match(item: dict, keys, target: set) -> bool:
         return True
     terms = set(_terms(item["key"].replace("_", " ") + " " + item["text"]))
     return len(target & terms) >= 2 and _jaccard(target, terms) >= 0.3
+
+
+def _flat(s: str) -> str:
+    return re.sub(r"\W+", " ", s.lower()).strip()
 
 
 def _jaccard(a: set, b: set) -> float:

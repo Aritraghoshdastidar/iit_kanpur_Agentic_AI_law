@@ -83,10 +83,18 @@ def common_rows() -> list[dict]:
             appr, appr), changed="orchestration")
     for kind, appr in (("baseline", "baseline_single_agent"), ("proposed", "proposed_adaptive_coverage"),
                        ("base3", "baseline_single_agent"), ("proposed3", "proposed_adaptive_coverage")):
-        f = R / "t5" / "common" / f"t5a-{kind}.json"
-        if f.exists():
-            rows += checker_rows(f, f"t5a-{kind}", "T5-common36", appr,
-                                 note="C10/C12 repeat x3" if kind.endswith("3") else "full 12-case run")
+        for tag in ("t5a", "t5b"):
+            f = R / "t5" / "common" / f"{tag}-{kind}.json"
+            if f.exists():
+                rows += checker_rows(f, f"{tag}-{kind}", "T5-common36", appr,
+                                     validity="superseded" if tag == "t5a" else "valid",
+                                     note=("C10/C12 repeat x3" if kind.endswith("3") else "full 12-case run") +
+                                     ("; before the fact-key alias fix (final = t5b)" if tag == "t5a" else
+                                      "; after the fact-key alias fix"))
+    for f in sorted(glob.glob(str(R / "t5" / "fix" / "*.json"))):
+        name = Path(f).stem
+        rows += checker_rows(f, name, "T5-fix-check", "proposed_adaptive_coverage",
+                             note="C12 x3 after alias fix" if "C12" in name else "X1/X2 stress x3 on final code")
     return rows
 
 
@@ -135,16 +143,23 @@ def t1_rows() -> list[dict]:
 # ------------------------------------------------------------------------------------------------- Task 2
 def t2_rows() -> list[dict]:
     rows = []
-    for f in sorted(glob.glob(str(R / "t2" / "t2*.json"))):
+    for f in sorted(glob.glob(str(R / "t2" / "t2*.json")) + glob.glob(str(R / "t2" / "invalid" / "t2*.json"))):
         exp = Path(f).stem
+        t2_valid = "invalid" if "invalid" in Path(f).parts else "valid"
+        t2_note = ("memory prompts v1" if exp in ("t2a", "t2b-groq") else "memory prompts v2 + value rendering") + \
+            ("; 429 daily quota mid-run" if t2_valid == "invalid" else "")
         for r in _j(f):
             u = r.get("usage") or {}
             base = dict(experiment=exp, task="T2-memory", approach=r["strategy"], changed_component=(
                 "model configuration" if "groq" in exp else "memory strategy"), case_id="sessions+probes", trial=1,
                 model=r.get("model"), budget=f"{r.get('budget_tokens')} context tokens",
                 input_tokens=u.get("input_tokens"), output_tokens=u.get("output_tokens"),
-                model_calls=u.get("model_calls"), raw_trace_path=_rel(r.get("run", "")))
+                model_calls=u.get("model_calls"), raw_trace_path=_rel(r.get("run", "")),
+                validity=t2_valid, note=t2_note)
             a, m = r["answer_accuracy"], r["memory_recall"]
+            if not a.get("total"):
+                rows.append(row(base, metric="answer_accuracy", value="n/a", note=t2_note + "; no probes answered"))
+                continue
             rows.append(row(base, metric="answer_accuracy", value=round(a["correct"] / a["total"], 3),
                             count=a["correct"], denominator=a["total"]))
             rows.append(row(base, metric="memory_recall", value=round(m["found"] / m["needed"], 3),
@@ -237,7 +252,11 @@ def t4_rows() -> list[dict]:
                         model=GEMINI, budget="8 calls/request; windows 5/3/0", input_tokens=co.get("input_tokens"),
                         output_tokens=co.get("output_tokens"), model_calls=co.get("model_calls"),
                         elapsed_seconds=co.get("elapsed_seconds"), raw_trace_path=f"runs/t4/{r['run']}/trace.jsonl",
-                        validity=valid, note=("malformed source_versions bug (fixed)" if valid == "invalid" else ""))
+                        validity=valid, note=(("429 daily quota (no model calls)" if Path(f).stem == "t4d" else
+                                               "malformed source_versions bug (fixed)") if valid == "invalid" else
+                                              {"t4c": "saved-work dependency check v1",
+                                               "t4d": "dependency check + deterministic notes (identified_by recorded)"}
+                                              .get(Path(f).stem, "")))
             rows.append(row(base, note=(base["note"] + " missed " + ";".join(r["missed_changes"])).strip(),
                             metric="action_recall", value=r["action_recall"]))
             rows.append(row(base, metric="window_recall", value=r["window_recall"]))

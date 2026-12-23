@@ -38,10 +38,22 @@ tokens; both carried one matter-A phrase ("no-dues certificate"), flagged as con
 
 ## Task 3 — investigation
 
-Trial t3a: evidence coverage was low for every strategy (0–2 of 6 needed passages); no false acceptances
-anywhere. retrieve_read_metadata verified 4/4 and 4/4 court citations with 2 model calls per question;
-single_verify and adversarial spent 8–11 calls for no coverage gain. The scorer was checked and is correct;
-we did not tune against the reference evidence (that would leak evaluation data).
+**Trial t3a.** Evidence coverage was low for every strategy, 0–2 of the 6 needed passages, and there were no false
+acceptances anywhere. retrieve_read_metadata verified 4/4 and 4/4 court citations with 2 model calls per question.
+single_verify and adversarial spent 8–11 calls for no coverage gain.
+
+**t3b: a new strategy, issue_retrieve.** It splits the question into issues, retrieves and reads passages for each
+issue, and must cite at least 2 passages per issue. It was designed after t3a and never tuned on the reference.
+
+| question | issue_retrieve evidence | issues | verified court cits | retrieve_read_metadata evidence | issues | verified |
+|---|---|---|---|---|---|---|
+| R01 | 1/6 | 1/3 | 8 | 1/6 (t3a) | 1/3 | 4 |
+| R02 | 0/6 | 0/3 | 7 | 0/6 (t3a) | 0/3 | 4 |
+| R03 (held out) | **3/4** | 3/3 | 4 | 2/4 | 3/3 | 0 |
+
+issue_retrieve gave more verified authority and did better on the held-out question. Coverage on R01/R02 did not
+change: the agent read 7 of 230 judgments, in narrow slices. We stopped iterating here, because R01/R02 scores come
+from the reference file and further tuning against them would leak evaluation data into the design.
 
 ## Task 4 — proactive workflow
 
@@ -53,13 +65,30 @@ Trial t4b (t4a invalid: malformed source_versions bug, fixed):
 | **proactive** | **0.8** | **0.8** | 0 | yes | 0 | 3/3 |
 | adaptive | 0.6 | 0.75 | 0 | yes | 0 | 3/3 |
 
-Preservation 1.0 for all; one unjustified duplicate proposal each. Window recall 0: no strategy flagged items
-at window time — a real limitation.
+Preservation was 1.0 for all, and each strategy made one unjustified duplicate proposal. Window recall was 0: no strategy flagged items at window time, which is a real limitation.
+
+**t4c: saved-work dependency check.** When an authoritative record arrives, a deterministic check flags saved work that now conflicts with it. It made no measured change: recall was 0.6 for all three strategies and window recall stayed 0. The detector found the stale brief at E05 and at E08, but the window agent spent its calls on a rejected `doc:v1` document id and ran out of budget before recording a note. Both causes are fixed:
+- tools now accept `doc:v1` ids;
+- unresolved dependencies are recorded by the check itself, labelled `identified_by=dependency_check`.
+
+The rerun, t4d, hit the daily API quota and is kept as invalid. It is still to be re-run.
 
 ## Task 5 — evaluation, optimisation, ablation
 
-**36-run common matrix (t5a):** baseline 4/12 (69 model calls), proposed 11/12 (46 calls). Repeats ×3:
-C10 3/3 both; C12 baseline 1/3, proposed 0/3 (owner vs responsible key).
+**36-run common matrix.** The final run is t5b, after the fact-key alias fix. t5a, run before the fix, is kept and marked superseded.
+
+| run | system | 12 cases | C10/C12 ×3 | model calls | in / out tokens |
+|---|---|---|---|---|---|
+| **t5b** | baseline single agent | 5/12 | 6/6 | 57 | 82.5K / 2.6K |
+| **t5b** | **proposed** | **12/12** | **6/6** | **44** | 52.2K / 11.7K |
+| t5a | baseline | 4/12 | 4/6 | 69 | 85.5K / 2.7K |
+| t5a | proposed | 11/12 | 3/6 | 46 | 52.3K / 11.7K |
+
+The only t5a failure of the proposed system was C12. Its behaviour was correct, and only the fact key differed:
+`owner` was given where the checker expects `responsible`, and key names exist only in the evaluation-only `expected.json`.
+The fix used only the checker's failed-check path, never an expected value. Shared output normalisation now adds the
+canonical vocabulary key for model synonyms, without overwriting anything. This is fitting to the public checker's naming contract,
+and it changes both systems, so all 36 runs were repeated.
 
 **Reduced budget:** per-case limits 4/4 (16 calls) vs global cap 4 calls 2/4 (14 calls).
 

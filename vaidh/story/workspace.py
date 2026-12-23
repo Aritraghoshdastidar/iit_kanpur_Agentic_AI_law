@@ -234,6 +234,9 @@ class StoryWorkspace:
         return {"documents": out}
 
     def _t_read_matter_document(self, document_id: str, version: str | None = None) -> dict:
+        if ":" in str(document_id) and not any(d == document_id for d, _ in self.st.s["available"]):
+            document_id, _, v = str(document_id).partition(":")      # tolerate "doc:v1" (citation form)
+            version = version or v
         versions = [v for d, v in self.st.s["available"] if d == document_id]
         if not versions:
             raise ValueError(f"no available record {document_id}")
