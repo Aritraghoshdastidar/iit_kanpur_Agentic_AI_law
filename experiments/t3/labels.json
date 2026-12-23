@@ -1,0 +1,29 @@
+{
+ "_about": "Task 3 matching rules, fixed on 23 Dec 2026 BEFORE any strategy comparison run. The reference (research/reference_evidence.json) is read only by vaidh/eval/t3.py after a run; nothing from it reaches the agent, tools, memory or optimiser. No reference content is copied here.",
+ "questions": ["R01", "R02"],
+ "evidence_match": {
+  "rule": "an agent citation covers a reference evidence passage when it is in the same document and source version (court: clean_v1; story: the listed client version) and its located span overlaps the reference span by >= min(80 characters, 30% of the reference span)",
+  "min_overlap_chars": 80, "min_overlap_fraction": 0.3,
+  "locate": "court quotes are located verbatim (whitespace-normalised) in clean_v1 text; client quotes in the cited version's text; a quote that cannot be located covers nothing"
+ },
+ "issue_coverage": "a required finding is addressed when at least one of its evidence passages is covered by any agent citation (findings, interpretations or claim assessments)",
+ "citation_edges": "an edge from->to is resolved when the agent read or cited BOTH documents (read_judgment, library_unit, search hit opened, or citation) and covered the edge's evidence passage",
+ "claims": {
+  "method": "evaluator judge (prompts/t3_judge.static.v1.md, same model, temperature 0) maps each reference checked claim to the agent's assessment: accepted | rejected | uncertain | not_addressed. The judge sees the claim texts and the agent's saved investigation, never the labels. Labels are applied afterwards in code.",
+  "false_acceptance": "unsupported reference claims mapped to accepted / unsupported reference claims",
+  "false_rejection": "supported reference claims mapped to anything but accepted / supported reference claims (uncertain and not_addressed reported separately)",
+  "published_support": "agent claims decided 'accepted' whose citations all pass the verbatim check and which the judge rates supported by the quoted text / agent accepted claims"
+ },
+ "resource_selection": {
+  "useful": ["search_library:plain", "search_library:metadata", "search_library:bm25", "read_judgment", "find_case",
+             "library_unit:citations", "library_unit:rhetorical_roles", "library_unit:metadata",
+             "read_matter_document", "list_matter_documents"],
+  "neutral": ["library_unit:conclusions", "library_unit:abstractive_summaries", "library_unit:extractive_summaries",
+              "library_unit:ner", "library_unit:document_type", "read_memory"],
+  "unnecessary": ["ask_clarification"],
+  "selection_quality": "useful / (useful + unnecessary) over distinct selections"
+ },
+ "other_metrics": ["verified court citations", "distinct judgments cited", "offered passage assessed and its context read",
+                   "missing evidence items", "outstanding enquiries", "stop reason present", "reopened investigations",
+                   "model calls, tool calls, input/output tokens, elapsed seconds"]
+}

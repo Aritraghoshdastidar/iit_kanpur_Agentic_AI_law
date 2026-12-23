@@ -37,12 +37,17 @@ class OrchestratorConfig:
     prompt_condition: str = "static.v1"
     coverage: bool = False
     lessons: str = ""          # Task 2 experiential lessons appended to planner and finisher prompts
+    keep_best: bool = False    # snap/drop bad quotes, re-check every repair, keep the best candidate
+    challenge: bool = False    # Task 3: independent challenger may reopen the investigation
+    challenge_calls: int = 4
 
 
 PLAN_EXECUTE = OrchestratorConfig("plan_execute")
 ADAPTIVE = OrchestratorConfig("adaptive", recon=True, replan=True, verify=True, dedupe=True)
 ADAPTIVE_COVERAGE = OrchestratorConfig("adaptive_coverage", recon=True, replan=True, verify=True, dedupe=True,
                                        coverage=True, max_repairs=2)
+ADAPTIVE_CHALLENGE = OrchestratorConfig("adaptive_challenge", recon=True, replan=True, verify=True, dedupe=True,
+                                        keep_best=True, challenge=True, max_repairs=1)
 
 _MONTHS = "january february march april may june july august september october november december".split()
 
@@ -138,6 +143,7 @@ class PlannedOrchestrator:
         self.p_worker, _ = load(f"worker.{c}")
         self.p_finish, self.sha_finish = load(f"finisher.{c}")
         self.p_ledger, _ = load(f"ledger.{c}") if cfg.coverage else ("", None)
+        self.p_challenge, _ = load(f"challenger.{c}") if cfg.challenge else ("", None)
         if cfg.lessons:
             self.p_plan += cfg.lessons
             self.p_finish += cfg.lessons
@@ -180,10 +186,12 @@ class PlannedOrchestrator:
             self.ledger = self._build_ledger(ws)
         payload = self._finish(ws, plan, outputs, recon)
         repairs = 0
-        if self.cfg.coverage:
+        if self.cfg.coverage or self.cfg.keep_best:
             payload = self._verify_keep_best(ws, plan, outputs, recon, payload)
             repairs = self._repairs
-        while not self.cfg.coverage and self.cfg.verify and payload is not None and repairs < self.cfg.max_repairs:
+        if self.cfg.challenge and payload is not None:
+            payload = self._challenge(ws, plan, outputs, recon, payload)
+        while not (self.cfg.coverage or self.cfg.keep_best) and self.cfg.verify and payload is not None and repairs < self.cfg.max_repairs:
             problems = ws.verify(payload, self.seen)
             tr.emit("plan", "verification", status="pass" if not problems else "fail", problems=problems)
             if not problems or self._calls_left() < 1:
@@ -196,6 +204,67 @@ class PlannedOrchestrator:
         result = ws.finish(payload)
         tr.emit("plan", "finished", replans=replans, repairs=repairs, cache_hits=self.cache_hits)
         return result
+
+    def _challenge(self, ws, plan: Plan, outputs: dict, recon: dict, payload: dict) -> dict:
+        """An independent reviewer with a fresh context and read-only tools tests the accepted claims.
+        Reopen rule: only a challenge backed by NEW verified evidence (an exact quote that passes the citation
+        check) that contradicts or qualifies an accepted claim reopens the investigation; a challenge without
+        verified evidence is recorded as wording-only and changes nothing."""
+        tr = ws.tracer
+        if self._calls_left() < 3:
+            tr.emit("plan", "challenge_skipped", status="budget", calls_left=self._calls_left())
+            return payload
+        brief = {k: payload.get(k) for k in ("conclusion", "findings", "claim_assessments", "competing_interpretations")}
+        tools = [t for t in ws.tools() if t["function"]["name"] in ws.read_only_tools]
+        msgs = [{"role": "system", "content": self.p_challenge},
+                {"role": "user", "content": f"{ws.request()}\n\nRules: {ws.domain_rules()}\n\nInvestigation to "
+                                            f"challenge:\n{compact(brief, 9000)}"}]
+        raw: list = []
+        for i in range(self.cfg.challenge_calls):
+            last = i == self.cfg.challenge_calls - 1 or self._calls_left() <= 2
+            try:
+                resp = self.llm.chat(msgs, tools=None if last else tools, json_mode=last, purpose="challenge",
+                                     max_tokens=2000)
+            except BudgetExceeded:
+                break
+            msgs.append(_assistant(resp))
+            if not resp.tool_calls:
+                raw = parse_json(resp.content).get("challenges") or []
+                break
+            for c in resp.tool_calls:
+                out = self._call(ws, c["name"], c["arguments"]) if c["name"] in ws.read_only_tools else \
+                    {"error": "read-only tools only"}
+                msgs.append({"role": "tool", "tool_call_id": c["id"], "content": compact(out, 4000)})
+        reopen = []
+        for ch in raw:
+            if not isinstance(ch, dict):
+                continue
+            ev = ch.get("evidence") if isinstance(ch.get("evidence"), dict) else None
+            problem = ws.check_citation({"source": ev.get("source", "court"), **ev}) if ev else "no evidence quote"
+            decision = "reopen" if not problem and ch.get("kind") in (
+                "contradiction", "unsupported", "missing_qualification", "misread_context") else "wording_only"
+            tr.emit("plan", "challenge_raised", status=decision, kind=ch.get("kind"), target=ch.get("target"),
+                    explanation=str(ch.get("explanation"))[:400], evidence_problem=problem,
+                    evidence_doc=(ev or {}).get("document_id"))
+            if decision == "reopen":
+                reopen.append(f"Independent challenge ({ch.get('kind')}) to {ch.get('target')}: {ch.get('explanation')}"
+                              f" Evidence: {ev.get('document_id')} \"{str(ev.get('quote'))[:300]}\". Re-investigate "
+                              f"this point, then revise the decision, findings and interpretations if the evidence "
+                              f"requires it.")
+        if not reopen:
+            tr.emit("plan", "challenge_done", status="no_reopen", challenges=len(raw))
+            return payload
+        tr.emit("plan", "investigation_reopened", status="reopened", reasons=len(reopen))
+        if self._calls_left() < 1:
+            return payload
+        cand = self._finish(ws, plan, outputs, recon, problems=reopen, previous=payload)
+        if cand is None or cand is payload:
+            return payload
+        cand, problems = self._check(ws, cand)
+        _, before = self._check(ws, payload)
+        tr.emit("plan", "verification", status="pass" if not problems else "fail", problems=problems,
+                candidate="after_challenge")
+        return cand if len(problems) <= len(before) else payload
 
     def _check(self, ws, payload: dict) -> tuple[dict, list[str]]:
         """Deterministic part first (snap/drop unverifiable quotes), then all checks incl. coverage."""

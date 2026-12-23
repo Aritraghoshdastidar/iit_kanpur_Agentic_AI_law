@@ -51,7 +51,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
 | P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 reopened (23 Dec): 4th approach adaptive_coverage built; final trials wait for Gemini quota reset (~13:30 IST) |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
-| P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | ⏳ |
+| P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ⏳ |
 | P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | ⏳ |
 | P7 | Streamlit UI, results.csv, README/repro commands, report notes (Q1–Q10, D1–D3), demo script | ⏳ |
@@ -294,6 +294,35 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   (matter A text unchanged, so T1 stays comparable). mem_extract example made party-neutral.
 - 23 Dec — Tests 36/36. Run scripts ready: experiments/t1/finish.sh (P2 final trials), experiments/t2/run.sh,
   run_lessons.sh. Order after quota reset: P2 finish -> T2 trial 1 -> lessons -> config B (Groq) -> T2 trial 2.
+
+### P4 log (Task 3)
+- 23 Dec — Read Task 3 spec + research/README. reference_evidence.json inspected for SCHEMA ONLY (keys, label set
+  {supported, unsupported}, counts: R01 3 findings/2 citation edges/3 claims, R02 3/0/3, R03 3/0/3); no finding or
+  claim text read into prompts, labels or code. Only vaidh/eval/t3.py opens it, after a run.
+- 23 Dec — Built vaidh/research/workspace.py: InvestigationState (fresh sandbox; available client records = exactly
+  the question's context_versions), InvestigationWorkspace (story tools + find_case to follow citations by case
+  name; save_investigation with issues, enquiry plan, evidence-linked findings, competing interpretations, claim
+  assessments accepted/rejected/uncertain, missing evidence, outstanding enquiries, uncertainty, stop reason;
+  verify: verbatim citations, court = clean_v1, accepted claims need verified citations, >= 2 interpretations,
+  offered passage read in its surrounding text AND assessed, leak guard; nested quote snapping).
+- 23 Dec — Strategies (vaidh/research/strategies.py), verification in each: single_verify (SingleLoop + new optional
+  verify_repairs=1, default 0 keeps T1 unchanged), retrieve_read_plain / retrieve_read_metadata (fixed pipeline;
+  the two variants compare BOTH RAG profiles inside the comparison), iterative (ADAPTIVE), adversarial = proposed
+  (ADAPTIVE + keep_best + independent challenger). Reopen rule (answers "reopen vs reword"): a challenge reopens
+  the investigation only with NEW verified evidence (exact quote passing the citation check) of kind
+  contradiction/unsupported/missing_qualification/misread_context; otherwise wording-only, traced.
+- 23 Dec — planned.py: new flags keep_best (decoupled from coverage), challenge, challenge_calls; config
+  ADAPTIVE_CHALLENGE. prompts/challenger.static.v1.md.
+- 23 Dec — ❌ found: SingleLoop repair path left other tool calls of the same message unanswered (API would reject)
+  -> ✅ answers them with "skipped".
+- 23 Dec — Scorer vaidh/eval/t3.py + rules experiments/t3/labels.json FIXED before runs: evidence coverage by span
+  overlap (>= min(80 chars, 30%)) after whitespace-normalised location; issue coverage; citation edges; claim
+  metrics via an evaluator judge (prompts/t3_judge.static.v1.md) that maps reference claims to the agent's
+  decisions without seeing labels (labels applied in code; judge output cached in judge.json); published claim
+  support; selection quality; verified citations; reopen count. Tests on a SYNTHETIC reference (tests/test_t3_eval.py).
+- 23 Dec — Smoke (scripted model, real retrieval incl. bge-m3): retrieve_read_metadata on R01 -> recon read the 3
+  listed client versions + Kalathia lead + offered passage in context, 2 searches, 4 judgments read, verification
+  fail -> repair -> pass, saved, scored. Tests 38/38. Run script experiments/t3/run.sh (~70 Gemini calls/trial).
 
 ## 7. Open questions / to-do for user
 
