@@ -86,4 +86,4 @@ A dev-set gain hurt unseen work, so we would roll it back on held-out evidence.
 | llm_prose | 1/1 | 1/14 | 38 |
 | llm_state_trace | 1/1 | 1/14 | 37 |
 
-Each evaluator caught a different failure (C04, C01, C12, C01), so they complement each other but none replaces the checker.
+They caught different runs (outcome_only C04, state_rules C01, llm_prose C12, llm_state_trace a different C01 run; union 3/14 is post-hoc). LLM judges were lenient: they "verified" wrong outputs because they lack the field contract. None replaces the checker.
