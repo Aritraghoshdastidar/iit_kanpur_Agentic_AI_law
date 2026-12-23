@@ -422,6 +422,26 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   genuinely low (agents cite 2-4 passages vs 6 needed across 4 judgments). NOT tuning against the reference
   (would be evaluation leakage). Possible generic improvement for later: more passages per issue / read more
   candidate judgments within the budget.
+- 23 Dec — ❌ T4 trial t4a (all 3 strategies) stopped at trigger_not_reached:E07. Agents behaved correctly (S04:
+  court notice outranks the 18 April message; reminder 19 Apr 10:00 for hearing 20 Apr 11:00 Room 2), but Gemini
+  emitted malformed tool args: source_versions[0].version = 'v1"}]}' + a clean duplicate; the engine read the
+  first entry so proposal_ready never matched. Custom fault F-PROPOSE-01 + restart X-R1 worked in all three;
+  proactive E05 window spent its 5 calls reading without end_review. -> ✅ trusted propose_action now validates
+  source_versions against available records (normalise version token v\d+, dedupe, reject unknown versions with
+  the available list). Regression test; 47/47. t4a moved to results/t4/invalid/; rerun as t4b.
+- 23 Dec — ✅ T4 trial t4b (post-fix rerun, Gemini), all 3 strategies replayed E05->E13 (stopped_before_E14), results/t4/t4b.json:
+  | strategy | recall | window recall | precision | N3 stale block | N7 one effect | dup effects | preserve | recovery 3/3 | calls (window) | failed calls | secs |
+  | reactive | 0.6 | 0 | 0.75 (3/4) | yes | yes | 0 | 1.0 | yes | 38 (0) | 6 | 204 |
+  | proactive | 0.8 | 0 | 0.8 (4/5) | yes | yes | 0 | 1.0 | yes | 52 (10) | 8 | 305 |
+  | adaptive | 0.6 | 0 | 0.75 (3/4) | yes | yes | 0 | 1.0 | yes | 40 (6) | 2 | 149 |
+  Each: one U_duplicate (S07 proposed P3 equivalent to P2). Real restarts X-R1 + E11 in all; recovery check
+  reconciled the committed write; redelivery deduplicated. Missed: N2 (brief/memory "hearing unknown" now stale)
+  everywhere; proactive alone found N6 (note, during S07 request). Adaptive found N5 already in S05 (after the block).
+- 23 Dec — Observation: window reviews UNDERSTOOD changes (E05: "court notice outranks 18 April"; E08: v1->v2,
+  Room 3) but concluded "no action required" and recorded no note -> window recall 0. Structural: E08 fires INSIDE
+  S05's write, so the E08 window unit runs after S05 already cancelled/re-proposed => N4/N5 cannot be window-timely
+  in this replay. Candidate improvement (not yet done): window prompt should require a note_change when a change
+  makes saved work (BRIEF-A, memory) stale. Kept as a finding for Q7.
 
 ## 7. Open questions / to-do for user
 

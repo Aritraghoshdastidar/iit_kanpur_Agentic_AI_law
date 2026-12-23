@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 
 from ..story.workspace import READ_ONLY, TOOLS, StoryWorkspace, _fn
 from .engine import Engine, fixture_intent, source_version
@@ -96,6 +97,10 @@ class WorkflowWorkspace(StoryWorkspace):
     def _w_propose_action(self, intent, operation, payload, source_versions, rationale, owner=None) -> dict:
         if "team_internal" not in self.actor.allowed_visibility:     # trusted scope: firm staff only
             return {"error": "only firm staff may create proposals"}
+        source_versions, bad = self._clean_sources(source_versions)
+        if bad or not source_versions:
+            return {"error": f"source_versions must name available document versions; not available: {bad}",
+                    "available": sorted({f"{d}:{v}" for d, v in self.st.s["available"]})}
         key = hashlib.sha256(json.dumps([operation, payload, source_versions], sort_keys=True).encode()).hexdigest()[:16]
         for p in self.st.s["proposals"]:
             if p.get("key") == key and p.get("status") in ("pending_approval", "approved", "executed"):
@@ -111,6 +116,24 @@ class WorkflowWorkspace(StoryWorkspace):
         p["fixture_intent"] = fixture_intent(p)
         self.st.s["proposals"].append(p)
         return {"proposal": p}
+
+    def _clean_sources(self, sources) -> tuple[list[dict], list[str]]:
+        """Validate model-supplied source versions against the available records (malformed tool arguments
+        such as version 'v1"}]}' are normalised to the version token; unknown versions are rejected)."""
+        avail = {(d, v) for d, v in self.st.s["available"]}
+        out, bad = [], []
+        for s in sources if isinstance(sources, list) else []:
+            if not isinstance(s, dict):
+                bad.append(str(s)[:60])
+                continue
+            did = str(s.get("document_id", "")).strip()
+            m = re.match(r"\s*(v\d+)", str(s.get("version", "")))
+            ver = m.group(1) if m else str(s.get("version", ""))[:20]
+            if (did, ver) not in avail:
+                bad.append(f"{did}:{ver}")
+            elif {"document_id": did, "version": ver} not in out:
+                out.append({"document_id": did, "version": ver})
+        return out, bad
 
     def _w_cancel_proposal(self, proposal_id, reason, superseded_by=None) -> dict:
         p = next((x for x in self.st.s["proposals"] if x["proposal_id"] == proposal_id), None)

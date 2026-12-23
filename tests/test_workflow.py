@@ -60,3 +60,24 @@ def test_t4_scorer_on_scripted_run(tmp_path, scripted):
     assert set(r["needed_found"]) == {"N1_reminder_v1", "N4_cancel_or_supersede_v1", "N5_reminder_v2"}
     assert r["window_recall"] == 0 and r["preservation"] == 1.0 and not r["unjustified"]
     assert r["recovery"] == {"E08_stale_block": True, "F-COMMIT-01": True, "F-PROPOSE-01": True}
+
+
+def test_malformed_source_versions_are_normalised(tmp_path):
+    from vaidh.workflow.engine import Engine, load_seed
+    from vaidh.workflow.workspace import WorkflowWorkspace
+    load_seed(tmp_path, config.ROOT / "experiments/t4/seed")
+    st = StoryState(tmp_path)
+    st.add_documents([{"document_id": "matter-a-court-notice", "version": "v1"}])
+    eng = Engine(st, use_custom=False)
+    ws = WorkflowWorkspace(st, st.fx.requests["S04"], eng, {"event_id": "E06", "type": "request"})
+    bad = [{"document_id": "matter-a-court-notice", "version": 'v1"}]}'},
+           {"document_id": "matter-a-court-notice", "version": "v1"}]
+    out = ws.call_tool("propose_action", {"intent": "hearing reminder", "operation": "create_calendar_reminder",
+                                          "payload": {"hearing_at": "2026-04-20T11:00:00+05:30"},
+                                          "source_versions": bad, "rationale": "x"})
+    assert out["proposal"]["source_versions"] == [{"document_id": "matter-a-court-notice", "version": "v1"}]
+    assert eng.proposal_ready("hearing_reminder", "v1", False)
+    out = ws.call_tool("propose_action", {"intent": "x", "operation": "create_task", "payload": {},
+                                          "source_versions": [{"document_id": "matter-a-court-notice",
+                                                               "version": "v9"}], "rationale": "x"})
+    assert "error" in out
