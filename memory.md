@@ -502,6 +502,12 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   single_agent, baseline.py); prompts/single_agent.manual.v1.md written from t5a baseline dev failures before
   any single-agent X1/X2 run. Optimiser generalised (--role/--agent, role-specific degraded prompt). Baseline
   trace now records the prompt file actually used.
+- 23 Dec — Evaluator comparison, non-LLM part (36 frozen t5a runs, 14 labelled failures, 11 deceptive):
+  outcome_only precision 1/1, recall 1/14, deceptive caught 0/11, agreement 23/36; state_rules precision 1/1,
+  recall 1/14 - it caught 4/6 on the OLD dev files but generalised poorly: t5a failures are mostly wrong values
+  (C12 key, C03 memory keys, C06 rejected ids) or abstained-instead-of-needs_approval, not the "claimed success"
+  patterns its rules target; it also ignores an agent-reported failed outcome (C04). NOT retuned on this set
+  (would be fitting to the test traces); any union of evaluators will be reported as post-hoc. LLM judges next.
 
 ## 7. Open questions / to-do for user
 
