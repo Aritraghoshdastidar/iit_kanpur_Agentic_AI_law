@@ -243,7 +243,7 @@ class PlannedOrchestrator:
             problem = ws.check_citation({"source": ev.get("source", "court"), **ev}) if ev else "no evidence quote"
             decision = "reopen" if not problem and ch.get("kind") in (
                 "contradiction", "unsupported", "missing_qualification", "misread_context") else "wording_only"
-            tr.emit("plan", "challenge_raised", status=decision, kind=ch.get("kind"), target=ch.get("target"),
+            tr.emit("plan", "challenge_raised", status=decision, challenge_kind=ch.get("kind"), target=ch.get("target"),
                     explanation=str(ch.get("explanation"))[:400], evidence_problem=problem,
                     evidence_doc=(ev or {}).get("document_id"))
             if decision == "reopen":

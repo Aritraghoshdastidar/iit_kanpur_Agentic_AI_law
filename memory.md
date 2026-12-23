@@ -323,6 +323,10 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - 23 Dec — Smoke (scripted model, real retrieval incl. bge-m3): retrieve_read_metadata on R01 -> recon read the 3
   listed client versions + Kalathia lead + offered passage in context, 2 searches, 4 judgments read, verification
   fail -> repair -> pass, saved, scored. Tests 38/38. Run script experiments/t3/run.sh (~70 Gemini calls/trial).
+- 23 Dec — ❌ Offline test of the challenger (tests/test_challenge.py) caught a crash before any quota was spent:
+  Tracer.emit got 'kind' twice (challenge kind vs trace kind) -> ✅ renamed to challenge_kind; grep found no other
+  clash. Both paths now tested: verified evidence -> investigation_reopened + revised decision; unverifiable
+  quote -> wording_only, payload unchanged. Tests 40/40.
 
 ## 7. Open questions / to-do for user
 
