@@ -49,7 +49,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 |---|---|---|
 | P0 | Read spec, verify data, explain project, write plan | ✅ done (22 Dec) |
 | P1 | Foundation: sandbox store, permissions, 8 unit tools + 2 RAG retrievers, LLM client w/ accounting, tracer, common CLI adapter, single-agent baseline | ✅ done (22 Dec) — dev baseline 6/12 (+C05 post-fix) |
-| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 reopened (23 Dec): 4th approach adaptive_coverage built; final trials wait for Gemini quota reset (~13:30 IST) |
+| P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | ✅ done (23 Dec): adaptive_coverage 6/6 requests success in final trials t1y1-3 + C01/C02 pass |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
@@ -363,6 +363,26 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   recovery per fault, preservation, cost per window. Scripted reactive: recall 0.6 (misses window-only N2/N6, as
   expected), window recall 0. Run script experiments/t4/run.sh <tag> (~40–60 Gemini calls for 3 strategies).
   Tests 44/44.
+- 23 Dec — User supplied a second Gemini key (separate quota). .env: GEMINI_API_KEY = new key (active),
+  GEMINI_API_KEY_1 = first key (swap back after its reset ~13:30 IST). Test call OK. Started experiments/t1/finish.sh
+  (P2 final trials t1z1-3 + C01/C02 x2) on the new key.
+- 23 Dec — P2 final trials t1z1-3 (new key): C01/C02 4/4 PASS; S01 9/9 x3; S02 8/8, 7/8, 8/8 (t1z2 again
+  dropped notes_correction_from_v1 — keep-best alone did not prevent it).
+- 23 Dec — ❌ Root cause 1: nothing deterministic demanded the v1->v2 correction; the ledger only had it when the
+  model listed it. First rule ("dates in old version missing from new") found nothing because response v2 still
+  mentions 28 March -> ✅ sentence-level diff (StoryWorkspace.version_change_items): an old sentence whose closest
+  new sentence (ratio >= 0.6) has a different date => item "v1 said X; v2 says Y". Offline: flags exactly the
+  briefs that missed the item (t1z2, t1g2), passes the 3 that had it.
+- 23 Dec — ❌ Root cause 2 (live t1z4 with the rule: S02 7/8, missing research_note_by_11_april): all three
+  candidates had exactly one different coverage gap (repair fixed one, dropped another). -> ✅
+  PlannedOrchestrator._complete_coverage: after model repairs are spent, ledger items still missing are rendered
+  FROM THE LEDGER (grounded, with source) into next_steps / missing_evidence, then re-checked with the full
+  verifier (leak/permission/citation checks included); kept only if it reduces problems; traced as
+  coverage_completed. Offline: fixes t1z4, t1z2, t1g2 to 0 problems. tests/test_coverage_completion.py, 46/46.
+- 23 Dec — ✅ Final trials t1y1-3 (live Gemini): S01 9/9 and S02 8/8 in ALL three (6/6 requests success),
+  0 unverified citations, 0 leaks, 5-7 model calls per request. C01/C02 PASS (t1y1-common). Completion fired once
+  (t1y1 S01, added a ledger item about the internal reference A-CEDAR-741 from the petition: same matter, passed
+  leak checks — slight noise, noted for the report). P2 closed.
 
 ## 7. Open questions / to-do for user
 

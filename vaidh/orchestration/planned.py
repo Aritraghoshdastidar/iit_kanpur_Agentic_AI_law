@@ -292,9 +292,40 @@ class PlannedOrchestrator:
                            candidate=self._repairs)
             if len(problems) < len(best_problems):
                 best, best_problems = cand, problems
+        if best_problems and self.cfg.coverage:
+            best, best_problems = self._complete_coverage(ws, best, best_problems)
         ws.tracer.emit("plan", "candidate_kept", status="pass" if not best_problems else "fail",
                        remaining=best_problems)
         return best
+
+    def _complete_coverage(self, ws, payload: dict, problems: list[str]) -> tuple[dict, list[str]]:
+        """Deterministic last step once model repairs are spent: ledger items still missing are rendered from the
+        ledger itself (grounded in records read, with their source) into next_steps / missing_evidence. Only
+        coverage gaps are completed this way; any other failed check stays a failure."""
+        missing = [it for it in self.ledger if coverage_problems(payload, [it])]
+        if not missing:
+            return payload, problems
+        out = {**payload, "next_steps": list(payload.get("next_steps") or []),
+               "missing_evidence": list(payload.get("missing_evidence") or [])}
+        added = []
+        for it in missing:
+            what = it.get("what", "")
+            if it.get("anchors"):
+                what += " (" + ", ".join(a for a in it["anchors"] if a.lower() not in what.lower()) + ")"
+            line = (f"{it.get('who', '')}: {what}" + (f" - due {it['due']}" if it.get("due") and
+                    str(it["due"]).lower() not in what.lower() else "") +
+                    f"; status {it.get('status', 'open')} [source: {it.get('source', '?')}]")
+            if it.get("kind") == "version_change":
+                line = f"Correction between versions - {line}"
+            elif it.get("kind") == "open_item" and it.get("pattern"):
+                line = f"{it.get('must_state', line)}: {line}"
+            key = "missing_evidence" if it.get("kind") in ("open_item", "missing") else "next_steps"
+            out[key].append(line.strip(": ").replace(" ()", ""))
+            added.append(line)
+        out, after = self._check(ws, out)
+        ws.tracer.emit("plan", "coverage_completed", status="pass" if not after else "fail", added=added,
+                       remaining=after)
+        return (out, after) if len(after) < len(problems) else (payload, problems)
 
     def _build_ledger(self, ws) -> list[dict]:
         """One model call over the client records read so far + deterministic workspace items."""

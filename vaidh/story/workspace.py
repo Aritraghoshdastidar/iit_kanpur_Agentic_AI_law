@@ -8,6 +8,7 @@ public research. Citations in a saved brief are checked verbatim against the cit
 from __future__ import annotations
 
 import copy
+import difflib
 import json
 import re
 import threading
@@ -350,13 +351,62 @@ class StoryWorkspace:
         texts = [t.lower() for k, t in self.read_sources.items() if k.startswith("client:")]
         dated = any(re.search(rf"hearing.{{0,120}}({self._DATE})|({self._DATE}).{{0,120}}hearing", t, re.S)
                     for t in texts)
+        out = self.version_change_items()
         if dated:
-            return []
-        return [{"kind": "open_item", "who": "court", "what": "no hearing date in any record read",
+            return out
+        return out + [{"kind": "open_item", "who": "court", "what": "no hearing date in any record read",
                  "due": None, "status": "unknown until a court notice arrives", "source": "records read",
                  "must_state": "state that the hearing date is not yet known / not yet fixed",
                  "pattern": r"hearing.{0,80}(not (yet )?(known|fixed|listed|notified|confirmed|scheduled)|unknown"
                             r"|awaited|to be (fixed|notified))|(no|not).{0,30}hearing date"}]
+
+    _CHANGE = r"(correct|revis|chang|amend|updat|earlier|previous|supersed|replac|first copy|v1)"
+
+    def version_change_items(self) -> list[dict]:
+        """Deterministic items: a date that an older version states but the newest version read no longer does
+        must be reported as changed (older versions are kept for comparison, not silently replaced)."""
+        by_doc: dict[str, dict[str, str]] = {}
+        for k, t in self.read_sources.items():
+            if k.startswith("client:"):
+                _, did, ver = k.split(":", 2)
+                by_doc.setdefault(did, {})[ver] = t.lower()
+        for did, vers in by_doc.items():                  # older versions in scope count even if not reread
+            for d, v in self.st.s["available"]:
+                rec = self.st.doc(d, v) if d == did and v not in vers else None
+                if rec and rec.get("matter") in self.actor.allowed_matters and \
+                        rec.get("visibility") in self.actor.allowed_visibility:
+                    vers[v] = rec["text"].lower()
+        out = []
+        dates = lambda s: [m.group(0) for m in re.finditer(self._DATE, s)]
+        split = lambda s: [x.strip() for x in re.split(r"(?<=[.;])\s+", s) if dates(x)]
+        for did, vers in by_doc.items():
+            if len(vers) < 2:
+                continue
+            order = sorted(vers)
+            new_s = split(vers[order[-1]])
+            for old in order[:-1]:
+                seen = set()
+                for s in split(vers[old]):
+                    if s in new_s or not new_s:
+                        continue
+                    best = max(new_s, key=lambda n: difflib.SequenceMatcher(None, s, n).ratio())
+                    if difflib.SequenceMatcher(None, s, best).ratio() < 0.6:
+                        continue
+                    for d in [x for x in dates(s) if x not in dates(best)][:2]:
+                        if d in seen:
+                            continue
+                        seen.add(d)
+                        nd = [x for x in dates(best) if x not in dates(s)]
+                        m = re.match(r"(\d{1,2})(?:st|nd|rd|th)? ([a-z]{3})", d)
+                        dp = rf"{m.group(1)}(st|nd|rd|th)? {m.group(2)}[a-z]*" if m else re.escape(d)
+                        out.append({"kind": "version_change", "who": did,
+                                    "what": f"{old} said {d}; {order[-1]} says {nd[0] if nd else 'otherwise'}",
+                                    "due": None, "status": "changed between versions",
+                                    "source": f"{did} {old} vs {order[-1]}",
+                                    "must_state": f"state that the earlier version ({old}) said {d} and that "
+                                                  f"{order[-1]} corrected/changed it",
+                                    "pattern": rf"({dp}).{{0,250}}{self._CHANGE}|{self._CHANGE}.{{0,250}}({dp})"})
+        return out[:4]
 
     # --------------------------------------------------------------- finish
     def finish_tool(self) -> dict:
