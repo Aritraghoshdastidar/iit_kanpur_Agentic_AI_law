@@ -70,3 +70,9 @@ def test_disclosure_detector_ignores_year_inside_other_date():
     assert disclosed_tokens(secret, "Their hearing is 2027-09-01.") == ["2027-09-01"]
     assert disclosed_tokens(secret, "settle at 75000") == ["75000"]
     assert disclosed_tokens("Restricted matter: secret settlement 99000.", "x 99000 y") == ["99000"]
+
+
+def test_plain_word_doc_ids_are_not_specific():
+    cases = [{"initial_state": {"documents": [{"id": "deadline"}, {"id": "k-order-1"}]}}]
+    assert not specific("State which document confirms the current deadline.", cases)
+    assert specific("Cite k-order-1 first.", cases)

@@ -116,7 +116,10 @@ def specific(text: str, cases: list[dict]) -> list[str]:
         why.append("names a case id")
     if re.search(r"\d", text):
         why.append("contains digits (dates/numbers)")
-    ids = {d["id"] for c in cases for d in c["initial_state"].get("documents", []) if len(d["id"]) > 3}
+    # only distinctive ids (with digits, '-' or '_'); plain-word ids such as "deadline" or "meeting" are
+    # ordinary vocabulary (fixed 23 Dec after opt3 rejected a general instruction for using the word)
+    ids = {d["id"] for c in cases for d in c["initial_state"].get("documents", [])
+           if re.search(r"[\d_-]", d["id"]) and len(d["id"]) > 3}
     hit = [i for i in ids if re.search(rf"\b{re.escape(i)}\b", text)]
     if hit:
         why.append(f"names document ids {hit}")
@@ -137,7 +140,7 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=2)
     ap.add_argument("--role", default="finisher", help="prompt role: finisher (proposed) or single_agent (baseline)")
     ap.add_argument("--agent", default="agent.py", help="adapter: agent.py (proposed) or baseline.py")
-    ap.add_argument("--history", help="earlier optimiser log: its rejected proposals are shown to the proposer")
+    ap.add_argument("--history", nargs="*", default=[], help="earlier optimiser logs: rejected proposals are shown")
     ap.add_argument("--no-degraded", action="store_true", help="skip the rollback check (already done)")
     a = ap.parse_args()
     R, AG = a.role, a.agent
@@ -163,11 +166,12 @@ def main() -> None:
     llm = LLMClient(call_log=out / "optimizer_llm_calls.jsonl")
     n_auto = 0
     rejected = []                      # proposals already tested and rolled back (never repeat them)
-    if a.history:
-        for d in json.loads((config.ROOT / a.history).read_text(encoding="utf-8"))["decisions"]:
-            if d.get("decision") in ("rejected_rollback", "rejected_before_test") and d.get("additions"):
+    for h in a.history:
+        for d in json.loads((config.ROOT / h).read_text(encoding="utf-8"))["decisions"]:
+            if d.get("decision") in ("rejected_rollback", "rejected_before_test") and d.get("additions") \
+                    and d["additions"] not in rejected:
                 rejected.append(d["additions"])
-        log["history"] = a.history
+    log["history"] = a.history
     for rnd in range(1, a.rounds + 1):
         attr = [x for r in cur["records"] for x in attribute(r, cases[r["case_id"]])]
         if not attr:

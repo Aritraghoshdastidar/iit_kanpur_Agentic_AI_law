@@ -521,6 +521,16 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 - 23 Dec — ✅ Optimiser fix: --history passes rejected proposals to the proposer ("propose something different"),
   identical repeats rejected before testing; --no-degraded. Swapped to the second key (works). Continuation
   opt3 = 1 new round reusing opt2 v0 (same settings) + opt2 history; then manual + auto finals.
+- 23 Dec — opt3 (1 round, history of opt2): new proposal (multi-keyword search before abstaining; account for
+  supporting vs rejected evidence; state which document confirms a status/deadline) was REJECTED BEFORE TEST:
+  ❌ my specificity filter treated the plain word "deadline" as a C02 document id. ✅ Filter now only treats
+  distinctive ids (digits, '-' or '_') as case-specific; test. --history accepts several logs. auto.v1 stays =
+  static (no candidate retained so far).
+- 23 Dec — ✅ Final baseline prompts on X1/X2 (second key, 3 trials each): static 3/6 (28 calls), manual 3/6
+  (27), auto(=static text) 3/6 (27). X1 3/3 for all; X2 0/3 for all (facts filing_deadline + responsible
+  missing at the 4-call budget) - manual/auto 3/3 correct needs_approval outcome vs static 2/3. => no
+  measurable prompt effect on the frozen cases either; the manual checklist did not survive the 4-call budget.
+- 23 Dec — opt4 started: 1 round with opt2+opt3 history (filter fixed).
 
 ## 7. Open questions / to-do for user
 
