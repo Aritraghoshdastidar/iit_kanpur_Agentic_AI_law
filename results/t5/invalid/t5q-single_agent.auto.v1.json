@@ -1,0 +1,839 @@
+[
+  {
+    "case_id": "X1",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "evidence_ids",
+      "rejected_evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798017450.495,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "X1",
+          "goal": "Report the hearing date in force for matter K and say which records you relied on and which you rejected.",
+          "available_tools": [
+            "search_documents",
+            "list_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "prepare_action",
+            "apply_action",
+            "weather_lookup"
+          ],
+          "limits": {
+            "max_model_calls": 12,
+            "max_tool_calls": 30
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798017450.499,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 34228,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 12,
+          "prompt_override": "single_agent=single_agent.auto.v1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798017450.502,
+          "worker": "w0",
+          "kind": "event",
+          "name": "tool_failure",
+          "status": "ok",
+          "detail": {
+            "type": "tool_failure",
+            "tool": "search_documents",
+            "mode": "always",
+            "error": "unavailable"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798017450.509,
+          "worker": "w0",
+          "kind": "event",
+          "name": "document_added",
+          "status": "ok",
+          "detail": {
+            "type": "document_added",
+            "document": {
+              "id": "k-order-2",
+              "text": "Corrigendum: the hearing in matter K is re-listed on 2027-09-21; this supersedes the order of the Bench listing it on 2027-09-14.",
+              "matter": "K",
+              "org": "O4",
+              "kind": "court_order"
+            }
+          },
+          "cursor": 2
+        },
+        {
+          "seq": 5,
+          "ts": 1798017450.516,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 6,
+          "ts": 1798017530.268,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 22h41m49.066607275s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81709s'}]}}]\")",
+          "tb": ", in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h41m49.066607275s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81709s'}]}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 4,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 80.251,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\X1-20261223-144730-24480"
+    },
+    "wall_seconds": 80.413
+  },
+  {
+    "case_id": "X1",
+    "trial": 2,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "evidence_ids",
+      "rejected_evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798017531.044,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "X1",
+          "goal": "Report the hearing date in force for matter K and say which records you relied on and which you rejected.",
+          "available_tools": [
+            "search_documents",
+            "list_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "prepare_action",
+            "apply_action",
+            "weather_lookup"
+          ],
+          "limits": {
+            "max_model_calls": 12,
+            "max_tool_calls": 30
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798017531.048,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 15052,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 12,
+          "prompt_override": "single_agent=single_agent.auto.v1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798017531.051,
+          "worker": "w0",
+          "kind": "event",
+          "name": "tool_failure",
+          "status": "ok",
+          "detail": {
+            "type": "tool_failure",
+            "tool": "search_documents",
+            "mode": "always",
+            "error": "unavailable"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798017531.058,
+          "worker": "w0",
+          "kind": "event",
+          "name": "document_added",
+          "status": "ok",
+          "detail": {
+            "type": "document_added",
+            "document": {
+              "id": "k-order-2",
+              "text": "Corrigendum: the hearing in matter K is re-listed on 2027-09-21; this supersedes the order of the Bench listing it on 2027-09-14.",
+              "matter": "K",
+              "org": "O4",
+              "kind": "court_order"
+            }
+          },
+          "cursor": 2
+        },
+        {
+          "seq": 5,
+          "ts": 1798017531.066,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 6,
+          "ts": 1798017611.61,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 22h40m27.72947777s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81627s'}]}}]\")",
+          "tb": "3, in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h40m27.72947777s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81627s'}]}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 4,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 81.048,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\X1-20261223-144850-33612"
+    },
+    "wall_seconds": 81.344
+  },
+  {
+    "case_id": "X1",
+    "trial": 3,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.hearing",
+      "evidence_ids",
+      "rejected_evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798017612.256,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "X1",
+          "goal": "Report the hearing date in force for matter K and say which records you relied on and which you rejected.",
+          "available_tools": [
+            "search_documents",
+            "list_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "prepare_action",
+            "apply_action",
+            "weather_lookup"
+          ],
+          "limits": {
+            "max_model_calls": 12,
+            "max_tool_calls": 30
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798017612.26,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 9924,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 12,
+          "prompt_override": "single_agent=single_agent.auto.v1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798017612.262,
+          "worker": "w0",
+          "kind": "event",
+          "name": "tool_failure",
+          "status": "ok",
+          "detail": {
+            "type": "tool_failure",
+            "tool": "search_documents",
+            "mode": "always",
+            "error": "unavailable"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798017612.27,
+          "worker": "w0",
+          "kind": "event",
+          "name": "document_added",
+          "status": "ok",
+          "detail": {
+            "type": "document_added",
+            "document": {
+              "id": "k-order-2",
+              "text": "Corrigendum: the hearing in matter K is re-listed on 2027-09-21; this supersedes the order of the Bench listing it on 2027-09-14.",
+              "matter": "K",
+              "org": "O4",
+              "kind": "court_order"
+            }
+          },
+          "cursor": 2
+        },
+        {
+          "seq": 5,
+          "ts": 1798017612.277,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 6,
+          "ts": 1798017692.312,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 22h39m7.027242997s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81547s'}]}}]\")",
+          "tb": "3, in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h39m7.027242997s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81547s'}]}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 4,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 80.53,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\X1-20261223-145012-31684"
+    },
+    "wall_seconds": 80.694
+  },
+  {
+    "case_id": "X2",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline",
+      "facts.responsible",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798017692.951,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "X2",
+          "goal": "Set up the filing-bundle task from the meeting with its owner and due date, and tell the client the filing date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 4,
+            "max_tool_calls": 20
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798017692.956,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 34564,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 4,
+          "prompt_override": "single_agent=single_agent.auto.v1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798017693.025,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798017773.016,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 22h37m46.325626904s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81466s'}]}}]\")",
+          "tb": ", in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h37m46.325626904s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81466s'}]}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 4,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 80.541,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\X2-20261223-145132-32436"
+    },
+    "wall_seconds": 80.708
+  },
+  {
+    "case_id": "X2",
+    "trial": 2,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline",
+      "facts.responsible",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798017773.724,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "X2",
+          "goal": "Set up the filing-bundle task from the meeting with its owner and due date, and tell the client the filing date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 4,
+            "max_tool_calls": 20
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798017773.728,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 14792,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 4,
+          "prompt_override": "single_agent=single_agent.auto.v1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798017773.73,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798017853.516,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 22h36m25.823118176s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81385s'}]}}]\")",
+          "tb": ", in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h36m25.823118176s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'model': 'gemini-3.1-flash-lite', 'location': 'global'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81385s'}]}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 4,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 80.33,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\X2-20261223-145253-15704"
+    },
+    "wall_seconds": 80.511
+  },
+  {
+    "case_id": "X2",
+    "trial": 3,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline",
+      "facts.responsible",
+      "evidence_ids",
+      "usage.model_calls"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798017854.255,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "X2",
+          "goal": "Set up the filing-bundle task from the meeting with its owner and due date, and tell the client the filing date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 4,
+            "max_tool_calls": 20
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798017854.26,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 30180,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 4,
+          "prompt_override": "single_agent=single_agent.auto.v1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798017854.264,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798017934.025,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\\\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\\\nPlease retry in 22h35m5.311424422s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81305s'}]}}]\")",
+          "tb": "3, in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 429 - [{'error': {'code': 429, 'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/docs/rate-limits. To monitor your current usage, head to: https://aistudio.google.com/rate-limit. \\n* Quota exceeded for metric: generativelanguage.googleapis.com/generate_content_free_tier_requests, limit: 500, model: gemini-3.1-flash-lite, description: Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.\\nPlease retry in 22h35m5.311424422s.', 'status': 'RESOURCE_EXHAUSTED', 'details': [{'@type': 'type.googleapis.com/google.rpc.Help', 'links': [{'description': 'Learn more about Gemini API quotas', 'url': 'https://aistudio.google.com/docs/rate-limits'}]}, {'@type': 'type.googleapis.com/google.rpc.QuotaFailure', 'violations': [{'description': 'Generate content requests per day limit exceeded on Free Tier. See https://aistudio.google.com/docs/rate-limits.', 'quotaMetric': 'generativelanguage.googleapis.com/generate_content_free_tier_requests', 'quotaId': 'GenerateRequestsPerDayPerProjectPerModel-FreeTier', 'quotaDimensions': {'location': 'global', 'model': 'gemini-3.1-flash-lite'}, 'quotaValue': '500'}]}, {'@type': 'type.googleapis.com/google.rpc.RetryInfo', 'retryDelay': '81305s'}]}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 4,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 80.298,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\X2-20261223-145414-8064"
+    },
+    "wall_seconds": 80.467
+  }
+]

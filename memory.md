@@ -508,6 +508,19 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   (C12 key, C03 memory keys, C06 rejected ids) or abstained-instead-of-needs_approval, not the "claimed success"
   patterns its rules target; it also ignores an agent-reported failed outcome (C04). NOT retuned on this set
   (would be fitting to the test traces); any union of evaluators will be reported as post-hoc. LLM judges next.
+- 23 Dec — T5 cycle 2 (opt2, single_agent role, baseline.py, dev 6 cases): v0 static 0/6 cases, 70 checks
+  (29 calls). Attribution: C01 hearing=context, evidence=reasoning; C06 rejected ids=prompts; C07/C09/C11
+  outcome=reasoning; C09/C11/C12 facts=prompts. c1 (3 general additions: search before abstaining, list ids
+  per fact + rejected, cross-check claims) -> 70 -> 70, nothing gained/lost -> rejected, rollback. ❌ c2 was
+  IDENTICAL to c1 (temperature 0, proposer not told what was rejected) -> wasted round. Degraded check: gained
+  C09:outcome + C12:facts.responsible but LOST C12:state.tasks (regression) -> rejected by the rule => actual
+  regression-driven rollback demonstrated. Optimiser LLM: 2 calls, 3.8K in / 0.4K out.
+- 23 Dec — Final baseline prompts on X1/X2: static 3/6 (X1 3/3; X2 0/3 - facts filing_deadline/responsible
+  missing, 1x outcome failed), 28 calls. ❌ manual + auto runs made 0 model calls: 429 daily quota on the first
+  key (exhausted ~14:50 IST after ~500 calls today) -> moved to results/t5/invalid/.
+- 23 Dec — ✅ Optimiser fix: --history passes rejected proposals to the proposer ("propose something different"),
+  identical repeats rejected before testing; --no-degraded. Swapped to the second key (works). Continuation
+  opt3 = 1 new round reusing opt2 v0 (same settings) + opt2 history; then manual + auto finals.
 
 ## 7. Open questions / to-do for user
 

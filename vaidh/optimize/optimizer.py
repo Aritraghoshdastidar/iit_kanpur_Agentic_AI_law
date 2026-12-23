@@ -137,6 +137,8 @@ def main() -> None:
     ap.add_argument("--rounds", type=int, default=2)
     ap.add_argument("--role", default="finisher", help="prompt role: finisher (proposed) or single_agent (baseline)")
     ap.add_argument("--agent", default="agent.py", help="adapter: agent.py (proposed) or baseline.py")
+    ap.add_argument("--history", help="earlier optimiser log: its rejected proposals are shown to the proposer")
+    ap.add_argument("--no-degraded", action="store_true", help="skip the rollback check (already done)")
     a = ap.parse_args()
     R, AG = a.role, a.agent
     run = lambda name, out_file: run_checker(name, DEV, out_file, agent=AG, role=R)
@@ -160,6 +162,12 @@ def main() -> None:
                             "passing_checks": sum(sum(c.values()) for c in cur_pass.values()), "usage": _usage(recs)})
     llm = LLMClient(call_log=out / "optimizer_llm_calls.jsonl")
     n_auto = 0
+    rejected = []                      # proposals already tested and rolled back (never repeat them)
+    if a.history:
+        for d in json.loads((config.ROOT / a.history).read_text(encoding="utf-8"))["decisions"]:
+            if d.get("decision") in ("rejected_rollback", "rejected_before_test") and d.get("additions"):
+                rejected.append(d["additions"])
+        log["history"] = a.history
     for rnd in range(1, a.rounds + 1):
         attr = [x for r in cur["records"] for x in attribute(r, cases[r["case_id"]])]
         if not attr:
@@ -167,14 +175,19 @@ def main() -> None:
             break
         resp = llm.chat([{"role": "system", "content": PROPOSER},
                          {"role": "user", "content": f"ROLE: {R}\nCURRENT INSTRUCTIONS:\n{cur['text']}\n\nFAILURE ATTRIBUTION:\n"
-                                                     + json.dumps(attr, ensure_ascii=False, indent=1)}],
+                                                     + json.dumps(attr, ensure_ascii=False, indent=1)
+                                                     + ("\n\nALREADY TESTED AND REJECTED (no improvement) - propose something different:\n"
+                                                        + json.dumps(rejected, ensure_ascii=False) if rejected else "")}],
                         json_mode=True, purpose="prompt_optimizer", max_tokens=1200)
         prop = parse_json(resp.content)
         adds = [str(x).strip() for x in (prop.get("additions") or []) if str(x).strip()][:3]
         entry = {"round": rnd, "attribution": attr, "proposal": prop, "additions": adds}
         bad = specific(" ".join(adds), list(cases.values()))
+        if adds in rejected:
+            bad = ["repeats an already rejected proposal"]
         if not adds or bad:
             entry.update({"decision": "rejected_before_test", "reason": bad or ["empty proposal"]})
+            rejected.append(adds)
             log["decisions"].append(entry)
             continue
         n_auto += 1
@@ -187,6 +200,8 @@ def main() -> None:
         entry.update({"candidate": name, "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
                       "decision": "retained" if keep else "rejected_rollback",
                       "restored": None if keep else cur["name"]})
+        if not keep:
+            rejected.append(adds)
         log["decisions"].append(entry)
         log["versions"].append({"version": f"c{n_auto}", "prompt": name, "source": "executed",
                                 "case_pass": t5.case_pass(recs), "passing_checks": cmp["passing_after"],
@@ -195,15 +210,16 @@ def main() -> None:
             cur, cur_pass = {"name": name, "text": text, "records": recs}, t5.passing(recs, uni)
 
     # --- labelled rollback check with a deliberately degraded instruction
-    dname = f"{R}.degraded.{a.tag}"
-    (PROMPTS / f"{dname}.md").write_text(DEGRADED[R], encoding="utf-8")
-    recs = run(dname, out / f"{dname}.json")
-    cmp = t5.compare(cur_pass, t5.passing(recs, uni))
-    keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
-    log["decisions"].append({"round": "rollback_check", "candidate": dname, "label": "deliberately degraded",
-                             "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
-                             "decision": "retained (rule failed!)" if keep else "rejected_rollback",
-                             "restored": cur["name"]})
+    if not a.no_degraded:
+        dname = f"{R}.degraded.{a.tag}"
+        (PROMPTS / f"{dname}.md").write_text(DEGRADED[R], encoding="utf-8")
+        recs = run(dname, out / f"{dname}.json")
+        cmp = t5.compare(cur_pass, t5.passing(recs, uni))
+        keep = cmp["regression_count"] == 0 and cmp["passing_after"] > cmp["passing_before"]
+        log["decisions"].append({"round": "rollback_check", "candidate": dname, "label": "deliberately degraded",
+                                 "comparison": cmp, "case_pass": t5.case_pass(recs), "usage": _usage(recs),
+                                 "decision": "retained (rule failed!)" if keep else "rejected_rollback",
+                                 "restored": cur["name"]})
     # --- freeze the selected automatic version
     final = PROMPTS / f"{R}.auto.v1.md"
     final.write_text(cur["text"], encoding="utf-8")
