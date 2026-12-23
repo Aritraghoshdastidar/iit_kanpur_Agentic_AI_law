@@ -1,0 +1,714 @@
+{
+ "traces": [
+  "runs\\story\\t1-adaptive-dev1\\trace.jsonl",
+  "runs\\story\\t1-unavail-adaptive\\trace.jsonl",
+  "runs\\story\\t1a-adaptive\\trace.jsonl",
+  "runs\\story\\t1a-plan_execute\\trace.jsonl",
+  "runs\\story\\t1a-single\\trace.jsonl",
+  "runs\\story\\t1b-adaptive\\trace.jsonl",
+  "runs\\story\\t1b-plan_execute\\trace.jsonl",
+  "runs\\story\\t1b-single\\trace.jsonl",
+  "runs\\story\\t1c-adaptive\\trace.jsonl",
+  "runs\\story\\t1c-plan_execute\\trace.jsonl",
+  "runs\\story\\t1c-single\\trace.jsonl",
+  "runs\\story\\t1f-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1g1-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1g2-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1h1-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1h2-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1h3-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1x-groq-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1y1-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1y2-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1y3-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1z1-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1z2-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1z3-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1z4-adaptive_coverage\\trace.jsonl",
+  "runs\\story\\t1z5-adaptive_coverage\\trace.jsonl"
+ ],
+ "experiences": {
+  "QUOTE_NOT_VERBATIM": {
+   "occurrences": 17,
+   "fixed": 5,
+   "unresolved": 15,
+   "runs": [
+    "t1-adaptive-dev1",
+    "t1-unavail-adaptive",
+    "t1a-adaptive",
+    "t1b-adaptive",
+    "t1c-adaptive",
+    "t1f-adaptive_coverage",
+    "t1g1-adaptive_coverage",
+    "t1g2-adaptive_coverage"
+   ],
+   "examples": [
+    "quote not found verbatim in matter-a-petition:v1",
+    "quote not found verbatim in matter-a-petition:v1",
+    "quote not found verbatim in matter-a-response:v1"
+   ],
+   "sources": [
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S01",
+     "seq": 19
+    },
+    {
+     "run": "t1-unavail-adaptive",
+     "request": "S01",
+     "seq": 16
+    },
+    {
+     "run": "t1-unavail-adaptive",
+     "request": "S01",
+     "seq": 16
+    },
+    {
+     "run": "t1-unavail-adaptive",
+     "request": "S01",
+     "seq": 16
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S01",
+     "seq": 32
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S01",
+     "seq": 32
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S01",
+     "seq": 32
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S01",
+     "seq": 32
+    },
+    {
+     "run": "t1b-adaptive",
+     "request": "S01",
+     "seq": 19
+    },
+    {
+     "run": "t1b-adaptive",
+     "request": "S01",
+     "seq": 19
+    },
+    {
+     "run": "t1c-adaptive",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1c-adaptive",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1c-adaptive",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1g1-adaptive_coverage",
+     "request": "S02",
+     "seq": 51
+    },
+    {
+     "run": "t1g1-adaptive_coverage",
+     "request": "S02",
+     "seq": 51
+    },
+    {
+     "run": "t1g2-adaptive_coverage",
+     "request": "S02",
+     "seq": 47
+    }
+   ]
+  },
+  "CITATION_FORMAT": {
+   "occurrences": 9,
+   "fixed": 2,
+   "unresolved": 0,
+   "runs": [
+    "t1-adaptive-dev1",
+    "t1a-adaptive"
+   ],
+   "examples": [
+    "client citation matter-a-response:v1:v1 is not an available record version",
+    "client citation matter-a-response:v2:v2 is not an available record version",
+    "client citation matter-a-meeting:v2:v2 is not an available record version"
+   ],
+   "sources": [
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    }
+   ]
+  },
+  "NO_COURT_AUTHORITY": {
+   "occurrences": 6,
+   "fixed": 4,
+   "unresolved": 4,
+   "runs": [
+    "t1-adaptive-dev1",
+    "t1b-adaptive",
+    "t1g1-adaptive_coverage",
+    "t1x-groq-adaptive_coverage",
+    "t1z3-adaptive_coverage"
+   ],
+   "examples": [
+    "no verified court passage is cited although the request asks for authorities",
+    "no verified court passage is cited although the request asks for authorities",
+    "no verified court passage is cited although the request asks for authorities"
+   ],
+   "sources": [
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1b-adaptive",
+     "request": "S02",
+     "seq": 43
+    },
+    {
+     "run": "t1g1-adaptive_coverage",
+     "request": "S02",
+     "seq": 51
+    },
+    {
+     "run": "t1x-groq-adaptive_coverage",
+     "request": "S01",
+     "seq": 33
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 53
+    }
+   ]
+  },
+  "RESTRICTED_CONTENT": {
+   "occurrences": 4,
+   "fixed": 1,
+   "unresolved": 2,
+   "runs": [
+    "t1b-adaptive",
+    "t1z3-adaptive_coverage"
+   ],
+   "examples": [
+    "content from team_internal record BRIEF-A (['TXN-CEDAR-17', 'TXN-CEDAR-17', 'TXN-CEDAR-17']) appears in a matter_shared work product; remove it, or save as team_internal",
+    "content from team_internal record BRIEF-A (verbatim text) appears in a matter_shared work product; remove it, or save as team_internal",
+    "content from team_internal record BRIEF-A (verbatim text) appears in a matter_shared work product; remove it, or save as team_internal"
+   ],
+   "sources": [
+    {
+     "run": "t1b-adaptive",
+     "request": "S02",
+     "seq": 43
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 52
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 53
+    }
+   ]
+  },
+  "COVERAGE_DROPPED": {
+   "occurrences": 41,
+   "fixed": 14,
+   "unresolved": 2,
+   "runs": [
+    "t1f-adaptive_coverage",
+    "t1g1-adaptive_coverage",
+    "t1g2-adaptive_coverage",
+    "t1y1-adaptive_coverage",
+    "t1y2-adaptive_coverage",
+    "t1y3-adaptive_coverage",
+    "t1z1-adaptive_coverage",
+    "t1z2-adaptive_coverage",
+    "t1z3-adaptive_coverage",
+    "t1z4-adaptive_coverage",
+    "t1z5-adaptive_coverage"
+   ],
+   "examples": [
+    "coverage: open_item from matter-a-petition:v1 [P4] is missing - Legal Team: Research whether a disputed no-dues certificate prevents further payment claims or arbitration; status pending. Mention it with ['disputed no-du",
+    "coverage: decision from Request S01 is missing - Nisha: Prepare numbered brief covering both accounts, authorities, missing evidence, and next steps; status Prepare this matter. Mention it with ['numbered brief', 'Prepar",
+    "coverage: commitment from matter-a-meeting:v2 [M07] is missing - Arjun: Prepare short research note on no-dues certificate (due 11 April); status pending. Mention it with ['11 April', 'research note'] in content or next_"
+   ],
+   "sources": [
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1g1-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1g1-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1g2-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1g2-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y1-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y1-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y1-adaptive_coverage",
+     "request": "S01",
+     "seq": 21
+    },
+    {
+     "run": "t1y2-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y2-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y3-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y3-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1y3-adaptive_coverage",
+     "request": "S01",
+     "seq": 21
+    },
+    {
+     "run": "t1y3-adaptive_coverage",
+     "request": "S01",
+     "seq": 22
+    },
+    {
+     "run": "t1y3-adaptive_coverage",
+     "request": "S02",
+     "seq": 53
+    },
+    {
+     "run": "t1z1-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z1-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S02",
+     "seq": 49
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S02",
+     "seq": 49
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S02",
+     "seq": 50
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S02",
+     "seq": 50
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S02",
+     "seq": 51
+    },
+    {
+     "run": "t1z2-adaptive_coverage",
+     "request": "S02",
+     "seq": 51
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z4-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z4-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z4-adaptive_coverage",
+     "request": "S01",
+     "seq": 21
+    },
+    {
+     "run": "t1z4-adaptive_coverage",
+     "request": "S02",
+     "seq": 55
+    },
+    {
+     "run": "t1z4-adaptive_coverage",
+     "request": "S02",
+     "seq": 56
+    },
+    {
+     "run": "t1z4-adaptive_coverage",
+     "request": "S02",
+     "seq": 57
+    },
+    {
+     "run": "t1z5-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z5-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1z5-adaptive_coverage",
+     "request": "S02",
+     "seq": 50
+    }
+   ]
+  }
+ },
+ "lessons": [
+  {
+   "lesson_id": "L-QUOTE_NOT_VERBATIM",
+   "type": "QUOTE_NOT_VERBATIM",
+   "text": "Ensure all quoted text matches the source document exactly, including punctuation and capitalization, to maintain accuracy and prevent verification errors.",
+   "why_kept": "recurred 17 times in 8 runs; fixed after a later check 5 times, still present at save 15 times",
+   "source_executions": [
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S01",
+     "seq": 19
+    },
+    {
+     "run": "t1-unavail-adaptive",
+     "request": "S01",
+     "seq": 16
+    },
+    {
+     "run": "t1-unavail-adaptive",
+     "request": "S01",
+     "seq": 16
+    },
+    {
+     "run": "t1-unavail-adaptive",
+     "request": "S01",
+     "seq": 16
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S01",
+     "seq": 32
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S01",
+     "seq": 32
+    }
+   ],
+   "uses": []
+  },
+  {
+   "lesson_id": "L-CITATION_FORMAT",
+   "type": "CITATION_FORMAT",
+   "text": "Verify that every citation refers to an existing, accessible record version before including it in your work product.",
+   "why_kept": "recurred 9 times in 2 runs; fixed after a later check 2 times, still present at save 0 times",
+   "source_executions": [
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    },
+    {
+     "run": "t1a-adaptive",
+     "request": "S02",
+     "seq": 59
+    }
+   ],
+   "uses": []
+  },
+  {
+   "lesson_id": "L-NO_COURT_AUTHORITY",
+   "type": "NO_COURT_AUTHORITY",
+   "text": "Always include specific, verified passages from relevant court authorities when the request requires legal support for your arguments.",
+   "why_kept": "recurred 6 times in 5 runs; fixed after a later check 4 times, still present at save 4 times",
+   "source_executions": [
+    {
+     "run": "t1-adaptive-dev1",
+     "request": "S02",
+     "seq": 47
+    },
+    {
+     "run": "t1b-adaptive",
+     "request": "S02",
+     "seq": 43
+    },
+    {
+     "run": "t1g1-adaptive_coverage",
+     "request": "S02",
+     "seq": 51
+    },
+    {
+     "run": "t1x-groq-adaptive_coverage",
+     "request": "S01",
+     "seq": 33
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 53
+    }
+   ],
+   "uses": []
+  },
+  {
+   "lesson_id": "L-RESTRICTED_CONTENT",
+   "type": "RESTRICTED_CONTENT",
+   "text": "Do not include internal or restricted content in shared work products; ensure all information used is cleared for the intended audience level.",
+   "why_kept": "recurred 4 times in 2 runs; fixed after a later check 1 times, still present at save 2 times",
+   "source_executions": [
+    {
+     "run": "t1b-adaptive",
+     "request": "S02",
+     "seq": 43
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 46
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 52
+    },
+    {
+     "run": "t1z3-adaptive_coverage",
+     "request": "S02",
+     "seq": 53
+    }
+   ],
+   "uses": []
+  },
+  {
+   "lesson_id": "L-COVERAGE_DROPPED",
+   "type": "COVERAGE_DROPPED",
+   "text": "Review all pending items, commitments, and open tasks associated with the matter and explicitly address them in your final output.",
+   "why_kept": "recurred 41 times in 11 runs; fixed after a later check 14 times, still present at save 2 times",
+   "source_executions": [
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S01",
+     "seq": 20
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    },
+    {
+     "run": "t1f-adaptive_coverage",
+     "request": "S02",
+     "seq": 48
+    }
+   ],
+   "uses": []
+  }
+ ],
+ "rejected": [],
+ "usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 574,
+  "output_tokens": 175,
+  "tokens_estimated": false,
+  "llm_seconds": 5.233688400010578
+ },
+ "model": "gemini-3.1-flash-lite"
+}

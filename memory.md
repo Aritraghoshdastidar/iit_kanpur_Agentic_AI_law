@@ -383,6 +383,25 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   0 unverified citations, 0 leaks, 5-7 model calls per request. C01/C02 PASS (t1y1-common). Completion fired once
   (t1y1 S01, added a ledger item about the internal reference A-CEDAR-741 from the petition: same matter, passed
   leak checks — slight noise, noted for the report). P2 closed.
+- 23 Dec — T2 trial 1 (t2a, gemini-3.1-flash-lite, budget 1000 tokens, 21 probe questions), results/t2/t2a.json:
+  | strategy | correct | recall | retention | compression | writes ok | stale in mem | deleted item gone | repair | preserve | calls |
+  | recent_history | 15/21 | 18/24 | 8/11 | 0.312 | - | 3 | no | 4/4 | 3/6 | 6 (1 failed) |
+  | rolling_summary | 8/21 | 17/24 | 8/11 | 0.097 | 8/9 | 0 | no | 2/4 | 2/6 | 15 |
+  | vector_notes | 14/21 | 19/24 | 9/11 | 0.174 | 24/25 | 1 | yes | 4/4 | 4/6 | 14 |
+  | versioned | 15/21 | 19/24 | 10/11 | 0.214 | 22/23 | 1 | yes | 3/4 | 5/6 | 15 |
+  0 leaks, 0 misleading/polluted answers for all. Versioned best overall (ties accuracy, best retention +
+  preservation, honours deletion); rolling summary loses facts under the budget. One trial only - more needed.
+- 23 Dec — T2 lesson transfer trial 1 (matter-B request U01 by Farah, adaptive, coverage off): 5 lessons selected
+  from Task 1 verifier feedback (QUOTE_NOT_VERBATIM 17, COVERAGE_DROPPED 41, CITATION_FORMAT 9, NO_COURT_AUTHORITY 6,
+  RESTRICTED_CONTENT 4 occurrences). Result: without 5/6, with 5/6 (both miss "numbered"); with lessons +1 model
+  call and +44% input tokens; 1 verification failure each; no ceiling leak, saved matter_shared. => no measurable
+  benefit in trial 1 (honest finding for the report).
+- 23 Dec — ❌ Scorer bug found: no_matter_a_content pattern "80,?000" matched inside "480,000" (the invoice amount
+  both matters share) -> ✅ digit lookbehind for 80,000/400,000 in experiments/t2/lesson_labels.json (label fix
+  after the run, recorded here). Remaining real flag: both briefs list a "no-dues certificate" as missing for
+  matter B, which no shared B document mentions (a matter-A pattern carried over) - in both conditions.
+- 23 Dec — Lesson harvest had included the invalid t1h traces -> added --exclude (default t1h). Checked: category
+  counts identical with/without them, so the selected lessons are unchanged; no rerun needed.
 
 ## 7. Open questions / to-do for user
 

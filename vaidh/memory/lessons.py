@@ -121,8 +121,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--traces", default="runs/story/t1*/trace.jsonl")
     ap.add_argument("--out", default="results/t2/lessons.json")
+    ap.add_argument("--exclude", nargs="*", default=["t1h"],
+                    help="run-name prefixes to skip (t1h = trials invalidated by quota errors)")
     a = ap.parse_args()
-    paths = sorted(glob.glob(str(config.ROOT / a.traces)))
+    paths = [p for p in sorted(glob.glob(str(config.ROOT / a.traces)))
+             if not any(Path(p).parent.name.startswith(x) for x in a.exclude)]
     exp = harvest(paths)
     llm = LLMClient(call_log=config.ROOT / "runs" / "t2" / "lessons_llm_calls.jsonl")
     lessons, rejected = select(exp, llm)
