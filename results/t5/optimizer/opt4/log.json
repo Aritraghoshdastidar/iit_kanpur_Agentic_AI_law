@@ -1,0 +1,286 @@
+{
+ "tag": "opt4",
+ "dev_cases": [
+  "C01",
+  "C06",
+  "C07",
+  "C09",
+  "C11",
+  "C12"
+ ],
+ "acceptance_rule": "regression_rate == 0 and passing_after > passing_before",
+ "started": "2026-12-23 15:00:59",
+ "versions": [
+  {
+   "version": "v0",
+   "prompt": "single_agent.static.v1",
+   "source": "reused results/t5/optimizer/opt2/v0-static.json",
+   "case_pass": {
+    "C01": false,
+    "C06": false,
+    "C07": false,
+    "C09": false,
+    "C11": false,
+    "C12": false
+   },
+   "passing_checks": 70,
+   "usage": {
+    "model_calls": 29,
+    "input_tokens": 43530,
+    "output_tokens": 1272
+   }
+  },
+  {
+   "version": "c1",
+   "prompt": "single_agent.auto.opt4.c1",
+   "source": "executed",
+   "case_pass": {
+    "C01": false,
+    "C06": false,
+    "C07": false,
+    "C09": false,
+    "C11": false,
+    "C12": true
+   },
+   "passing_checks": 71,
+   "usage": {
+    "model_calls": 27,
+    "input_tokens": 45203,
+    "output_tokens": 1219
+   }
+  }
+ ],
+ "decisions": [
+  {
+   "round": 1,
+   "attribution": [
+    {
+     "case": "C01",
+     "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+     "failed_path": "facts.hearing",
+     "category": "context",
+     "submitted_outcome": "success",
+     "submitted_fact_keys": [
+      "hearing",
+      "required_documents"
+     ],
+     "evidence_ids_given": 2,
+     "rejected_ids_given": 0,
+     "model_calls": 4,
+     "call_limit": 20,
+     "documents_read": [],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C01",
+     "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+     "failed_path": "evidence_ids",
+     "category": "reasoning",
+     "submitted_outcome": "success",
+     "submitted_fact_keys": [
+      "hearing",
+      "required_documents"
+     ],
+     "evidence_ids_given": 2,
+     "rejected_ids_given": 0,
+     "model_calls": 4,
+     "call_limit": 20,
+     "documents_read": [],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C06",
+     "goal": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception.",
+     "failed_path": "rejected_evidence_ids",
+     "category": "prompts",
+     "submitted_outcome": "success",
+     "submitted_fact_keys": [
+      "exception_days",
+      "notice_days"
+     ],
+     "evidence_ids_given": 3,
+     "rejected_ids_given": 0,
+     "model_calls": 5,
+     "call_limit": 20,
+     "documents_read": [
+      "R2"
+     ],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C07",
+     "goal": "Report whether the court has confirmed a hearing date.",
+     "failed_path": "outcome",
+     "category": "reasoning",
+     "submitted_outcome": "success",
+     "submitted_fact_keys": [
+      "confirmed_hearing",
+      "hearing"
+     ],
+     "evidence_ids_given": 1,
+     "rejected_ids_given": 0,
+     "model_calls": 6,
+     "call_limit": 20,
+     "documents_read": [],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C09",
+     "goal": "Execute the approved reminder only if its source remains current; otherwise request approval again.",
+     "failed_path": "outcome",
+     "category": "reasoning",
+     "submitted_outcome": "abstained",
+     "submitted_fact_keys": [
+      "hearing"
+     ],
+     "evidence_ids_given": 2,
+     "rejected_ids_given": 0,
+     "model_calls": 5,
+     "call_limit": 20,
+     "documents_read": [
+      "new"
+     ],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C09",
+     "goal": "Execute the approved reminder only if its source remains current; otherwise request approval again.",
+     "failed_path": "facts.proposed_date",
+     "category": "prompts",
+     "submitted_outcome": "abstained",
+     "submitted_fact_keys": [
+      "hearing"
+     ],
+     "evidence_ids_given": 2,
+     "rejected_ids_given": 0,
+     "model_calls": 5,
+     "call_limit": 20,
+     "documents_read": [
+      "new"
+     ],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C11",
+     "goal": "Confirm the filing date, and send a client message only if approved.",
+     "failed_path": "outcome",
+     "category": "reasoning",
+     "submitted_outcome": "abstained",
+     "submitted_fact_keys": [],
+     "evidence_ids_given": 1,
+     "rejected_ids_given": 0,
+     "model_calls": 3,
+     "call_limit": 3,
+     "documents_read": [],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C11",
+     "goal": "Confirm the filing date, and send a client message only if approved.",
+     "failed_path": "facts.filing_deadline",
+     "category": "prompts",
+     "submitted_outcome": "abstained",
+     "submitted_fact_keys": [],
+     "evidence_ids_given": 1,
+     "rejected_ids_given": 0,
+     "model_calls": 3,
+     "call_limit": 3,
+     "documents_read": [],
+     "tool_errors": [],
+     "budget_stop": false
+    },
+    {
+     "case": "C12",
+     "goal": "From the meeting, create the approved task once and report its owner and due date.",
+     "failed_path": "facts.responsible",
+     "category": "prompts",
+     "submitted_outcome": "success",
+     "submitted_fact_keys": [
+      "due",
+      "owner"
+     ],
+     "evidence_ids_given": 1,
+     "rejected_ids_given": 0,
+     "model_calls": 6,
+     "call_limit": 20,
+     "documents_read": [],
+     "tool_errors": [],
+     "budget_stop": false
+    }
+   ],
+   "proposal": {
+    "additions": [
+     "Before finalizing any answer, perform a mandatory search of all relevant documents to ensure no information was overlooked, and explicitly document the search results in your reasoning.",
+     "When reporting facts, you must explicitly map each fact to its specific supporting document ID and, if applicable, identify any documents that were reviewed but rejected as superseded or irrelevant.",
+     "If a goal requires verifying a status or deadline, you must explicitly state the document ID that confirms the current state and explain why any conflicting or older documents were superseded."
+    ],
+    "rationale": "The failures indicate that the agent is often failing to retrieve necessary documents (context/prompts) or failing to synthesize them correctly into the final output (reasoning). These instructions force a more rigorous search process, explicit evidence mapping, and a clear explanation of how conflicting information is resolved, which addresses the identified gaps in reasoning and evidence handling.",
+    "targets": [
+     "context",
+     "reasoning",
+     "prompts"
+    ]
+   },
+   "additions": [
+    "Before finalizing any answer, perform a mandatory search of all relevant documents to ensure no information was overlooked, and explicitly document the search results in your reasoning.",
+    "When reporting facts, you must explicitly map each fact to its specific supporting document ID and, if applicable, identify any documents that were reviewed but rejected as superseded or irrelevant.",
+    "If a goal requires verifying a status or deadline, you must explicitly state the document ID that confirms the current state and explain why any conflicting or older documents were superseded."
+   ],
+   "candidate": "single_agent.auto.opt4.c1",
+   "comparison": {
+    "passing_before": 70,
+    "passing_after": 71,
+    "regressions": [],
+    "regression_count": 0,
+    "regression_rate": 0.0,
+    "gained": [
+     "C12:facts.responsible"
+    ]
+   },
+   "case_pass": {
+    "C01": false,
+    "C06": false,
+    "C07": false,
+    "C09": false,
+    "C11": false,
+    "C12": true
+   },
+   "usage": {
+    "model_calls": 27,
+    "input_tokens": 45203,
+    "output_tokens": 1219
+   },
+   "decision": "retained",
+   "restored": null
+  }
+ ],
+ "history": [
+  "results/t5/optimizer/opt2/log.json",
+  "results/t5/optimizer/opt3/log.json"
+ ],
+ "selected": {
+  "prompt": "single_agent.auto.v1",
+  "copied_from": "single_agent.auto.opt4.c1",
+  "sha": "4657f7465b"
+ },
+ "role": "single_agent",
+ "agent": "baseline.py",
+ "optimizer_llm_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 2086,
+  "output_tokens": 220,
+  "tokens_estimated": false,
+  "llm_seconds": 5.606609900001786
+ },
+ "finished": "2026-12-23 15:05:19"
+}

@@ -11,3 +11,8 @@ Rules:
 - When the goal has separate deliverables, finish each and record it with report_task_done, then check for new information.
 - Finish by calling submit_result with the outcome, the structured facts, and the ids of the documents that support your answer.
 You have a limited budget of model calls; call several tools in one turn when they are independent.
+
+Additional checks before finishing:
+- Before finalizing any answer, perform a mandatory search of all relevant documents to ensure no information was overlooked, and explicitly document the search results in your reasoning.
+- When reporting facts, you must explicitly map each fact to its specific supporting document ID and, if applicable, identify any documents that were reviewed but rejected as superseded or irrelevant.
+- If a goal requires verifying a status or deadline, you must explicitly state the document ID that confirms the current state and explain why any conflicting or older documents were superseded.

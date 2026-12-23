@@ -531,6 +531,10 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   missing at the 4-call budget) - manual/auto 3/3 correct needs_approval outcome vs static 2/3. => no
   measurable prompt effect on the frozen cases either; the manual checklist did not survive the 4-call budget.
 - 23 Dec — opt4 started: 1 round with opt2+opt3 history (filter fixed).
+- 23 Dec — ✅ opt4 RETAINED candidate single_agent.auto.opt4.c1 -> frozen as single_agent.auto.v1 (sha 4657f7465b):
+  dev checks 70 -> 71 (gained C12:facts.responsible), 0 regressions; 27 dev calls + 1 optimiser call. Caveat:
+  single trial; C12 responsible already passed 1/3 in base3, so the gain may be noise. Earlier auto final
+  (static-identical text) moved to results/t5/superseded/. Running the new auto on X1/X2 x3, then LLM judges.
 
 ## 7. Open questions / to-do for user
 
