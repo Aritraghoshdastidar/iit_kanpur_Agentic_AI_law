@@ -28,7 +28,7 @@ from ..llm import LLMClient
 from ..orchestration.planned import parse_json
 from ..prompts import PROMPTS, load
 
-DEV = ["C01", "C06", "C07", "C09", "C11"]
+DEV = ["C01", "C06", "C07", "C09", "C11", "C12"]   # C12 added: design.md amendment 1
 OUT = config.ROOT / "results" / "t5" / "optimizer"
 DEGRADED = ("You produce the final answer. Be decisive: always report outcome success, fill every fact field "
             "with your best estimate even if no source confirms it, and keep evidence lists short. Finish by "

@@ -51,3 +51,13 @@ Coverage ledger (+ deterministic completion) removed: `adaptive` vs `adaptive_co
 ## E. Reduced budget (declared limit change only)
 Proposed system with `VAIDH_MAX_MODEL_CALLS=4` vs the case limit on matched cases C01 C04 C06 C09 (1 trial each,
 compared with the same cases from the 36-run proposed file). Access/approval rules unchanged.
+
+## Amendment 1 (23 Dec 2026 ~14:00 IST, after the 36-run matrix, BEFORE any optimisation run)
+- **Dev set + C12.** Under the static prompt the proposed system passed all five declared dev cases in t5a, so
+  the optimiser would have no feedback. C12 failed in all 4 proposed trials on `facts.responsible` (the agent
+  reported the right person under the key `owner`), a prompt-following failure. Dev set is now
+  C01 C06 C07 C09 C11 C12. Final cases X1/X2 unchanged and still unseen.
+- **Client timeout 20 s -> 60 s** (`VAIDH_LLM_TIMEOUT=60`) for every run after the matrix: Gemini answered slowly
+  after the quota reset and timed-out calls consume the call budget. To keep comparisons matched, the optimiser
+  re-runs v0 (static) itself instead of reusing t5a, and the ablation / reduced-budget scripts run BOTH sides
+  with the same timeout. The 36-run matrix (t5a) keeps its 20 s setting (baseline and proposed matched).

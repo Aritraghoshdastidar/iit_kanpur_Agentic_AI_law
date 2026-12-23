@@ -4,7 +4,7 @@
 set -u
 TAG=${1:?tag}
 cd "$(dirname "$0")/../../VAIDH_Agentic_AI_Data_230/common"
-export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1
+export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1 VAIDH_LLM_TIMEOUT=60   # design.md amendment 1
 unset VAIDH_MAX_MODEL_CALLS
 O=../../results/t5/prompts; mkdir -p $O
 S=../../experiments/t5/stress

@@ -468,6 +468,20 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   effect) -> 4/6 caught, 0 false alarms on dev. Misses are wrong values (C03 memory keys, C06 rejected ids) that
   need the answer - expected to be the LLM judges' territory. Scored comparison uses the NEW 36-run traces.
   Tests 53/53.
+- 23 Dec — ✅ 36-run matrix t5a (gemini flash-lite, first key after reset, timeout 20 s), results/t5/common/:
+  baseline 4/12 (C02 C05 C08 C10) 69 calls (12 failed/timeouts) 85.5K in / 2.7K out;
+  proposed 11/12 (all but C12) 46 calls (7 failed) 52.3K in / 11.7K out;
+  repeats: C10 baseline 3/3, proposed 3/3 (all-three success both); C12 baseline 1/3, proposed 0/3 (no all-three).
+  Failed calls = client timeouts at 20 s right after the quota reset (retried; counted as failed calls).
+- 23 Dec — C12 diagnosis: proposed had the right person/date and created the task correctly in all 4 trials but
+  reported facts under `owner` instead of the glossary key `responsible` -> prompt-following failure (prompts).
+- 23 Dec — User asked about better APIs. Hardware: RTX 4050 6 GB, 15 GB RAM -> local Ollama only ~7-8B models
+  (weak at multi-step tools; fallback only). Decision: keep Gemini flash-lite for all graded runs (matched
+  comparisons); Groq gpt-oss-120b stays config B; Cerebras free tier as optional overflow if the user adds a key;
+  demo = same model + replay of saved traces.
+- 23 Dec — design.md Amendment 1 (before any optimisation run): dev set + C12 (static passed all 5 declared dev
+  cases -> no feedback otherwise); timeout 60 s for all later runs; optimiser re-runs v0 itself; ablation and
+  reduced budget run BOTH sides under the same timeout.
 
 ## 7. Open questions / to-do for user
 
