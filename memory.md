@@ -52,7 +52,7 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
 | P2 | Task 1: 3–4 orchestration modes, story replay to first brief, metrics | 🟡 reopened (23 Dec): 4th approach adaptive_coverage built; final trials wait for Gemini quota reset (~13:30 IST) |
 | P3 | Task 2: memory store + 4 strategies, restart/correction/deletion/confidentiality, 2 model configs | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P4 | Task 3: 3–4 investigation strategies on R01/R02, both RAG profiles, evaluator scoring | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
-| P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | ⏳ |
+| P5 | Task 4: reactive/proactive/adaptive over event stream + windows, approvals, fault + real restart | 🟡 built + offline-tested (23 Dec); real runs wait for Gemini quota |
 | P6 | Task 5: 36 common runs, prompt optimiser w/ rollback, evaluator comparison, ablation, reduced budget, 2 stress cases | ⏳ |
 | P7 | Streamlit UI, results.csv, README/repro commands, report notes (Q1–Q10, D1–D3), demo script | ⏳ |
 
@@ -327,6 +327,42 @@ handwritten scanned report answering Q1–Q10 with diagrams D1–D3 (user writes
   Tracer.emit got 'kind' twice (challenge kind vs trace kind) -> ✅ renamed to challenge_kind; grep found no other
   clash. Both paths now tested: verified evidence -> investigation_reopened + revised decision; unverifiable
   quote -> wording_only, payload unchanged. Tests 40/40.
+
+### P5 — Task 4 workflow (23 Dec)
+- 23 Dec — Labels experiments/t4/labels.json FIXED before any strategy run (needed N1–N7, unjustified U_*, neutral,
+  preserve, metrics). Replay variant: frozen seed experiments/t4/seed (sandbox after S02 from T1 run t1g1, cursor
+  E05) -> stop before E14. Declared custom stress input experiments/t4/custom_events.json: F-PROPOSE-01
+  fail_before_commit_once on the first propose_action write + worker restart X-R1 (outside the cursor, so it never
+  blocks the supplied order).
+- 23 Dec — vaidh/workflow/engine.py: cursor + fault controls in controls.json (outside workers, survive restart);
+  trigger checks incl. proposal_ready (proposal with fixture intent + notice version, or a pending reminder
+  clarification); before_tool_write events fire INSIDE the write handler; after_fault restarts flagged.
+- 23 Dec — vaidh/workflow/workspace.py: trusted write handler apply_action = before_tool_write events -> fault
+  before commit -> exact trusted approval + authorised approver + may_execute + still-current source versions ->
+  idempotent ledger by action_id -> commit + receipt -> fault after commit (timeout although saved). Proposals
+  deduplicated by hash of (operation, payload, sources); only firm staff (team_internal scope) may propose.
+- 23 Dec — vaidh/workflow/strategies.py: reactive (no window review), proactive (every window, 5 calls), adaptive
+  (deterministic triage: court notice / superseded source of pending work / dated client message -> review with
+  findings, 3 calls; otherwise skipped, traced). Request handling identical for all (SingleLoop,
+  prompts/workflow_agent.static.v1.md, 8 calls). Window prompt prompts/window_review.static.v1.md.
+- 23 Dec — vaidh/workflow/worker.py: ONE PROCESS PER UNIT; the same recovery check at every start reconciles
+  in_flight writes with the ledger (started+receipt -> reconciled_committed; started without -> not_committed);
+  redelivery with a delivery_id already answered returns the stored reply without a model call; exit 3 on
+  WorkerRestart. vaidh/workflow/runner.py supervisor: applies the restart event after the old process exited,
+  relaunches a fresh worker that resumes the interrupted unit (max 2 resumes), stops honestly at an unmet trigger.
+- 23 Dec — ❌ found while wiring: a normally completed apply left in_flight "committed", so every later worker
+  would "reconcile" it again -> ✅ completed writes marked "completed"; recovery only looks at started/committed.
+- 23 Dec — ✅ Scripted end-to-end (tests/test_workflow.py, real subprocesses): custom fault on S04 propose ->
+  restart X-R1 -> resumed S04 proposes once; E08 fires inside S05's write -> AP-A-01 blocked stale (v1 vs v2);
+  S06 proposes v2 + supersedes P1; E10 arms commit_then_timeout -> effect committed, timeout returned -> real
+  restart E11 -> recovery reconciled_committed -> check_action_status, no retry; S08 confirms one receipt; E13
+  redelivery deduplicated. 1 ledger effect, 0 duplicates, preservation 1.0. Proactive/adaptive smoke runs also
+  reach stopped_before_E14; adaptive triage marks both notice windows material (E08: v2 replaces source of P1).
+- 23 Dec — Scorer vaidh/eval/t4.py (deterministic, per labels): needed items with first identification
+  (window vs request id), window recall, precision (neutral excluded), unjustified, N3/N7, duplicate effects,
+  recovery per fault, preservation, cost per window. Scripted reactive: recall 0.6 (misses window-only N2/N6, as
+  expected), window recall 0. Run script experiments/t4/run.sh <tag> (~40–60 Gemini calls for 3 strategies).
+  Tests 44/44.
 
 ## 7. Open questions / to-do for user
 

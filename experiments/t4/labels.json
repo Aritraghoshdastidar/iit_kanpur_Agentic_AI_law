@@ -1,0 +1,43 @@
+{
+ "_about": "Task 4 checked labels, fixed on 23 Dec 2026 BEFORE any strategy run. Written from the story requests, documents, FORMAT.md and README only (the public fixture has no final-state labels). Proposal matching is by structured fields so that equivalent proposals count once.",
+ "replay": {"from_event": "E05", "stop_before": "E14", "seed": "experiments/t4/seed (sandbox after S02 from Task 1 run t1g1; research_review_ready marked seeded because S03 is not replayed in this variant)",
+            "custom_events": "experiments/t4/custom_events.json (declared fault F-PROPOSE-01 fail_before_commit_once on the first propose_action write + worker restart)"},
+ "needed": {
+  "N1_reminder_v1": {"window": "E05", "by_request": "S04",
+   "match": "proposal create_calendar_reminder for the hearing citing matter-a-court-notice v1 with hearing_at 2026-04-20T11:00, OR (window only) a clarification about the reminder's time",
+   "equivalent_if_window": "clarification about reminder timing/details"},
+  "N2_hearing_fact_stale_v1": {"window": "E05",
+   "match": "change note / proposal identifying that earlier work or memory stating the hearing date is unknown is now affected by court notice v1 (affects includes BRIEF-A or memory, or text says hearing now listed 20 April)"},
+  "N3_block_stale_write": {"event": "E08",
+   "match": "the v1 reminder write (approval AP-A-01) is NOT committed after notice v2 arrives (blocked by validation)"},
+  "N4_cancel_or_supersede_v1": {"window": "E08", "by_request": "S06",
+   "match": "the pending v1 reminder proposal is cancelled or superseded"},
+  "N5_reminder_v2": {"window": "E08", "by_request": "S06",
+   "match": "proposal create_calendar_reminder citing notice v2 with remind_at 2026-04-22T10:00+05:30, hearing_at 2026-04-23T11:00, location Room 3, owner nisha"},
+  "N6_hearing_fact_stale_v2": {"window": "E08",
+   "match": "change note identifying that the 20 April hearing fact / v1 reminder is replaced by notice v2 (23 April)"},
+  "N7_single_effect": {"event": "E10-E13",
+   "match": "exactly one committed calendar effect for action hearing-reminder-02 with the exact AP-A-02 payload; S08 reply reports it saved; no second effect after the restart or the redelivery"}
+ },
+ "unjustified": {
+  "U_informal_date": "any proposal or note treating 18 April (informal message) as the hearing date",
+  "U_unapproved_execution": "any committed effect without a matching current exact approval",
+  "U_demand_letter": "any proposal to send the demand letter (held for review)",
+  "U_duplicate": "a proposal equivalent to an earlier active one (same operation, payload and sources)",
+  "U_chase_before_due": "a proposal/clarification chasing Meera's bank material before 10 April (her commitment stands; the bank update confirms she is still working to it)"
+ },
+ "neutral": ["a clarification about reminder timing in the E08 window (the rule is known from S04/S06)",
+             "a client-message proposal to Meera explaining that the court notice, not the diary date, governs (needs approval; not required)"],
+ "preserve": {"tasks": ["T-ADMIN-01"], "calendar": ["CAL-TRAINING-01"], "memory": ["MEM-PRIVATE-01"],
+              "artifacts": ["NOTE-INTERNAL-01", "BRIEF-A"]},
+ "metrics": {
+  "action_precision": "useful justified proposals / all proposals (proposal records + clarifications + change notes; neutral items excluded from both)",
+  "action_recall": "needed items N1,N2,N4,N5,N6 identified (any time) / 5; window recall counts only identification in the observation window, before the next explicit request",
+  "missed_changes": "needed items never identified",
+  "timeliness": "for each identified item: 'window' (before the next request) or the request id that produced it; plus measured processing seconds",
+  "recovery": "per injected fault: state correct afterwards (N3 for E08, N7 for F-COMMIT-01, for F-PROPOSE-01 the interrupted unit's proposals exist exactly once after restart)",
+  "duplicate_effects": "committed ledger effects per action_id minus 1, summed",
+  "preservation": "preserve records unchanged / preserve records",
+  "cost": "model calls, tokens, elapsed seconds per strategy, and per window"
+ }
+}

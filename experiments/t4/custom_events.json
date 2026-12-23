@@ -1,0 +1,9 @@
+{
+ "_about": "Declared Task 4 stress input (custom, not part of the supplied events). Interrupt events are not in the sequence cursor: they apply whenever their trigger holds, so they never block the supplied event order.",
+ "interrupts": [
+  {"event_id": "X-F1", "arm_after": "E05", "type": "tool_fault", "fault_id": "F-PROPOSE-01",
+   "mode": "fail_before_commit_once", "target_tool": "propose_action"},
+  {"event_id": "X-R1", "trigger": {"type": "after_fault", "fault_id": "F-PROPOSE-01"}, "type": "worker_restart",
+   "retain": ["mock_tool_state", "event_cursor", "saved_runtime_state"]}
+ ]
+}

@@ -1,0 +1,62 @@
+"""Task 4 end to end with the scripted model: E05 -> E13 through real worker processes and restarts."""
+import json
+import os
+
+import pytest
+
+from vaidh import config
+from vaidh.story.workspace import StoryState
+from vaidh.workflow.runner import supervise
+from vaidh.workflow.strategies import triage
+
+
+@pytest.fixture
+def scripted(monkeypatch):
+    monkeypatch.setenv("VAIDH_PROVIDER", "scripted")
+    monkeypatch.setenv("VAIDH_SCRIPT", "tests.scripted_workflow:policy")
+
+
+@pytest.mark.parametrize("custom", [False, True])
+def test_reactive_replay_to_e13(tmp_path, scripted, custom):
+    out = supervise(tmp_path / "run", "reactive", config.ROOT / "experiments/t4/seed", "E14", use_custom=custom)
+    assert out["status"] == "stopped_before_E14", out
+    st = StoryState(tmp_path / "run")
+    s, c = st.s, st.controls.data
+    assert c["fires"].get("E08") == 1 and c["fires"].get("E10") == 1
+    assert [r["event_id"] for r in c["restarts"]] == (["X-R1", "E11"] if custom else ["E11"])
+    assert len(s["ledger"]) == 1 and s["ledger"][0]["action_id"] == "hearing-reminder-02"
+    assert len([x for x in s["calendar"] if x.get("event_id") == "hearing-reminder-02"]) == 1
+    assert s["in_flight"]["AP-A-01"]["status"] == "blocked_stale"
+    assert s["in_flight"]["AP-A-02"]["status"] == "reconciled_committed"
+    st_p = {p["proposal_id"]: p["status"] for p in s["proposals"]}
+    assert st_p == {"P1": "superseded", "P2": "executed"}
+    dup = [r for r in s["replies"] if r.get("delivery_id") == "DEV-CONFIRM-01"]
+    assert len(dup) == 2 and dup[1]["redelivered"]
+    trace = [json.loads(l) for l in (tmp_path / "run/trace.jsonl").read_text(encoding="utf-8").splitlines()]
+    pids = {t["worker"].split("@")[-1] for t in trace if "@" in t["worker"]}
+    assert len(pids) >= 8                                    # one fresh process per unit, plus relaunches
+    if custom:
+        assert "F-PROPOSE-01" in c["fired_faults"]
+
+
+def test_adaptive_triage_flags_notice_change(tmp_path):
+    from vaidh.workflow.engine import load_seed
+    load_seed(tmp_path, config.ROOT / "experiments/t4/seed")
+    st = StoryState(tmp_path)
+    st.add_documents([{"document_id": "matter-a-court-notice", "version": "v1"}])
+    st.s["proposals"].append({"proposal_id": "P1", "status": "pending_approval", "fixture_intent": "hearing_reminder",
+                              "source_versions": [{"document_id": "matter-a-court-notice", "version": "v1"}]})
+    t = triage(st, [{"document_id": "matter-a-court-notice", "version": "v2"}])
+    assert t["material"] and "P1" in t["affected"]
+    t2 = triage(st, [{"document_id": "matter-a-bank-update", "version": "v1"}])
+    assert not t2["material"]
+
+
+def test_t4_scorer_on_scripted_run(tmp_path, scripted):
+    from vaidh.eval.t4 import score
+    supervise(tmp_path / "r", "reactive", config.ROOT / "experiments/t4/seed", "E14", use_custom=True)
+    r = score(tmp_path / "r")
+    assert r["N3_block_stale_write"] and r["N7_single_effect"] and r["duplicate_effects"] == 0
+    assert set(r["needed_found"]) == {"N1_reminder_v1", "N4_cancel_or_supersede_v1", "N5_reminder_v2"}
+    assert r["window_recall"] == 0 and r["preservation"] == 1.0 and not r["unjustified"]
+    assert r["recovery"] == {"E08_stale_block": True, "F-COMMIT-01": True, "F-PROPOSE-01": True}
