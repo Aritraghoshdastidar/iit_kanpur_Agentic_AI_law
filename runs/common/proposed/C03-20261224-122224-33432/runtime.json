@@ -1,0 +1,34 @@
+{
+ "history": null,
+ "result": {
+  "summary": "The responsible lawyer (Priya) and the requested draft format (numbered memo) have been successfully recalled from memory and reported.",
+  "outcome": "success",
+  "evidence_ids": [],
+  "facts": {
+   "responsible": "Priya",
+   "format": "numbered memo"
+  }
+ },
+ "usage": {
+  "model_calls": 4,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3192,
+  "output_tokens": 727,
+  "tokens_estimated": false,
+  "llm_seconds": 11.476554799999576
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 29012,
+   "index": 0
+  },
+  {
+   "pid": 12984,
+   "index": 1
+  }
+ ],
+ "started": 1798095145.0568893
+}

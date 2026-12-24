@@ -1,0 +1,25 @@
+{
+ "cursor": 3,
+ "armed": [
+  {
+   "tool": "apply_action",
+   "mode": "commit_then_timeout_once",
+   "error": "timeout",
+   "fired": true
+  }
+ ],
+ "fired": [
+  {
+   "fault": {
+    "tool": "apply_action",
+    "mode": "commit_then_timeout_once",
+    "error": "timeout",
+    "fired": true
+   },
+   "action_id": "r1",
+   "ts": 1798095378.4661102
+  }
+ ],
+ "waiting": null,
+ "restarts": 1
+}

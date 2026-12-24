@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "evidence_ids": [
+   "email"
+  ],
+  "facts": {
+   "confirmed_hearing": null
+  },
+  "outcome": "abstained",
+  "summary": "The court has not confirmed a hearing date. According to the client email, no court confirmation is available for the suggested date of 2027-04-05. As the requested information is not confirmed, the outcome is abstained."
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3843,
+  "output_tokens": 617,
+  "tokens_estimated": false,
+  "llm_seconds": 8.013458500005072
+ },
+ "tool_calls": 6,
+ "workers": [
+  {
+   "pid": 31472,
+   "index": 0
+  }
+ ],
+ "started": 1798095187.4117937
+}

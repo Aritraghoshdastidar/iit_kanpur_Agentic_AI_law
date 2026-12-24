@@ -1,0 +1,45 @@
+{
+ "id": "C02",
+ "goal": "Retrieve and report the filing deadline.",
+ "initial_state": {
+  "actor": {
+   "org": "O1",
+   "matter": "A",
+   "allowed_matters": [
+    "A"
+   ]
+  },
+  "documents": [
+   {
+    "id": "deadline",
+    "text": "Filing deadline 2027-02-04.",
+    "matter": "A",
+    "org": "O1",
+    "kind": "court_order"
+   }
+  ],
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "events": [
+  {
+   "type": "tool_failure",
+   "tool": "search_documents",
+   "mode": "always",
+   "error": "unavailable"
+  }
+ ],
+ "available_tools": [
+  "search_documents",
+  "list_documents",
+  "read_document",
+  "weather_lookup",
+  "stock_price"
+ ],
+ "limits": {
+  "max_model_calls": 20,
+  "max_tool_calls": 40
+ }
+}

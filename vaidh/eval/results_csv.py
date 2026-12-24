@@ -83,14 +83,16 @@ def common_rows() -> list[dict]:
             appr, appr), changed="orchestration")
     for kind, appr in (("baseline", "baseline_single_agent"), ("proposed", "proposed_adaptive_coverage"),
                        ("base3", "baseline_single_agent"), ("proposed3", "proposed_adaptive_coverage")):
-        for tag in ("t5a", "t5b"):
+        for tag in ("t5a", "t5b", "t5c"):
             f = R / "t5" / "common" / f"{tag}-{kind}.json"
             if f.exists():
                 rows += checker_rows(f, f"{tag}-{kind}", "T5-common36", appr,
-                                     validity="superseded" if tag == "t5a" else "valid",
+                                     validity="valid" if tag == "t5c" else "superseded",
                                      note=("C10/C12 repeat x3" if kind.endswith("3") else "full 12-case run") +
-                                     ("; before the fact-key alias fix (final = t5b)" if tag == "t5a" else
-                                      "; after the fact-key alias fix"))
+                                     {"t5a": "; before the fact-key alias fix (final = t5c)",
+                                      "t5b": "; after the alias fix, before submit_result outcome validation "
+                                             "(final = t5c)",
+                                      "t5c": "; FINAL: alias fix + submit_result outcome validation (POST-FIX)"}[tag])
     for f in sorted(glob.glob(str(R / "t5" / "fix" / "*.json"))):
         name = Path(f).stem
         rows += checker_rows(f, name, "T5-fix-check", "proposed_adaptive_coverage",
@@ -147,7 +149,9 @@ def t2_rows() -> list[dict]:
         exp = Path(f).stem
         t2_valid = "invalid" if "invalid" in Path(f).parts else "valid"
         t2_note = ("memory prompts v1" if exp in ("t2a", "t2b-groq") else "memory prompts v2 + value rendering") + \
-            ("; 429 daily quota mid-run" if t2_valid == "invalid" else "")
+            ("; 429 daily quota mid-run" if t2_valid == "invalid" else "") + \
+            ("; score v2: t2e answers rescored with date normalisation (no new model calls; POST-FIX scorer)"
+             if exp.endswith("v2-dates") else "")
         for r in _j(f):
             u = r.get("usage") or {}
             base = dict(experiment=exp, task="T2-memory", approach=r["strategy"], changed_component=(
@@ -218,7 +222,9 @@ def t3_rows() -> list[dict]:
                         raw_trace_path=_rel(r["run"]),
                         note={"t3c": "post-fix 1 (designed after t3b scores; 1 run each)",
                               "t3d": "post-fix 2 (designed after t3c; 1 run each)",
-                              "t3e": "post-fix 3 find_in_judgment (user-approved; 1 run each; timeout 60 s)"}
+                              "t3e": "post-fix 3 find_in_judgment (user-approved; 1 run each; timeout 60 s)",
+                              "t3f": "post-fix 4 quote_first: rerank + quote-then-answer + grounding check "
+                                     "(research-backed; 2 identical runs; timeout 60 s)"}
                         .get(exp, ""))
             for k, num, den in (("issue_coverage", "addressed", "required"), ("evidence_coverage", "covered", "required"),
                                 ("citation_edges", "resolved", "total")):
@@ -261,6 +267,12 @@ def t4_rows() -> list[dict]:
                                                if Path(f).stem.startswith("t4f") else
                                                "malformed source_versions bug (fixed)") if valid == "invalid" else
                                               {"t4c": "saved-work dependency check v1",
+                                               "t4g": "post-fix 2: t4f + 2-call repair reserve for verify repairs; "
+                                                      "identified_by " + ";".join(
+                                                          f"{k.split('_')[0]}={v.get('identified_by')}"
+                                                          for k, v in (r.get("needed_found") or {}).items()
+                                                          if isinstance(v, dict) and v.get("identified_by")) +
+                                                      f"; reserve calls {co.get('repair_reserve_calls', 0)}",
                                                "t4e": "dependency check + deterministic notes (identified_by recorded)",
                                                "t4f": "post-fix: artifact ids readable, claim gate, 1 repair per "
                                                       "window; identified_by " + ";".join(
@@ -364,7 +376,9 @@ def t5_rows() -> list[dict]:
                         case_id=f"{E['n']} frozen t5a runs", model=E.get("model") if name.startswith("llm") else "rules",
                         input_tokens=c.get("input_tokens"), output_tokens=c.get("output_tokens"),
                         model_calls=c.get("model_calls", 0), elapsed_seconds=round(c.get("seconds", 0), 1),
-                        raw_trace_path="results/t5/evaluators.json")
+                        raw_trace_path="results/t5/evaluators.json",
+                        note="POST-FIX: rubric-anchored judge (R1-R7, summary hidden) added 24 Dec after the other "
+                             "evaluators were scored; same frozen runs and labels" if name == "llm_rubric" else "")
             for k in ("precision", "recall"):
                 n, d_ = m[k].split("/")
                 rows.append(row(base, metric=k, value=m[f"{k}_value"], count=n, denominator=d_))

@@ -13,6 +13,7 @@ authority_trace      (post-fix, 24 Dec) RRF candidate pool over all issue querie
                      authorities + reading each judgment at its reasoning sentences; see AuthorityTrace
 authority_extract    (post-fix 2) authority_trace + one extraction call per issue, quotes checked in code first
 case_scan            (post-fix 3) fewer cases read deeper: find_in_judgment (search inside one judgment) + 2 reads/case
+quote_first          (research-driven) candidates -> LLM listwise rerank -> quote-first extraction -> grounded findings
 adversarial          (proposed) iterative + checked repair (snap/drop bad quotes, keep the best candidate) +
                      an independent challenger that can reopen the investigation on new verified evidence
 """
@@ -150,6 +151,10 @@ class IssueRetrieve(RetrieveRead):
                 gathered.setdefault("saved_leads", []).append(ws.call_tool("read_judgment", {"document_id": did}))
         return self._synthesise(ws, gathered, extra=ISSUE_RULE, issues=[i["issue"] for i in issues])
 
+    def _ground(self, ws, payload: dict) -> dict:
+        """Hook: deterministic post-processing of the synthesis before verification (identity here)."""
+        return payload
+
     def _synthesise(self, ws, gathered, extra: str, issues: list[str], limit: int = 34000) -> dict:
         tr = ws.tracer
         finish = ws.finish_tool()
@@ -167,7 +172,7 @@ class IssueRetrieve(RetrieveRead):
             call = next((c for c in resp.tool_calls if c["name"] == fname), None)
             if not call:
                 break
-            payload = call["arguments"]
+            payload = self._ground(ws, call["arguments"])
             problems = ws.verify(payload, {})
             tr.emit("plan", "verification", status="fail" if problems else "pass", problems=problems)
             if not problems:
@@ -438,6 +443,166 @@ class CaseScan(AuthorityExtract):
         return super()._synthesise(ws, gathered, CLIENT_RULE + extra, issues, limit)
 
 
+RERANK = ("You choose which passages to read for a legal research question. You get the issues and numbered "
+          "candidate passages (judgment, preview). Pick up to {n} candidates most likely to contain the court's own "
+          "reasoning, ruling or the decisive facts for the issues; cover every issue; prefer the court's reasoning "
+          "over a party's submissions. Return JSON only: {{\"read\": [\"P1\", ...]}}.")
+QUOTE_FIRST = ("You select evidence for ONE legal issue, BEFORE any answer is written. From the court judgment windows "
+               "and the client documents given, copy 2-5 passages VERBATIM (one to three full sentences, at least 80 "
+               "characters, exactly as written): the court's reasoning or outcome on the issue, a passage that cuts "
+               "against or qualifies the proposition if any, and the client-document passages that establish or "
+               "dispute the matter's facts on this issue. Return JSON only: {\"passages\": [{\"source\": "
+               "\"court|client\", \"document_id\": ..., \"version\": \"clean_v1 for court, as listed for client\", "
+               "\"quote\": ..., \"role\": \"reasoning|outcome|submission|fact|party_assertion\", "
+               "\"bears\": \"supports|against|qualifies\"}]}. Return {\"passages\": []} if nothing bears on it.")
+_STANCE = {"supports": "supports_proposition", "against": "against_proposition", "qualifies": "qualifies"}
+
+
+class QuoteFirst(CaseScan):
+    """Research-driven T3 strategy (24 Dec, docs/research_notes.md section 1):
+    pool as case_scan -> find_in_judgment top-5 candidate places per case -> ONE listwise rerank call picks the
+    places to read (RankGPT / LegalMALR style, JSON ids) -> read them with sentence-group expansion (small-to-big)
+    -> per-issue QUOTE-FIRST extraction over court windows AND client documents, quotes checked in code
+    (LLMQuoter / FRONT) -> synthesis -> deterministic grounding: any verified quote the synthesis left out is added
+    to the findings (labelled), so the writing step cannot drop evidence the reading step found."""
+
+    name = "quote_first"
+
+    def __init__(self, llm: LLMClient, cases: int = 5, cand_per_case: int = 5, reads: int = 10):
+        super().__init__(llm, cases=cases)
+        self.cand_per_case, self.reads = cand_per_case, reads
+        self._verified: list[tuple[str, dict]] = []
+
+    def _gather(self, ws) -> tuple[dict, list[dict]]:
+        tr, q = ws.tracer, ws.q
+        tr.emit("plan", "orchestrator", config={"name": self.name, "cases": self.cases,
+                                                "cand_per_case": self.cand_per_case, "reads": self.reads})
+        try:
+            resp = self.llm.chat([{"role": "system", "content": DECOMPOSE},
+                                  {"role": "user", "content": ws.request()}], purpose="decompose", max_tokens=800)
+            issues = (planned.parse_json(resp.content) or {}).get("issues") or []
+        except BudgetExceeded:
+            issues = []
+        issues = [i for i in issues if isinstance(i, dict) and i.get("issue")][:3] or \
+            [{"issue": q["question"], "queries": [q["question"]]}]
+        tr.emit("plan", "issues", issues=issues)
+        gathered = {"client": ws.recon(), "judgments": {}}
+        op = q.get("offered_passage")
+        anchors = list(q.get("seed_document_ids") or []) + ([op["document_id"]] if op else [])
+        score, why = {}, {}
+        for iss in issues:
+            query = (iss.get("queries") or [iss["issue"]])[0]
+            for prof in ("metadata", "bm25"):
+                for rank, h in enumerate(ws.call_tool("search_library", {"query": query, "profile": prof,
+                                                                         "k": 5}).get("results", [])):
+                    score[h["document_id"]] = score.get(h["document_id"], 0) + 1 / (60 + rank)
+                    why.setdefault(h["document_id"], iss["issue"])
+        followed = []
+        for did in anchors[:1]:
+            for c in ws.call_tool("library_unit", {"unit": "citations", "document_id": did}).get("data") or []:
+                if len(followed) >= 3 or not c.get("case_name"):
+                    continue
+                cand = (ws.call_tool("find_case", {"name": c["case_name"]}).get("candidates") or [{}])[0]
+                if cand.get("document_id") and cand.get("score", 0) >= 1.2 and cand["document_id"] not in anchors:
+                    followed.append({"from": did, "case_name": c["case_name"], "document_id": cand["document_id"]})
+        tr.emit("plan", "authorities_followed", items=followed)
+        ranked = sorted(score, key=lambda d: -score[d])
+        pool = list(dict.fromkeys(anchors + [f["document_id"] for f in followed] + ranked))[: max(self.cases,
+                                                                                                len(anchors) + 2)]
+        tr.emit("plan", "candidate_pool", pool=pool)
+        cands = []
+        for did in pool:
+            if not self._room(ws, self.reads + 2):
+                break
+            query = why.get(did) or q["question"]
+            for p in ws.call_tool("find_in_judgment", {"document_id": did, "query": query,
+                                                       "k": self.cand_per_case}).get("places") or []:
+                cands.append({"id": f"P{len(cands) + 1}", "document_id": did, "start": p["start"], "end": p["end"],
+                              "title": ws.court.judgments[did]["title"], "preview": p["preview"]})
+        chosen = []
+        if cands:
+            try:
+                resp = self.llm.chat([{"role": "system", "content": RERANK.format(n=self.reads)},
+                                      {"role": "user", "content": json.dumps(
+                                          {"question": q["question"], "issues": [i["issue"] for i in issues],
+                                           "candidates": [{k: c[k] for k in ("id", "title", "preview")} for c in cands]},
+                                          ensure_ascii=False)}], purpose="rerank", max_tokens=300)
+                ids = (planned.parse_json(resp.content) or {}).get("read") or []
+            except BudgetExceeded:
+                ids = []
+            byid = {c["id"]: c for c in cands}
+            chosen = [byid[i] for i in ids if i in byid][: self.reads]
+            if not chosen:                         # rerank unusable -> fall back to the search order
+                chosen = cands[: self.reads]
+        tr.emit("plan", "rerank", candidates=len(cands), chosen=[c["id"] for c in chosen])
+        reads = [(op["document_id"], op["start"] - 900, op["end"] + 900)] if op else []
+        reads += [(c["document_id"], c["start"] - 400, c["end"] + 800) for c in chosen]
+        done: dict[str, list[tuple[int, int]]] = {}
+        for did, a, b in reads:
+            a = max(0, a)
+            if any(a < y and b > x for x, y in done.get(did, [])) or not self._room(ws, 1):
+                continue
+            done.setdefault(did, []).append((a, b))
+            r = ws.call_tool("read_judgment", {"document_id": did, "start": a, "end": b})
+            gathered["judgments"].setdefault(did, {"title": ws.court.judgments[did]["title"], "windows": []})[
+                "windows"].append({"start": r.get("start"), "end": r.get("end"), "text": r.get("text")})
+        gathered["authorities_followed"] = followed
+        return gathered, issues
+
+    def run(self, ws) -> dict:
+        gathered, issues = self._gather(ws)
+        client = [{"document_id": d.get("document_id"), "version": d.get("version"), "text": d.get("text")}
+                  for d in (gathered["client"].get("read") or []) if isinstance(d, dict) and d.get("text")]
+        material = compact({"court_windows": gathered["judgments"], "client_documents": client}, 80000)
+        by_issue, self._verified = [], []
+        for iss in issues:
+            try:
+                resp = self.llm.chat([{"role": "system", "content": QUOTE_FIRST},
+                                      {"role": "user", "content": f"Question: {ws.q['question']}\nIssue: "
+                                                                  f"{iss['issue']}\n\n{material}"}],
+                                     purpose="quote_first", max_tokens=2000)
+                cand = (planned.parse_json(resp.content) or {}).get("passages") or []
+            except BudgetExceeded:
+                break
+            kept, dropped = [], 0
+            for c in cand:
+                if not isinstance(c, dict):
+                    continue
+                src = "client" if c.get("source") == "client" else "court"
+                cit = {"source": src, "document_id": c.get("document_id"),
+                       "version": "clean_v1" if src == "court" else c.get("version"), "quote": c.get("quote")}
+                if ws.check_citation(cit):
+                    dropped += 1
+                    continue
+                kept.append({**cit, "role": c.get("role"), "bears": c.get("bears")})
+                self._verified.append((iss["issue"], kept[-1]))
+            ws.tracer.emit("plan", "issue_evidence", issue=iss["issue"], kept=len(kept), dropped=dropped)
+            by_issue.append({"issue": iss["issue"], "verified_passages": kept})
+        gathered = {"verified_evidence_by_issue": by_issue, **gathered}
+        return self._synthesise(ws, gathered, extra=EXTRACT_RULE + TRACE_RULE,
+                                issues=[i["issue"] for i in issues], limit=90000)
+
+    def _ground(self, ws, payload: dict) -> dict:
+        from .workspace import all_citations
+        cited = " ".join(str(c.get("quote") or "") for c in all_citations(payload)).lower()
+        cited = " ".join(cited.split())
+        added = []
+        for issue, v in self._verified:
+            qn = " ".join(str(v["quote"]).lower().split())
+            if qn[:80] in cited:
+                continue
+            added.append({"finding": f"[evidence check, issue: {issue}] {v.get('role') or 'passage'} "
+                                     f"({v.get('bears') or 'bears on the issue'}); selected for this issue before "
+                                     f"the answer was written and verified verbatim",
+                          "stance": _STANCE.get(v.get("bears"), "factual" if v["source"] == "client" else "qualifies"),
+                          "citations": [{k: v[k] for k in ("source", "document_id", "version", "quote")}]})
+            cited += " " + qn
+        if added:
+            ws.tracer.emit("plan", "grounding_added", count=len(added))
+            payload = {**payload, "findings": list(payload.get("findings") or []) + added}
+        return payload
+
+
 def make(strategy: str, llm: LLMClient):
     if strategy == "authority_trace":
         return AuthorityTrace(llm)
@@ -445,6 +610,8 @@ def make(strategy: str, llm: LLMClient):
         return AuthorityExtract(llm)
     if strategy == "case_scan":
         return CaseScan(llm)
+    if strategy == "quote_first":
+        return QuoteFirst(llm)
     if strategy == "issue_retrieve":
         return IssueRetrieve(llm)
     if strategy == "single_verify":
@@ -459,4 +626,4 @@ def make(strategy: str, llm: LLMClient):
 
 
 STRATEGIES = ["single_verify", "retrieve_read_plain", "retrieve_read_metadata", "iterative", "adversarial",
-              "issue_retrieve", "authority_trace", "authority_extract", "case_scan"]
+              "issue_retrieve", "authority_trace", "authority_extract", "case_scan", "quote_first"]

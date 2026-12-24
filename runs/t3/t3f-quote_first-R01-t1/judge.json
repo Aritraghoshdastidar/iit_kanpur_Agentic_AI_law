@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation cites R.L. Kalathia & Co vs State Of Gujarat to support the proposition that a no-dues certificate is not an absolute bar to further claims."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation discusses the validity of the certificate but does not confirm the specific amount of INR 400,000."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the idea that a no-dues certificate acts as an absolute bar, noting that it can be invalidated by coercion, fraud, or undue influence."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1391,
+  "output_tokens": 188,
+  "tokens_estimated": false,
+  "llm_seconds": 5.945286000001943
+ },
+ "_prompt_sha": "47c0d9f197"
+}

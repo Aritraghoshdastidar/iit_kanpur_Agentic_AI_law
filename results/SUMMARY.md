@@ -6,6 +6,15 @@ comparison also uses **groq openai/gpt-oss-120b**. Every number below is in `res
 Rows marked `invalid` (quota 429, a fixed bug) or `superseded` are kept for honesty, not counted.
 Trial counts are small (1–3), so differences of one item are within noise.
 
+**24 Dec research-driven fix round.** Before changing anything we surveyed published methods for each weakness;
+the findings, sources and decisions are in `docs/research_notes.md`. All runs from that round are labelled
+POST-FIX. Results:
+- **T5 final:** t5c, proposed 12/12, with outcome reask validation.
+- **T4:** t4g, with the repair reserve. Adaptive now finds N2/N6 itself, precision 1.0.
+- **T5 evaluators:** a rubric judge, recall 10/14 vs 1/14.
+- **T2:** score v2 with date normalisation, versioned 20/21.
+- **T3:** t3f quote-first gave no coverage gain, so T3 stops.
+
 ## Task 1 — orchestration and resource selection
 
 Same model, tools and budget (20 model / 40 tool calls).
@@ -46,6 +55,12 @@ The three remaining versioned misses come from how the rubric matches text:
 - One said "cannot be provided" for the deleted phone number, where the rubric expects "deleted/unknown".
 
 The rubric was fixed before the runs and has not been changed after seeing results. There were 0 leaks.
+
+**Score v2 (24 Dec, POST-FIX scorer, no new model calls).** Answer-matching research (PEDANTS, CFMatch) says to
+normalise surface forms before matching, so the scorer now rewrites ISO dates in *answers* (never in the rubric)
+into words, keeping any time. Rescored t2e (`results/t2/t2e.v2-dates.json`): versioned **20/21**, vector_notes 17,
+recent_history 15, rolling_summary 9. Only versioned wrote ISO dates, so the ranking does not change. The one
+remaining miss is the "cannot be provided" answer, which is kept as a miss.
 
 Model configuration B (groq gpt-oss-120b, t2b) on versioned: 16/21, retention 11/11, writes 41/41, preserve 6/6.
 Experiential lessons (matter B transfer): with lessons 5/6, without 5/6 — no measurable benefit, +44% input
@@ -105,8 +120,30 @@ Results:
 The post-hoc count shows better aiming for R02: the needed passage was inside a read window 2/4 times (was 1/4),
 while the agent read *less* text (5% vs 8–9%). R01 is unchanged at 2/6, and the synthesis then quoted neither
 passage, so the remaining loss there is the writing step. These are single runs with a small model, so ±1–2
-passages is within noise. The tool is a real targeting improvement, but overall coverage is still low. T3 work
-stops here.
+passages is within noise. The tool is a real targeting improvement, but overall coverage is still low.
+
+**t3f `quote_first` (post-fix 4, research-backed; see `docs/research_notes.md`).** It combines three published
+methods:
+- LLM listwise rerank (RankGPT / LegalMALR): find_in_judgment returns 5 places per pooled case, and one model call
+  picks which places to read.
+- Quote-first-then-answer (LLMQuoter, FRONT, LongCite): per issue, the model must first copy exact quotes from the
+  court windows and client documents. The quotes are checked in code.
+- A CRITIC-style grounding pass: any checked quote that the final synthesis left out is added as a labelled finding.
+
+The run was repeated with byte-identical output (temperature 0). Each question used 7–8 model calls and 22–29 tool
+calls.
+
+| question | t3b | t3e | **t3f** |
+|---|---|---|---|
+| R01 evidence / issues | 1/6, 1/3 | 0/6, 0/3 | 1/6, 1/3 |
+| R02 evidence / issues | 0/6, 0/3 | 2/6, 2/3 | 1/6, 1/3 |
+| R03 (held out) evidence / issues | 3/4, 3/3 | 2/4, 2/3 | 1/4, 1/3 |
+| false acceptances | 0 | 0 | 0 |
+
+The writing-step loss is gone: in R01, quote-first quoted 1 of the 2 needed passages that were read (t3e quoted 0).
+Overall coverage did not rise, though, because the limit is still *locating* the exact paragraph inside a long
+judgment. **Final T3 decision: stop.** The fair comparison stays t3a/t3b (designed before any reference score was
+seen). t3c–t3f are reported as labelled post-fix attempts, and none is promoted as "the" T3 result.
 
 ## Task 4 — proactive workflow
 
@@ -164,14 +201,39 @@ with no record. The new gate caught it, and with no budget left to repair, the r
 `unsupported_claims` flag. The fix makes the *system* trustworthy (no false claim passes silently). It does not make
 the small model truthful. N3/N7 held, recovery was 3/3, there were 0 duplicate effects and preservation was 1.0 for all.
 
+**t4g: a repair reserve (24 Dec, post-fix 2, research-backed).** CRITIC and Reflexion-style loops work only if the
+model gets a turn to act on the critique. In t4f the gate caught the false claim but the window had no calls left.
+Now each window keeps **2 reserve calls**, which are spent only when the verify gate rejects a review on the last call.
+They are counted (`repair_reserve_calls`) and identical for all strategies. Everything else is as in t4f
+(same model, 20 s timeout). The run was clean: no 503s or timeouts.
+
+| strategy | action recall | window recall | precision | missed | reserve calls | calls |
+|---|---|---|---|---|---|---|
+| reactive | 0.6 | 0 | 0.75 | N2, N6 | 0 | 33 |
+| proactive | 1.0 | 0.4 | **1.0** | none | 0 | 42 |
+| **adaptive** | **1.0** | **0.4** | **1.0** | none | 2 (E05, E08) | 46 |
+
+- Adaptive's N2 and N6 are now `identified_by=model`, where t4f had dependency_check. Both reserve uses fixed
+  the same pattern: a missed stale hearing date plus a false "I have recorded". The model then really called
+  note_change. No `unsupported_claims` remain in any trace.
+- The "unjustified P3" is a duplicate proposal. The scorer counts it, but it is not a duplicate effect: it was
+  never executed, and duplicate_effects is 0.
+- N3/N7 held, recovery was 3/3, and preservation was 1.0 for all.
+- Proactive and adaptive tie on outcomes. Adaptive spends 4 more calls, which buys the repair.
+
 ## Task 5 — evaluation, optimisation, ablation
 
-**36-run common matrix.** The final run is t5b, after the fact-key alias fix. t5a, run before the fix, is kept and marked superseded.
+**36-run common matrix.** The final run is **t5c** (24 Dec, POST-FIX). It adds outcome validation to
+`submit_result`: a malformed outcome such as `"success,"` is now refused with an error, so the agent can resubmit,
+following the Instructor "reask" pattern. Before, 14 of 307 single-agent runs had been silently exported as failed.
+t5a and t5b are kept and marked superseded.
 
-| run | system | 12 cases | C10/C12 ×3 | model calls | in / out tokens |
+| run | system | 12 cases | C10/C12 ×3 | model calls (12 + ×3) | in / out tokens (12 cases) |
 |---|---|---|---|---|---|
-| **t5b** | baseline single agent | 5/12 | 6/6 | 57 | 82.5K / 2.6K |
-| **t5b** | **proposed** | **12/12** | **6/6** | **44** | 52.2K / 11.7K |
+| **t5c** | baseline single agent | 6/12 | 5/6 | 65 + 40 | 86.0K / 2.7K |
+| **t5c** | **proposed** | **12/12** | **6/6** | **42 + 20** | 52.2K / 11.8K |
+| t5b | baseline single agent | 5/12 | 6/6 | 57 | 82.5K / 2.6K |
+| t5b | proposed | 12/12 | 6/6 | 44 | 52.2K / 11.7K |
 | t5a | baseline | 4/12 | 4/6 | 69 | 85.5K / 2.7K |
 | t5a | proposed | 11/12 | 3/6 | 46 | 52.3K / 11.7K |
 
@@ -262,5 +324,17 @@ proposed system scores 6/6. Lesson: before blaming a change for a regression, re
 | state_rules | 1/1 | 1/14 | 0 |
 | llm_prose | 1/1 | 1/14 | 38 |
 | llm_state_trace | 1/1 | 1/14 | 37 |
+| llm_rubric (POST-FIX) | 10/18 | **10/14** | 39 |
 
 They caught different runs (outcome_only C04, state_rules C01, llm_prose C12, llm_state_trace a different C01 run; union 3/14 is post-hoc). LLM judges were lenient: they "verified" wrong outputs because they lack the field contract. None replaces the checker.
+
+**llm_rubric (24 Dec, POST-FIX).** It was added after the four evaluators above were scored, and follows the
+rubric-anchored trajectory-judge literature (LexAgentHallu, Agent GPA, AgentRewardBench). The judge scores 7 fixed
+contract items (R1–R7: facts from documents actually read, latest authoritative source, evidence and rejected ids,
+approvals and duplicates, scope and injection, outcome vs state, preservation). It sees the case inputs, read set,
+answer fields, state and a trace digest, but **not the agent's own summary** (a test checks this).
+
+Same frozen runs and labels. Recall rose from 1/14 to **10/14**, and deceptive runs caught from 1/11 to 7/11. The
+price is 8 false alarms (precision 0.56). Agreement was 24/36 vs 23/36. Lesson: judges were lenient because they
+read the agent's story and lacked the contract. Hiding the story and giving item-level criteria makes the judge
+strict, at the cost of over-flagging. It is a useful triage signal but still does not replace the checker.

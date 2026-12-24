@@ -104,3 +104,31 @@ def test_case_scan_searches_inside_each_case_within_budget(tmp_path):
     assert ws.tool_calls <= ws.max_tool_calls
     op = q["offered_passage"]
     assert any(r["name"] == "read_judgment" and r["input"].get("start") == max(0, op["start"] - 900) for r in recs)
+
+
+def test_quote_first_reranks_and_grounds_omitted_verified_quotes(tmp_path):
+    from vaidh.research.strategies import QuoteFirst
+    q = load_questions()["R01"]
+    ws = InvestigationWorkspace(InvestigationState(tmp_path, q), q)
+    lead = "sc-efbf193a24e75f12"
+    real = ws.court.text(lead)[3000:3200]
+    dec = {"issues": [{"issue": "effect of a no-dues certificate", "queries": ["no dues certificate bar claim"]}]}
+    rerank = {"read": ["P1", "P3", "P99"]}                       # P99 does not exist: ignored
+    ext = {"passages": [{"source": "court", "document_id": lead, "quote": real, "role": "reasoning",
+                         "bears": "qualifies"},
+                        {"source": "court", "document_id": lead, "quote": "an invented sentence that is not there",
+                         "role": "reasoning", "bears": "supports"}]}
+    payload = {"conclusion": "c", "issues": ["a"], "findings": [], "competing_interpretations": [],
+               "claim_assessments": [], "missing_evidence": [], "outstanding_enquiries": [], "stop_reason": "s"}
+    save = {"tool_calls": [{"name": "save_investigation", "arguments": payload}]}
+    llm = LLMClient(provider="scripted", script=[json.dumps(dec), json.dumps(rerank), json.dumps(ext), save, save])
+    llm.max_calls = 20
+    QuoteFirst(llm).run(ws)
+    recs = [json.loads(l) for l in (tmp_path / "trace.jsonl").open(encoding="utf-8")]
+    rr = next(r for r in recs if r["name"] == "rerank")
+    assert rr["chosen"] == ["P1", "P3"]
+    ev = next(r for r in recs if r["name"] == "issue_evidence")
+    assert ev["kept"] == 1 and ev["dropped"] == 1
+    saved = ws.saved["payload"]
+    assert any(real.strip()[:60] in c["quote"] for f in saved["findings"] for c in f["citations"])
+    assert ws.tool_calls <= ws.max_tool_calls

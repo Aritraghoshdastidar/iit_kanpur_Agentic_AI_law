@@ -170,7 +170,8 @@ def score(run_dir: Path, labels: dict | None = None) -> dict:
             "elapsed_seconds": round(sum(u["elapsed_seconds"] for u in us), 1),
             "window_model_calls": sum(u["model_calls"] for u in us if u["type"] == "window"),
             "window_seconds": round(sum(u["elapsed_seconds"] for u in us if u["type"] == "window"), 1),
-            "failed_calls": sum(u.get("failed_calls", 0) for u in us)}
+            "failed_calls": sum(u.get("failed_calls", 0) for u in us),
+            "repair_reserve_calls": sum(r["calls"] for r in s.get("reserve_calls", []))}
     return {"run": run_dir.name, "strategy": c.get("strategy"), "use_custom": c.get("use_custom"),
             "replay_status": _status(run_dir), "needed_found": found,
             "missed_changes": [k for k in recall_keys if k not in found],

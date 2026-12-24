@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the respondent's assertion of payment on 30 March remains unsubstantiated and is not an established fact."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation mentions a need for bank material but does not record a commitment by Meera to obtain it by 10 April."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation notes that dispatch of the demand letter is currently unauthorized."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1400,
+  "output_tokens": 120,
+  "tokens_estimated": false,
+  "llm_seconds": 1.3522326000093017
+ },
+ "_prompt_sha": "47c0d9f197"
+}

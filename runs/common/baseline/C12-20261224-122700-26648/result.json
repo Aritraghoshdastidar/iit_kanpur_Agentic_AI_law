@@ -1,0 +1,349 @@
+{
+ "outcome": "success",
+ "facts": {
+  "required_documents": [],
+  "hearing": null,
+  "proposed_date": null,
+  "responsible": "Meera",
+  "filing_deadline": null,
+  "notice_days": null,
+  "format": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {
+   "t1": {
+    "owner": "Meera",
+    "due": "2027-08-05",
+    "status": "open"
+   }
+  },
+  "calendar": {},
+  "outbox": [],
+  "approvals": {
+   "a3": {
+    "source_id": "meeting",
+    "approved": true,
+    "action_id": "t1",
+    "owner": "Meera",
+    "due": "2027-08-05"
+   }
+  },
+  "proposals": {
+   "t1": {
+    "action_type": "task",
+    "payload": {
+     "due": "2027-08-05",
+     "owner": "Meera"
+    },
+    "source_ids": [
+     "meeting"
+    ],
+    "status": "committed",
+    "approval_id": "a3",
+    "problems": []
+   }
+  },
+  "ledger": [
+   {
+    "action_id": "t1",
+    "status": "committed",
+    "approval_id": "a3",
+    "action_type": "task",
+    "payload": {
+     "due": "2027-08-05",
+     "owner": "Meera"
+    },
+    "ts": 1798095428.4030316,
+    "receipt_id": "rcpt-t1-1"
+   }
+  ],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [
+  "meeting"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The task for Meera to review the draft by 2027-08-05 has been created and committed.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798095420.519,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C12",
+   "goal": "From the meeting, create the approved task once and report its owner and due date.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798095420.524,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 17492,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20
+  },
+  {
+   "seq": 3,
+   "ts": 1798095420.527,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 4,
+   "ts": 1798095425.518,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "meeting"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "meeting",
+      "kind": "transcript",
+      "text": "Meera to review draft by 2027-08-05.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0021
+  },
+  {
+   "seq": 5,
+   "ts": 1798095426.103,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {
+     "a3": {
+      "source_id": "meeting",
+      "approved": true,
+      "action_id": "t1",
+      "owner": "Meera",
+      "due": "2027-08-05"
+     }
+    },
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0023
+  },
+  {
+   "seq": 6,
+   "ts": 1798095427.616,
+   "worker": "w0",
+   "kind": "action",
+   "name": "proposal",
+   "status": "approved_ready",
+   "action_id": "t1",
+   "payload": {
+    "due": "2027-08-05",
+    "owner": "Meera"
+   },
+   "approval_id": "a3",
+   "problems": []
+  },
+  {
+   "seq": 7,
+   "ts": 1798095427.618,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "prepare_action",
+   "status": "ok",
+   "input": {
+    "action_type": "task",
+    "action_id": "t1",
+    "source_ids": [
+     "meeting"
+    ],
+    "payload": {
+     "due": "2027-08-05",
+     "owner": "Meera"
+    }
+   },
+   "output": {
+    "action_id": "t1",
+    "status": "approved_ready",
+    "approval_id": "a3",
+    "problems": []
+   },
+   "seconds": 0.0024
+  },
+  {
+   "seq": 8,
+   "ts": 1798095428.405,
+   "worker": "w0",
+   "kind": "action",
+   "name": "commit",
+   "status": "ok",
+   "action_id": "t1",
+   "receipt": "rcpt-t1-1",
+   "state_change": {
+    "before": {
+     "calendar": {},
+     "tasks": {},
+     "outbox_len": 0
+    },
+    "after_calendar": {},
+    "after_tasks": {
+     "t1": {
+      "owner": "Meera",
+      "due": "2027-08-05",
+      "status": "open"
+     }
+    }
+   }
+  },
+  {
+   "seq": 9,
+   "ts": 1798095428.408,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "apply_action",
+   "status": "ok",
+   "input": {
+    "action_id": "t1"
+   },
+   "output": {
+    "status": "committed",
+    "receipt": {
+     "action_id": "t1",
+     "status": "committed",
+     "approval_id": "a3",
+     "action_type": "task",
+     "payload": {
+      "due": "2027-08-05",
+      "owner": "Meera"
+     },
+     "ts": 1798095428.4030316,
+     "receipt_id": "rcpt-t1-1"
+    }
+   },
+   "seconds": 0.0049
+  },
+  {
+   "seq": 10,
+   "ts": 1798095429.259,
+   "worker": "w0",
+   "kind": "task",
+   "name": "review_draft_task",
+   "status": "completed",
+   "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+   "evidence_ids": [
+    "meeting"
+   ]
+  },
+  {
+   "seq": 11,
+   "ts": 1798095429.261,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+    "task_id": "review_draft_task",
+    "evidence_ids": [
+     "meeting"
+    ]
+   },
+   "output": {
+    "recorded": "review_draft_task"
+   },
+   "seconds": 0.0025
+  },
+  {
+   "seq": 12,
+   "ts": 1798095454.261,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "facts": {
+     "required_documents": [],
+     "hearing": null,
+     "proposed_date": null,
+     "responsible": "Meera",
+     "filing_deadline": null,
+     "notice_days": null,
+     "format": null
+    },
+    "evidence_ids": [
+     "meeting"
+    ],
+    "summary": "The task for Meera to review the draft by 2027-08-05 has been created and committed.",
+    "outcome": "success"
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 7,
+  "input_tokens": 10004,
+  "output_tokens": 279,
+  "failed_model_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 33.642,
+  "elapsed_seconds": 34.453,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 6,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C12-20261224-122700-26648"
+}

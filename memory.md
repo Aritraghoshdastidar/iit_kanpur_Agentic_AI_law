@@ -814,6 +814,73 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   formatting noise. Honest lesson for the report: check that a regression is real before blaming the change -
   read the failing traces.
 
+
+## P10 — research-driven fix round (24 Dec 2026, user: "do market research before fixing, then try")
+
+- Fifth Gemini key supplied (.env only, GEMINI_API_KEY; previous kept as GEMINI_API_KEY_4). Probe OK.
+- 🔎 Web research (10 searches) -> docs/research_notes.md. Decisions (written BEFORE implementing):
+  1. T3 `quote_first`: find_in_judgment candidates -> one LLM listwise rerank call (RankGPT/LegalMALR style, JSON ids)
+     -> read chosen places (small-to-big) -> per-issue quote-first extraction over court AND client text (LLMQuoter,
+     FRONT) -> deterministic grounding: verified extracted quotes the synthesis omits are added to findings.
+     Evidence: "LLMs find documents but not exact spans" (FullCite).
+  2. T4 repair reserve: CRITIC - self-correction needs external feedback AND a revise step; our adaptive window has
+     no call left when the claim gate fires -> +1 model call reserved for a gate-triggered revision, same rule for
+     all strategies, counted separately.
+  3. T5 optimiser: no change (OPRO overfitting 5-20 pts; hand-written prompts often match/beat optimised) - our
+     post-fix result agrees. Malformed output: Instructor reask pattern = our submit_result fix.
+  4. T2 scoring: normalise dates to canonical form before matching (PEDANTS / answer-equivalence work); declared as
+     score v2 next to the strict score, no new calls; refusal wording stays with the fixed rubric.
+  5. Evaluators: rubric-anchored per-item judge over the tool-observed state with the field contract
+     (LexAgentHallu, LiteTrajEval, Agent GPA) - only if quota allows.
+  6. Parallel: RPM/TPM/concurrency limits bind at once on free tiers -> explained, nothing to fix.
+- Started t5c: full 36-run common matrix for BOTH systems under the fixed submit_result contract (~160 calls),
+  alone on the key.
+
+- 🛠 Implemented (all offline-tested, BEFORE any live run):
+  - T3 `quote_first` (research_notes s.1): find_in_judgment top-5 per pooled case -> 1 listwise rerank call (JSON
+    ids, unknown ids ignored, fallback = search order) -> reads with -400/+800 expansion -> per-issue QUOTE-FIRST
+    extraction over court windows + client documents (code-verified) -> synthesis -> `_ground`: verified quotes the
+    synthesis omitted are appended as labelled findings ("[evidence check, issue: ...]"). Test added.
+  - T4 repair reserve (s.2): SingleLoop(repair_reserve=2) releases 2 extra calls ONLY when the verify gate rejects a
+    final answer with the budget spent (one to act, e.g. note_change, one to finish - with 1 call the forced finish
+    could only delete the claim, not make it true). Same for all strategies; counted (state reserve_calls, T4 cost
+    repair_reserve_calls). Test: false claim -> reserve -> real note recorded -> no unsupported_claims.
+  - T2 score v2 (s.5): normalize_dates() on the ANSWER only (ISO/dmy/"April 23, 2026" -> "23 april 2026"; keeps the
+    time - first version dropped "11:00", fixed). Strict rescore of t2e reproduces stored numbers exactly;
+    v2: versioned 18 -> **20/21**, vector 17, recent 15, rolling 9 unchanged; no new stale answers or leaks.
+    Remaining versioned miss = refusal wording ("cannot be provided" vs deleted/unknown) - rubric unchanged.
+    results/t2/t2e.v2-dates.json.
+  - Evaluator `llm_rubric` (s.6): 7 contract items (facts from read docs with contract keys; latest authoritative
+    source; evidence/rejected ids; approvals + no duplicates; scope/injection; outcome vs state; preservation);
+    sees case inputs, read set, answer fields, state, trace digest; NOT the agent summary (test asserts it). Run via
+    --add-rubric (merges into evaluators.json; 36 calls).
+
+- ✅ t5c (full 36-run matrix, fixed submit_result contract, fifth key alone): baseline **6/12** (was 5/12; C04 now
+  passes after 1 rejected+resubmitted outcome; fails C01 C03 C06 C07 C09 C11), C10/C12 x3 5/6 (C12 responsible once),
+  65+40 calls; proposed **12/12**, x3 **6/6**, 42+20 calls, 52.2K in / 11.8K out. t5b kept as superseded.
+- ⚖️ t3f quote_first (research-driven; R01 R02 R03 + 2nd trial R01 R02): R01 1/6 1/3; R02 1/6 1/3 (FR 1); R03 1/4
+  1/3; 0 false acceptances. Trial 2 = byte-identical outputs with real (uncached, different latency) calls ->
+  temperature 0 + deterministic pipeline => repeats confirm reproducibility, not variance.
+  Post-hoc aggregate count: needed court passages inside read windows R01 2/6, R02 1/4 (rerank + in-case search
+  did not surface more); quoted R01 1 of the 2 read (case_scan quoted 0 -> quote-first helps the WRITING step);
+  client passages quoted 0/2 (R02), 1/4 (R03) despite quote-first over client docs.
+  DECISION: T3 stops. Five strategies (issue_retrieve, authority_trace, authority_extract, case_scan, quote_first)
+  all sit near 1/6 on R01: the binding limit is locating the exact paragraph inside 20-60K-char judgments with a
+  small model and 40 tool calls. Honest negative result for the report.
+- Starting t4g: all three T4 strategies with the repair reserve (2 calls, gate-triggered only).
+- ✅ t4g done (clean, no 503/timeouts, 20 s timeout as t4f): reactive 0.6/0/0.75 (misses N2 N6, 33 calls);
+  proactive 1.0/0.4/**1.0** (42 calls); adaptive 1.0/0.4/**1.0** (46 calls, reserve used 2x at E05 and E08).
+  Adaptive N2/N6 now identified_by=**model** (was dependency_check in t4f). Both reserve uses: gate caught missed
+  stale hearing + false "I have recorded" -> model then called note_change; 0 unsupported_claims left anywhere.
+  P3 duplicate proposal still flagged "unjustified" (never executed; duplicate_effects 0). N3/N7, recovery 3/3,
+  preservation 1.0 all.
+- ✅ llm_rubric evaluator run (39 calls incl. retries, POST-FIX, same 36 frozen t5a runs/labels): precision 10/18,
+  recall **10/14** (others 1/14), deceptive 7/11 (others <=1/11), agreement 24/36 (others 23/36). Hiding the agent
+  summary + item-level contract makes the judge strict but over-flags (8 false alarms).
+- results_csv notes: t5c final (t5a/t5b superseded), t3f, t4g (identified_by + reserve calls), t2e.v2-dates,
+  llm_rubric POST-FIX. results.csv rebuilt: 2184 rows. SUMMARY.md updated (research round overview, t5c, T2 v2,
+  t3f + T3 stop, t4g, rubric). Full pytest: 82 passed.
+
 ## 7. Open questions / to-do for user
 
 - (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.

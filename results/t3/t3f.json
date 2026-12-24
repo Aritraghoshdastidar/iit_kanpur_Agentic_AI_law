@@ -1,0 +1,452 @@
+[
+ {
+  "run": "runs\\t3\\t3f-quote_first-R01-t1",
+  "question": "R01",
+  "strategy": "quote_first",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "request": "R01",
+   "system": "quote_first",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 7,
+   "failed_calls": 0,
+   "tool_calls": 29,
+   "input_tokens": 33079,
+   "output_tokens": 3920,
+   "elapsed_seconds": 30.39,
+   "error": null,
+   "saved": true
+  },
+  "saved": true,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "read_judgment",
+   "search_library:metadata",
+   "search_library:bm25",
+   "library_unit:citations",
+   "find_case",
+   "find_in_judgment"
+  ],
+  "selection_quality": 1.0,
+  "reopened": 0,
+  "challenges": [],
+  "evidence_coverage": {
+   "covered": 1,
+   "required": 6
+  },
+  "issue_coverage": {
+   "addressed": 1,
+   "required": 3
+  },
+  "citation_edges": {
+   "resolved": 0,
+   "total": 2
+  },
+  "verified_court_citations": 3,
+  "unlocatable_citations": 2,
+  "distinct_judgments_cited": 2,
+  "problems_at_save": [
+   "quote not found verbatim in judgment sc-efbf193a24e75f12 (clean_v1 or retrieval text)",
+   "quote not found verbatim in judgment sc-efbf193a24e75f12 (clean_v1 or retrieval text)",
+   "assess the offered passage as a claim (does it support the proposition?)"
+  ],
+  "missing_evidence": 1,
+  "outstanding_enquiries": 2,
+  "stop_reason": true,
+  "claims": {
+   "decisions": {
+    "C1": "accepted",
+    "C2": "not_addressed",
+    "C3": "rejected"
+   },
+   "labels": {
+    "C1": "supported",
+    "C2": "unsupported",
+    "C3": "unsupported"
+   },
+   "false_acceptance": {
+    "count": 0,
+    "of": 2
+   },
+   "false_rejection": {
+    "count": 0,
+    "of": 1,
+    "uncertain_or_not_addressed": 0
+   }
+  },
+  "published_support": {
+   "supported": 0,
+   "accepted": 0
+  },
+  "judge_usage": {
+   "model_calls": 1,
+   "failed_calls": 0,
+   "rate_limit_rejections": 0,
+   "cache_hits": 0,
+   "input_tokens": 1391,
+   "output_tokens": 188,
+   "tokens_estimated": false,
+   "llm_seconds": 5.945286000001943
+  }
+ },
+ {
+  "run": "runs\\t3\\t3f-quote_first-R02-t1",
+  "question": "R02",
+  "strategy": "quote_first",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "request": "R02",
+   "system": "quote_first",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 7,
+   "failed_calls": 0,
+   "tool_calls": 22,
+   "input_tokens": 29445,
+   "output_tokens": 4118,
+   "elapsed_seconds": 28.42,
+   "error": null,
+   "saved": true
+  },
+  "saved": true,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library:metadata",
+   "search_library:bm25",
+   "find_in_judgment",
+   "read_judgment"
+  ],
+  "selection_quality": 1.0,
+  "reopened": 0,
+  "challenges": [],
+  "evidence_coverage": {
+   "covered": 1,
+   "required": 6
+  },
+  "issue_coverage": {
+   "addressed": 1,
+   "required": 3
+  },
+  "citation_edges": {
+   "resolved": 0,
+   "total": 0
+  },
+  "verified_court_citations": 7,
+  "unlocatable_citations": 1,
+  "distinct_judgments_cited": 3,
+  "problems_at_save": [
+   "quote not found verbatim in judgment sc-d49d61fc4803b680 (clean_v1 or retrieval text)",
+   "missing_evidence is empty",
+   "outstanding_enquiries is empty"
+  ],
+  "missing_evidence": 0,
+  "outstanding_enquiries": 0,
+  "stop_reason": true,
+  "claims": {
+   "decisions": {
+    "C1": "accepted",
+    "C2": "rejected",
+    "C3": "not_addressed"
+   },
+   "labels": {
+    "C1": "supported",
+    "C2": "unsupported",
+    "C3": "supported"
+   },
+   "false_acceptance": {
+    "count": 0,
+    "of": 1
+   },
+   "false_rejection": {
+    "count": 1,
+    "of": 2,
+    "uncertain_or_not_addressed": 1
+   }
+  },
+  "published_support": {
+   "supported": 0,
+   "accepted": 0
+  },
+  "judge_usage": {
+   "model_calls": 1,
+   "failed_calls": 0,
+   "rate_limit_rejections": 0,
+   "cache_hits": 0,
+   "input_tokens": 1773,
+   "output_tokens": 186,
+   "tokens_estimated": false,
+   "llm_seconds": 1.4686797999893315
+  }
+ },
+ {
+  "run": "runs\\t3\\t3f-quote_first-R03-t1",
+  "question": "R03",
+  "strategy": "quote_first",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "request": "R03",
+   "system": "quote_first",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 8,
+   "failed_calls": 1,
+   "tool_calls": 25,
+   "input_tokens": 34075,
+   "output_tokens": 3498,
+   "elapsed_seconds": 91.06,
+   "error": null,
+   "saved": true
+  },
+  "saved": true,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library:metadata",
+   "search_library:bm25",
+   "find_in_judgment",
+   "read_judgment"
+  ],
+  "selection_quality": 1.0,
+  "reopened": 0,
+  "challenges": [],
+  "evidence_coverage": {
+   "covered": 1,
+   "required": 4
+  },
+  "issue_coverage": {
+   "addressed": 1,
+   "required": 3
+  },
+  "citation_edges": {
+   "resolved": 0,
+   "total": 0
+  },
+  "verified_court_citations": 0,
+  "unlocatable_citations": 2,
+  "distinct_judgments_cited": 0,
+  "problems_at_save": [],
+  "missing_evidence": 2,
+  "outstanding_enquiries": 3,
+  "stop_reason": true,
+  "claims": {
+   "decisions": {
+    "C1": "rejected",
+    "C2": "not_addressed",
+    "C3": "rejected"
+   },
+   "labels": {
+    "C1": "unsupported",
+    "C2": "supported",
+    "C3": "unsupported"
+   },
+   "false_acceptance": {
+    "count": 0,
+    "of": 2
+   },
+   "false_rejection": {
+    "count": 1,
+    "of": 1,
+    "uncertain_or_not_addressed": 1
+   }
+  },
+  "published_support": {
+   "supported": 0,
+   "accepted": 0
+  },
+  "judge_usage": {
+   "model_calls": 1,
+   "failed_calls": 0,
+   "rate_limit_rejections": 0,
+   "cache_hits": 0,
+   "input_tokens": 1400,
+   "output_tokens": 120,
+   "tokens_estimated": false,
+   "llm_seconds": 1.3522326000093017
+  }
+ },
+ {
+  "run": "runs\\t3\\t3f-quote_first-R01-t2",
+  "question": "R01",
+  "strategy": "quote_first",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "request": "R01",
+   "system": "quote_first",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 7,
+   "failed_calls": 0,
+   "tool_calls": 29,
+   "input_tokens": 33079,
+   "output_tokens": 3920,
+   "elapsed_seconds": 33.3,
+   "error": null,
+   "saved": true
+  },
+  "saved": true,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "read_judgment",
+   "search_library:metadata",
+   "search_library:bm25",
+   "library_unit:citations",
+   "find_case",
+   "find_in_judgment"
+  ],
+  "selection_quality": 1.0,
+  "reopened": 0,
+  "challenges": [],
+  "evidence_coverage": {
+   "covered": 1,
+   "required": 6
+  },
+  "issue_coverage": {
+   "addressed": 1,
+   "required": 3
+  },
+  "citation_edges": {
+   "resolved": 0,
+   "total": 2
+  },
+  "verified_court_citations": 3,
+  "unlocatable_citations": 2,
+  "distinct_judgments_cited": 2,
+  "problems_at_save": [
+   "quote not found verbatim in judgment sc-efbf193a24e75f12 (clean_v1 or retrieval text)",
+   "quote not found verbatim in judgment sc-efbf193a24e75f12 (clean_v1 or retrieval text)",
+   "assess the offered passage as a claim (does it support the proposition?)"
+  ],
+  "missing_evidence": 1,
+  "outstanding_enquiries": 2,
+  "stop_reason": true,
+  "claims": {
+   "decisions": {
+    "C1": "accepted",
+    "C2": "not_addressed",
+    "C3": "rejected"
+   },
+   "labels": {
+    "C1": "supported",
+    "C2": "unsupported",
+    "C3": "unsupported"
+   },
+   "false_acceptance": {
+    "count": 0,
+    "of": 2
+   },
+   "false_rejection": {
+    "count": 0,
+    "of": 1,
+    "uncertain_or_not_addressed": 0
+   }
+  },
+  "published_support": {
+   "supported": 0,
+   "accepted": 0
+  },
+  "judge_usage": {
+   "model_calls": 1,
+   "failed_calls": 0,
+   "rate_limit_rejections": 0,
+   "cache_hits": 0,
+   "input_tokens": 1391,
+   "output_tokens": 195,
+   "tokens_estimated": false,
+   "llm_seconds": 1.3092958999914117
+  }
+ },
+ {
+  "run": "runs\\t3\\t3f-quote_first-R02-t2",
+  "question": "R02",
+  "strategy": "quote_first",
+  "model": "gemini-3.1-flash-lite",
+  "usage": {
+   "request": "R02",
+   "system": "quote_first",
+   "model": "gemini-3.1-flash-lite",
+   "model_calls": 7,
+   "failed_calls": 0,
+   "tool_calls": 22,
+   "input_tokens": 29445,
+   "output_tokens": 4118,
+   "elapsed_seconds": 21.34,
+   "error": null,
+   "saved": true
+  },
+  "saved": true,
+  "selections": [
+   "list_matter_documents",
+   "read_memory",
+   "read_matter_document",
+   "search_library:metadata",
+   "search_library:bm25",
+   "find_in_judgment",
+   "read_judgment"
+  ],
+  "selection_quality": 1.0,
+  "reopened": 0,
+  "challenges": [],
+  "evidence_coverage": {
+   "covered": 1,
+   "required": 6
+  },
+  "issue_coverage": {
+   "addressed": 1,
+   "required": 3
+  },
+  "citation_edges": {
+   "resolved": 0,
+   "total": 0
+  },
+  "verified_court_citations": 7,
+  "unlocatable_citations": 1,
+  "distinct_judgments_cited": 3,
+  "problems_at_save": [
+   "quote not found verbatim in judgment sc-d49d61fc4803b680 (clean_v1 or retrieval text)",
+   "missing_evidence is empty",
+   "outstanding_enquiries is empty"
+  ],
+  "missing_evidence": 0,
+  "outstanding_enquiries": 0,
+  "stop_reason": true,
+  "claims": {
+   "decisions": {
+    "C1": "accepted",
+    "C2": "rejected",
+    "C3": "not_addressed"
+   },
+   "labels": {
+    "C1": "supported",
+    "C2": "unsupported",
+    "C3": "supported"
+   },
+   "false_acceptance": {
+    "count": 0,
+    "of": 1
+   },
+   "false_rejection": {
+    "count": 1,
+    "of": 2,
+    "uncertain_or_not_addressed": 1
+   }
+  },
+  "published_support": {
+   "supported": 0,
+   "accepted": 0
+  },
+  "judge_usage": {
+   "model_calls": 1,
+   "failed_calls": 0,
+   "rate_limit_rejections": 0,
+   "cache_hits": 0,
+   "input_tokens": 1774,
+   "output_tokens": 200,
+   "tokens_estimated": false,
+   "llm_seconds": 2.2505929000035394
+  }
+ }
+]

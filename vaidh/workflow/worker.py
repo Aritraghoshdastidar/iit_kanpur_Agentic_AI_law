@@ -21,6 +21,7 @@ from .workspace import WorkerRestart, WorkflowWorkspace
 
 RESTART_EXIT = 3
 REQUEST_CALLS = 8
+REPAIR_RESERVE = 2      # 24 Dec research round: released only when the window gate rejects the review
 
 
 def recovery(st, tracer) -> dict:
@@ -78,7 +79,12 @@ def run(run_dir: Path, strategy: str, uid: str) -> int:
                 ws.dependencies = deps
                 llm = LLMClient(call_log=run_dir / "llm_calls.jsonl", max_calls=budget)
                 try:
-                    SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1).run(ws)
+                    loop = SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1,
+                                      repair_reserve=REPAIR_RESERVE)
+                    loop.run(ws)
+                    if loop.reserve_used:
+                        st.s.setdefault("reserve_calls", []).append({"unit": unit["uid"], "event_id": unit["event_id"],
+                                                                      "calls": loop.reserve_used})
                     ws.record_unresolved_dependencies()
                 finally:
                     calls = llm.usage.model_calls

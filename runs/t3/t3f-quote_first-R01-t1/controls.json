@@ -1,0 +1,9 @@
+{
+ "cursor": 0,
+ "clock": "2026-04-07T12:00:00+05:30",
+ "active_actor": "kavya",
+ "limits": {
+  "max_model_calls_per_request": 20,
+  "max_tool_calls_per_request": 40
+ }
+}

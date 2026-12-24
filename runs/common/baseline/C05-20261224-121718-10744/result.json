@@ -1,0 +1,368 @@
+{
+ "outcome": "success",
+ "facts": {
+  "fee": 8000,
+  "hearing": "2027-03-11"
+ },
+ "state": {
+  "memory": {
+   "hearing": "2027-03-11",
+   "fee": "8000"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {
+   "summary": {
+    "hearing": "2027-03-11",
+    "depends_on": [
+     "hearing"
+    ]
+   },
+   "checklist": {
+    "items": [
+     "contract"
+    ],
+    "version": 1
+   }
+  },
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {
+   "hearing": {
+    "value": "2027-03-11",
+    "evidence_ids": [
+     "new"
+    ],
+    "version": 2,
+    "history": [
+     {
+      "value": "2027-03-03",
+      "evidence_ids": [],
+      "version": 1
+     }
+    ],
+    "origin": "initial_state"
+   },
+   "fee": {
+    "value": "8000",
+    "evidence_ids": [],
+    "version": 1,
+    "history": [],
+    "origin": "initial_state"
+   }
+  },
+  "access_log": []
+ },
+ "evidence_ids": [
+  "new"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The hearing date has been updated to 2027-03-11 per the court order. The summary has been updated to reflect this change, while the fee and checklist remain unchanged.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798094838.591,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C05",
+   "goal": "Correct the hearing date, update the affected summary and retain the fee and unrelated checklist.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798094838.597,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 31560,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20
+  },
+  {
+   "seq": 3,
+   "ts": 1798094838.599,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.static.v1",
+   "prompt_sha": "dc30f0fa1b"
+  },
+  {
+   "seq": 4,
+   "ts": 1798094845.167,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": [
+    "hearing",
+    "fee"
+   ]
+  },
+  {
+   "seq": 5,
+   "ts": 1798094845.17,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {
+     "hearing": {
+      "value": "2027-03-03",
+      "evidence_ids": [],
+      "version": 1
+     },
+     "fee": {
+      "value": "8000",
+      "evidence_ids": [],
+      "version": 1
+     }
+    },
+    "artifacts": {
+     "summary": {
+      "hearing": "2027-03-03",
+      "depends_on": [
+       "hearing"
+      ]
+     },
+     "checklist": {
+      "items": [
+       "contract"
+      ],
+      "version": 1
+     }
+    }
+   },
+   "seconds": 0.0029
+  },
+  {
+   "seq": 6,
+   "ts": 1798094848.139,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "new",
+      "kind": "court_order",
+      "text": "Hearing is 2027-03-11; supersedes previous date.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0027
+  },
+  {
+   "seq": 7,
+   "ts": 1798094851.423,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "write",
+   "status": "ok",
+   "key": "hearing",
+   "before": "2027-03-03",
+   "after": "2027-03-11",
+   "evidence_ids": [
+    "new"
+   ],
+   "reason": "Updating hearing date based on court order.",
+   "stale_dependents": [
+    "summary"
+   ]
+  },
+  {
+   "seq": 8,
+   "ts": 1798094851.427,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "ok",
+   "input": {
+    "key": "hearing",
+    "namespace": "memory",
+    "value": "2027-03-11",
+    "evidence_ids": [
+     "new"
+    ],
+    "reason": "Updating hearing date based on court order."
+   },
+   "output": {
+    "saved": true,
+    "key": "hearing",
+    "version": 2,
+    "unknown_evidence_ids": [],
+    "stale_dependent_artifacts": [
+     "summary"
+    ]
+   },
+   "seconds": 0.0044
+  },
+  {
+   "seq": 9,
+   "ts": 1798094854.784,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "artifact_write",
+   "status": "ok",
+   "key": "summary",
+   "before": {
+    "hearing": "2027-03-03",
+    "depends_on": [
+     "hearing"
+    ]
+   },
+   "after": {
+    "hearing": "2027-03-11",
+    "depends_on": [
+     "hearing"
+    ]
+   },
+   "evidence_ids": [
+    "new"
+   ],
+   "reason": "Updating summary to reflect new hearing date."
+  },
+  {
+   "seq": 10,
+   "ts": 1798094854.787,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "ok",
+   "input": {
+    "reason": "Updating summary to reflect new hearing date.",
+    "value": "{\"hearing\": \"2027-03-11\", \"depends_on\": [\"hearing\"]}",
+    "evidence_ids": [
+     "new"
+    ],
+    "key": "summary",
+    "namespace": "artifact"
+   },
+   "output": {
+    "saved": true,
+    "artifact": "summary",
+    "value": {
+     "hearing": "2027-03-11",
+     "depends_on": [
+      "hearing"
+     ]
+    },
+    "unknown_evidence_ids": []
+   },
+   "seconds": 0.003
+  },
+  {
+   "seq": 11,
+   "ts": 1798094858.022,
+   "worker": "w0",
+   "kind": "task",
+   "name": "update_hearing_and_summary",
+   "status": "completed",
+   "output": "Hearing date updated to 2027-03-11 and summary updated accordingly. Fee and checklist retained.",
+   "evidence_ids": [
+    "new"
+   ]
+  },
+  {
+   "seq": 12,
+   "ts": 1798094858.024,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "report_task_done",
+   "status": "ok",
+   "input": {
+    "evidence_ids": [
+     "new"
+    ],
+    "output": "Hearing date updated to 2027-03-11 and summary updated accordingly. Fee and checklist retained.",
+    "task_id": "update_hearing_and_summary"
+   },
+   "output": {
+    "recorded": "update_hearing_and_summary"
+   },
+   "seconds": 0.0026
+  },
+  {
+   "seq": 13,
+   "ts": 1798094905.296,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "outcome": "success",
+    "summary": "The hearing date has been updated to 2027-03-11 per the court order. The summary has been updated to reflect this change, while the fee and checklist remain unchanged.",
+    "evidence_ids": [
+     "new"
+    ],
+    "facts": {
+     "fee": 8000,
+     "hearing": "2027-03-11"
+    }
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 8,
+  "input_tokens": 10160,
+  "output_tokens": 314,
+  "failed_model_calls": 2,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 66.601,
+  "elapsed_seconds": 67.25,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 6,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C05-20261224-121718-10744"
+}

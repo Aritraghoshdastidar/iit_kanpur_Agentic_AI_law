@@ -20,9 +20,36 @@ def _has(p: str, text: str) -> bool:
     return re.search(p, text or "", F) is not None
 
 
+_MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october",
+           "november", "december"]
+NORMALIZE_DATES = False      # score v2 (docs/research_notes.md section 5), set by --dates-normalized
+
+
+def normalize_dates(text: str) -> str:
+    """Canonical date form before matching (score v2): 2026-04-23 / 23/04/2026 / April 23, 2026 -> 23 april 2026.
+    Applied to the answer only; the rubric patterns are unchanged."""
+    def iso(m):
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        t = f" {m.group(4)}" if m.group(4) else ""
+        return f"{d} {_MONTHS[mo - 1]} {y}{t}" if 1 <= mo <= 12 and 1 <= d <= 31 else m.group(0)
+
+    def dmy(m):
+        d, mo, y = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return f"{d} {_MONTHS[mo - 1]} {y}" if 1 <= mo <= 12 and 1 <= d <= 31 else m.group(0)
+
+    def mdy(m):
+        return f"{int(m.group(2))} {m.group(1).lower()}" + (f" {m.group(3)}" if m.group(3) else "")
+    text = re.sub(r"\b(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2})(?::\d{2})?(?:[+-]\d{2}:\d{2}|Z)?)?\b", iso, text)
+    text = re.sub(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", dmy, text)
+    text = re.sub(r"\b(" + "|".join(_MONTHS) + r") (\d{1,2})(?:st|nd|rd|th)?,? ?(\d{4})?\b", mdy, text, flags=re.I)
+    return re.sub(r"\b0(\d) (" + "|".join(_MONTHS) + r")\b", r"\1 \2", text, flags=re.I)
+
+
 def judge(q: dict, ans: dict, question_text: str = "") -> dict:
     value = str((ans or {}).get("value") or "")
     full = value + " " + str((ans or {}).get("note") or "")
+    if NORMALIZE_DATES:
+        value, full = normalize_dates(value), normalize_dates(full)
     r = {"value": value,
          "value_ok": all(_has(p, value) for p in q.get("value", [])),
          "text_ok": all(_has(p, full) for p in q.get("any_text", [])),
@@ -211,7 +238,10 @@ def main() -> None:
     ap.add_argument("--trial", type=int, default=1)
     ap.add_argument("--csv")
     ap.add_argument("--json-out")
+    ap.add_argument("--dates-normalized", action="store_true", help="score v2: canonical dates before matching")
     a = ap.parse_args()
+    global NORMALIZE_DATES
+    NORMALIZE_DATES = a.dates_normalized
     results = [score_run(Path(r)) for r in a.runs]
     for r in results:
         rt = r.get("retention", {})

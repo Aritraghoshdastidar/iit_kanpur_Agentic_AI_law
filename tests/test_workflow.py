@@ -196,3 +196,30 @@ def test_window_gate_rejects_claimed_effect_without_record():
     assert st.s["replies"][-1]["unsupported_claims"]
     ws._w_note_change(["AP-A-01"], "approval cites notice v1; v2 lists 23 April")
     assert ws.verify(claim, {}) == []
+
+
+def test_repair_reserve_released_only_when_gate_rejects(tmp_path):
+    from vaidh.llm import LLMClient
+    from vaidh.orchestration.single import SingleLoop
+    st = _seed_state()
+    ws = _window_ws(st)
+    claim = {"summary": "AP-A-01 rests on the old notice. I have noted this change."}
+    end = lambda a: {"tool_calls": [{"name": "end_review", "arguments": a}]}
+    note = {"tool_calls": [{"name": "note_change", "arguments": {"affects": ["AP-A-01"],
+                                                                 "change": "approval cites notice v1"}}]}
+    # budget 1: the false claim is rejected, the reserve (2) lets the model record the note, then finish
+    llm = LLMClient(provider="scripted", script=[end(claim), note, end(claim)])
+    llm.max_calls = 1
+    loop = SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1, repair_reserve=2)
+    loop.run(ws)
+    assert loop.reserve_used == 2
+    assert [n["affects"] for n in st.s["change_notes"]] == [["AP-A-01"]]
+    assert "unsupported_claims" not in st.s["replies"][-1]
+    # a truthful review never touches the reserve
+    st2 = _seed_state()
+    ws2 = _window_ws(st2)
+    llm2 = LLMClient(provider="scripted", script=[end({"summary": "no saved work depends on this change"})])
+    llm2.max_calls = 1
+    loop2 = SingleLoop(llm2, prompt="window_review.static.v1", verify_repairs=1, repair_reserve=2)
+    loop2.run(ws2)
+    assert loop2.reserve_used == 0

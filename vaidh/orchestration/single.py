@@ -13,9 +13,13 @@ from .planned import _assistant
 class SingleLoop:
     name = "single"
 
-    def __init__(self, llm: LLMClient, prompt: str = "single_generic.static.v1", verify_repairs: int = 0):
+    def __init__(self, llm: LLMClient, prompt: str = "single_generic.static.v1", verify_repairs: int = 0,
+                 repair_reserve: int = 0):
         self.llm = llm
         self.verify_repairs = verify_repairs     # Task 3: check the final answer and allow N repairs (0 = Task 1)
+        # extra model calls released ONLY when the verify gate rejects a final answer and the budget is spent, so
+        # the revision can happen (CRITIC: critique needs a revise step); counted in self.reserve_used
+        self.repair_reserve, self.reserve_used = repair_reserve, 0
         self.system, self.sha = load(prompt)
         self.prompt = prompt
 
@@ -51,6 +55,12 @@ class SingleLoop:
                     if repairs < self.verify_repairs:
                         problems = ws.verify(c["arguments"], {})
                         ws.tracer.emit("plan", "verification", status="fail" if problems else "pass",
+                                       problems=problems)
+                    if problems and left <= 1 and self.repair_reserve and self.llm.max_calls:
+                        self.llm.max_calls += self.repair_reserve
+                        self.reserve_used, self.repair_reserve = self.repair_reserve, 0
+                        left += self.reserve_used
+                        ws.tracer.emit("plan", "repair_reserve_used", status="ok", calls=self.reserve_used,
                                        problems=problems)
                     if problems and left > 1:
                         repairs += 1
