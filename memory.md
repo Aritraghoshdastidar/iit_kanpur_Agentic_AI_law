@@ -744,6 +744,46 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   TO DO after the daily reset (~13:30 IST 24 Dec, all three keys): bash experiments/t5/gate_v2.sh opt6 t5s
   (~300 calls: v0 dev+val ~100, 2 candidates x (dev + val + confirm) ~170, X1/X2 3 prompts x 3 trials ~45).
 
+- 24 Dec: user supplied a FOURTH Gemini key (stored only in .env as GEMINI_API_KEY; previous one kept as
+  GEMINI_API_KEY_3). Probe OK (first probe timed out at 20 s - provider slow, not quota). Started
+  bash experiments/t5/gate_v2.sh opt6 t5s (log results/t5/gate_v2_opt6.log).
+- User asked what the REAL T3 problem is and how to fix it (discussion, see next entries).
+
+- 🔍 T3 real-problem analysis (24 Dec, user asked). From OUR OWN traces (no reference): the agent read only 12%
+  (R01: 27.8K of 224.9K chars in 6 judgments) and 8% (R02: 25.8K of 326.6K, 7 judgments) of the judgments it opened,
+  at places chosen by library-wide chunk hits or model-made role labels; the only in-case search was exact substring
+  (read_judgment find=). Plus: synthesis compresses to 4-6 quotes; R03 facts live in client documents but it cited
+  cases; our scorer gives no credit to alternative relevant passages (README allows it after source checking).
+- 🛠 User approved: build "find inside this case". `find_in_judgment(document_id, query, k<=5)` tool (counts as a tool
+  call, available to every T3 strategy): ranks every 3-sentence passage of ONE judgment by RRF of BM25 (IDF from that
+  judgment) + meaning = cosine of the query with the library's PRECOMPUTED plain chunk vectors overlapping the passage
+  (first version re-encoded passages with bge-m3 on CPU: 131 s per judgment -> replaced; now ~1 s).
+  Sanity (Kalathia lead, "coercion" query): top hits = the coercion finding and "the following principles emerge".
+  New strategy `case_scan` (post-fix 3): pool as authority_trace (fusion over issue queries, follow up to 3 of the
+  lead's cited authorities), keep 5 cases (+anchors), per case find_in_judgment with the issue that brought it in,
+  read the best 2 places (-300/+500 chars); per-issue verified extraction + synthesis; + rule: cite client documents
+  for questions about the matter's own facts. Tests 5/5 in test_issue_retrieve. Plan: ONE run each R01 R02 R03 (t3e).
+
+- ⚖️ t3e case_scan (post-fix 3, one run each, VAIDH_LLM_TIMEOUT=60 vs 20 s earlier - retries only, 0 failed calls):
+  R01 evidence 0/6 issues 0/3 (2 verified court cits) - WORSE than 1/6; R02 **2/6, 2/3** (first R02 coverage ever;
+  0 false rejections, was 1); held-out R03 2/4, 2/3 (best was 3/4 issue_retrieve). 0 false acceptances everywhere.
+  Post-hoc aggregate count (evaluator side): needed passage inside a read window R01 2/6 (same as before), R02 2/4
+  (was 1/4) while reading LESS (R02 5% of opened text vs 8-9%) -> in-case search aims better per character read; for
+  R01 the 2 read passages were then NOT quoted by the synthesis (writing step is the remaining loss there).
+  DECISION: no further T3 iteration (each change is now judged on questions we have seen many times). Report: the
+  find-inside-a-case tool is a real improvement in targeting; overall coverage is still low and unstable across
+  questions (+2 R02, -1 R01) - single runs, small model, so differences of 1-2 passages are within noise.
+
+- ❌→✅ opt6 (gate v2, 4th key) ABORTED by my own over-strict QuotaHit guard: candidate c1 had per-minute 429s on
+  C01/C07/C09 (my T3 runs were sharing the key) that were ALL waited out and retried - every case completed (outcomes
+  success/abstained). opt5's cases had ended "failed" with 0-5 calls. Fix: a case is quota-invalid only when it had
+  rejections AND ended failed/without an answer (test updated with both shapes). Under that rule opt6 c1 is clean:
+  dev 70 vs 71, 2 regressions (C01 required_documents, evidence_ids), gained C06 rejected_evidence_ids -> the SAME
+  gate rejects it at stage 1. Written as results/t5/optimizer/opt6/log.json ("decided after abort, same rule") so the
+  proposer sees it as already rejected. v0 (dev 71, val 77) quota-clean -> reused via new --reuse-v0.
+  Lesson: don't share one key between two experiment streams (per-minute limit).
+- Started opt7: bash experiments/t5/gate_v2.sh opt7 t5s results/t5/optimizer/opt6 (nothing else on the key).
+
 ## 7. Open questions / to-do for user
 
 - (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.

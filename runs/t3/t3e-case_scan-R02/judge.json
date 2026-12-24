@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation cites Boghara (sc-ab2a746e4d3deaf9) stating that even if a claimant agreed due to financial compulsions, the decision was a free choice and the settlement is binding."
+  },
+  "C2": {
+   "decision": "rejected",
+   "where": "The investigation explicitly rejects the notion that financial difficulty invalidates settlements, noting that Boghara supports the view that settlements remain valid if the decision was a free choice."
+  },
+  "C3": {
+   "decision": "accepted",
+   "where": "The investigation cites Reshmi (sc-d49d61fc4803b680) stating that a case of coercion must be made out and proved before the Arbitrator."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1227,
+  "output_tokens": 211,
+  "tokens_estimated": false,
+  "llm_seconds": 1.9967796000128146
+ },
+ "_prompt_sha": "47c0d9f197"
+}

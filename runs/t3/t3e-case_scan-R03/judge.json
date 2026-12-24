@@ -1,0 +1,31 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states in matter-a-response:v2 that the correction 'does not independently establish that payment occurred.'"
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation notes that the location of the certificate is unknown and Meera asked to leave the matter open, but does not record a commitment by her to obtain bank material by 10 April."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation states that the dispatch of a demand letter is currently unauthorized."
+  }
+ },
+ "published": {
+  "0": "not_supported",
+  "1": "not_supported"
+ },
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1337,
+  "output_tokens": 193,
+  "tokens_estimated": false,
+  "llm_seconds": 2.532836500002304
+ },
+ "_prompt_sha": "47c0d9f197"
+}

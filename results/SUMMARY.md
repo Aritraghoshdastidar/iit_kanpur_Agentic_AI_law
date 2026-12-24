@@ -76,12 +76,12 @@ from the reference file and further tuning against them would leak evaluation da
 - t3d `authority_extract`: t3c plus one extraction call per issue; the quotes are checked in code before the
   final synthesis (invented quotes were dropped: the check works).
 
-| question | issue_retrieve (t3b) | authority_trace (t3c) | authority_extract (t3d) |
-|---|---|---|---|
-| R01 evidence / issues | 1/6, 1/3 | 1/6, 1/3 | 1/6, 1/3 |
-| R02 evidence / issues | 0/6, 0/3 | 0/6, 0/3 | 0/6, 0/3 |
-| R03 (held out) evidence / issues | **3/4, 3/3** | 2/4, 2/3 | 0/4, 0/3 |
-| false acceptances | 0 | 0 | 0 |
+| question | issue_retrieve (t3b) | authority_trace (t3c) | authority_extract (t3d) | case_scan (t3e) |
+|---|---|---|---|---|
+| R01 evidence / issues | **1/6, 1/3** | **1/6, 1/3** | **1/6, 1/3** | 0/6, 0/3 |
+| R02 evidence / issues | 0/6, 0/3 | 0/6, 0/3 | 0/6, 0/3 | **2/6, 2/3** |
+| R03 (held out) evidence / issues | **3/4, 3/3** | 2/4, 2/3 | 0/4, 0/3 | 2/4, 2/3 |
+| false acceptances | 0 | 0 | 0 | 0 |
 
 Neither attempt helped. A post-hoc, evaluator-side count (aggregates only, made after deciding to stop) shows why.
 The agent opens the right judgments: it opened the judgment behind 6 of the 6 needed R01 passages, and 4 of the
@@ -89,6 +89,24 @@ The agent opens the right judgments: it opened the judgment behind 6 of the 6 ne
 It **finds the right case but reads the wrong part of it**. It reads about 3K characters of judgments that are
 20–60K long, and the window is chosen by chunk hits or role labels. R03's four needed passages are all in client
 documents, which are always read, but the synthesis did not quote them.
+
+**t3e: a tool to search inside one case** (user-approved, post-fix 3). Our own traces showed the agent read only
+8–12% of the judgments it opened. `find_in_judgment(document_id, query)` works like Ctrl-F by meaning: it ranks every
+3-sentence passage of one judgment by word match (BM25) fused with meaning. Meaning comes from the library's
+precomputed chunk vectors; a first version re-encoded passages and took 131 s per judgment. Each use counts as one
+tool call. `case_scan` reads 5 cases deeper (2 targeted places each) instead of 7 shallowly, keeps the per-issue
+checked quote step, and cites client documents for questions about the matter's own facts.
+
+Results:
+- **R02 got its first coverage**: 2/6 passages and 2/3 issues, with 0 false rejections (was 1).
+- R01 dropped to 0/6.
+- R03 scored 2/4.
+
+The post-hoc count shows better aiming for R02: the needed passage was inside a read window 2/4 times (was 1/4),
+while the agent read *less* text (5% vs 8–9%). R01 is unchanged at 2/6, and the synthesis then quoted neither
+passage, so the remaining loss there is the writing step. These are single runs with a small model, so ±1–2
+passages is within noise. The tool is a real targeting improvement, but overall coverage is still low. T3 work
+stops here.
 
 ## Task 4 — proactive workflow
 

@@ -217,7 +217,8 @@ def t3_rows() -> list[dict]:
                         tool_calls=u.get("tool_calls"), elapsed_seconds=u.get("elapsed_seconds"),
                         raw_trace_path=_rel(r["run"]),
                         note={"t3c": "post-fix 1 (designed after t3b scores; 1 run each)",
-                              "t3d": "post-fix 2 (designed after t3c; 1 run each; T3 design stopped after this)"}
+                              "t3d": "post-fix 2 (designed after t3c; 1 run each)",
+                              "t3e": "post-fix 3 find_in_judgment (user-approved; 1 run each; timeout 60 s)"}
                         .get(exp, ""))
             for k, num, den in (("issue_coverage", "addressed", "required"), ("evidence_coverage", "covered", "required"),
                                 ("citation_edges", "resolved", "total")):

@@ -1,0 +1,58 @@
+{
+ "tag": "opt6",
+ "gate": "v2",
+ "note": "run aborted by the first, over-strict quota guard (any recovered 429 = invalid) at candidate c1. Under the corrected guard c1 is quota-clean, so the SAME gate-v2 rule was applied afterwards from the saved files: stage 1 (dev) fails -> rejected_rollback. No validation/confirmation stage was reached.",
+ "dev_cases": [
+  "C01",
+  "C06",
+  "C07",
+  "C09",
+  "C11",
+  "C12"
+ ],
+ "versions": [
+  {
+   "version": "v0",
+   "prompt": "single_agent.static.v1",
+   "passing_checks": 71
+  }
+ ],
+ "decisions": [
+  {
+   "round": 1,
+   "candidate": "single_agent.auto.opt6.c1",
+   "additions": [
+    "Before submitting, verify that every extracted fact is directly linked to a specific document ID; if a fact is derived from multiple sources, cite all relevant IDs.",
+    "When evaluating a status or deadline, explicitly identify and list the document IDs that contradict or supersede your findings as 'rejected_evidence_ids' in the final submission.",
+    "If a goal requires checking for a specific event or date, perform a search of the document repository before concluding that the information is unavailable or requires abstention."
+   ],
+   "comparison": {
+    "passing_before": 71,
+    "passing_after": 70,
+    "regressions": [
+     "C01:facts.required_documents",
+     "C01:evidence_ids"
+    ],
+    "regression_count": 2,
+    "regression_rate": 0.028,
+    "gained": [
+     "C06:rejected_evidence_ids"
+    ]
+   },
+   "case_pass": {
+    "C01": false,
+    "C06": true,
+    "C07": false,
+    "C09": false,
+    "C11": false,
+    "C12": true
+   },
+   "decision": "rejected_rollback",
+   "restored": "single_agent.static.v1",
+   "decided": "after abort, same rule"
+  }
+ ],
+ "selected": null,
+ "role": "single_agent",
+ "agent": "baseline.py"
+}

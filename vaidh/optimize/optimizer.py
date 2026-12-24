@@ -135,8 +135,15 @@ class QuotaHit(RuntimeError):
 
 
 def quota_hit(records: list[dict]) -> list[str]:
-    return [r["case_id"] for r in records
-            if ((r.get("result") or {}).get("usage") or {}).get("rate_limit_rejections")]
+    """Cases where provider rate limiting STOPPED the run (rejections and no completed answer). A 429 that was
+    waited out and retried successfully only slowed the case down and does not invalidate it (fixed 24 Dec after
+    opt6 aborted on per-minute 429s that had all been recovered)."""
+    out = []
+    for r in records:
+        res = r.get("result") or {}
+        if ((res.get("usage") or {}).get("rate_limit_rejections") or 0) and res.get("outcome") in (None, "failed"):
+            out.append(r["case_id"])
+    return out
 
 
 def _checked(records: list[dict], what: str) -> list[dict]:
@@ -165,6 +172,8 @@ def main() -> None:
     ap.add_argument("--gate", choices=["v1", "v2"], default="v1",
                     help="v1: dev gain, no dev regression (1 trial). v2: + no loss on held-out validation cases, "
                          "+ the dev gain must hold in a second independent dev run, + cost guard")
+    ap.add_argument("--reuse-v0", help="gate v2: reuse v0-static.json and v0-static.val.json from this folder "
+                                       "(same code and prompt; both must be quota-clean)")
     ap.add_argument("--select-as", default="auto.v1", help="name the selected version <role>.<select-as>")
     a = ap.parse_args()
     R, AG = a.role, a.agent
@@ -177,7 +186,11 @@ def main() -> None:
            "started": time.strftime("%Y-%m-%d %H:%M:%S"), "versions": [], "decisions": []}
 
     # --- version 0: static
-    if a.baseline:
+    if a.reuse_v0:
+        recs = _checked(json.loads((config.ROOT / a.reuse_v0 / "v0-static.json").read_text(encoding="utf-8")),
+                        "reused v0")
+        src = f"reused {a.reuse_v0}/v0-static.json"
+    elif a.baseline:
         recs = [r for r in json.loads((config.ROOT / a.baseline).read_text(encoding="utf-8")) if r["case_id"] in DEV]
         src = f"reused {a.baseline}"
     else:
@@ -192,7 +205,13 @@ def main() -> None:
         log["acceptance_rule"] += (" AND validation passing_after >= passing_before (failures never shown) AND the "
                                    "dev gain holds in a second dev run (no regression, still more passing) AND "
                                    f"model calls <= {COST_GROWTH} x incumbent")
-        cur["val"] = _checked(run_checker(None, VAL, out / "v0-static.val.json", agent=AG, role=R), "v0 validation")
+        if a.reuse_v0:
+            cur["val"] = _checked(json.loads((config.ROOT / a.reuse_v0 / "v0-static.val.json").read_text(
+                encoding="utf-8")), "reused v0 validation")
+            log["validation_source"] = f"reused {a.reuse_v0}/v0-static.val.json"
+        else:
+            cur["val"] = _checked(run_checker(None, VAL, out / "v0-static.val.json", agent=AG, role=R),
+                                  "v0 validation")
         cur_val = t5.passing(cur["val"], uni)
     log["versions"].append({"version": "v0", "prompt": cur["name"], "source": src, "case_pass": t5.case_pass(recs),
                             "passing_checks": sum(sum(c.values()) for c in cur_pass.values()), "usage": _usage(recs)})

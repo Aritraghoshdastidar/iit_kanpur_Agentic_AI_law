@@ -1,0 +1,28 @@
+{
+ "mapping": {
+  "C1": {
+   "decision": "accepted",
+   "where": "The investigation cites R.L. Kalathia & Co (via document sc-efbf193a24e75f12) to support the finding that a party is not barred from claiming further amounts simply because they issued a 'no-dues certificate'."
+  },
+  "C2": {
+   "decision": "not_addressed",
+   "where": "The investigation mentions Aster's dispute but does not confirm or quantify an entitlement to INR 400,000."
+  },
+  "C3": {
+   "decision": "rejected",
+   "where": "The investigation explicitly states that the Gamdoor Singh case does not support the proposition that a no-dues certificate bars payment claims."
+  }
+ },
+ "published": {},
+ "_usage": {
+  "model_calls": 1,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 1218,
+  "output_tokens": 202,
+  "tokens_estimated": false,
+  "llm_seconds": 5.866055299993604
+ },
+ "_prompt_sha": "47c0d9f197"
+}

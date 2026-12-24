@@ -12,6 +12,7 @@ issue_retrieve       (added after t3a showed low evidence coverage everywhere; g
 authority_trace      (post-fix, 24 Dec) RRF candidate pool over all issue queries + following the saved lead's cited
                      authorities + reading each judgment at its reasoning sentences; see AuthorityTrace
 authority_extract    (post-fix 2) authority_trace + one extraction call per issue, quotes checked in code first
+case_scan            (post-fix 3) fewer cases read deeper: find_in_judgment (search inside one judgment) + 2 reads/case
 adversarial          (proposed) iterative + checked repair (snap/drop bad quotes, keep the best candidate) +
                      an independent challenger that can reopen the investigation on new verified evidence
 """
@@ -354,11 +355,96 @@ class AuthorityExtract(AuthorityTrace):
                                 issues=[i["issue"] for i in issues], limit=90000)
 
 
+CLIENT_RULE = ("When the question asks what the matter's records show, what changed or what is disputed, cite the "
+               "client documents themselves (source client, document_id and version as listed) for those findings, "
+               "and keep what a party asserts separate from what a document establishes. ")
+
+
+class CaseScan(AuthorityExtract):
+    """Post-fix 3 (24 Dec). Our own traces showed the agent read only 8-12% of the judgments it opened, at places
+    chosen by library-wide chunk hits or role labels. Here, fewer cases are read deeper: pool as authority_trace
+    (fusion over issue queries + the lead's cited authorities), keep the top `cases`, and for each one call
+    find_in_judgment (search inside that judgment) with the issue that brought it in, then read its best 2 places.
+    Per-issue verified extraction + synthesis as authority_extract, plus a rule to cite client documents for
+    questions about the matter's own facts."""
+
+    name = "case_scan"
+
+    def __init__(self, llm: LLMClient, cases: int = 5, reads_per_case: int = 2):
+        super().__init__(llm, top_docs=cases, follow=3)
+        self.cases, self.reads_per_case = cases, reads_per_case
+
+    def _gather(self, ws) -> tuple[dict, list[dict]]:
+        tr, q = ws.tracer, ws.q
+        tr.emit("plan", "orchestrator", config={"name": self.name, "cases": self.cases,
+                                                "reads_per_case": self.reads_per_case})
+        try:
+            resp = self.llm.chat([{"role": "system", "content": DECOMPOSE},
+                                  {"role": "user", "content": ws.request()}], purpose="decompose", max_tokens=800)
+            issues = (planned.parse_json(resp.content) or {}).get("issues") or []
+        except BudgetExceeded:
+            issues = []
+        issues = [i for i in issues if isinstance(i, dict) and i.get("issue")][:3] or \
+            [{"issue": q["question"], "queries": [q["question"]]}]
+        tr.emit("plan", "issues", issues=issues)
+        gathered = {"client": ws.recon(), "judgments": {}}
+        op = q.get("offered_passage")
+        anchors = list(q.get("seed_document_ids") or []) + ([op["document_id"]] if op else [])
+        score, why = {}, {}
+        for iss in issues:
+            query = (iss.get("queries") or [iss["issue"]])[0]
+            for prof in ("metadata", "bm25"):
+                hits = ws.call_tool("search_library", {"query": query, "profile": prof, "k": 5}).get("results", [])
+                for rank, h in enumerate(hits):
+                    d = h["document_id"]
+                    score[d] = score.get(d, 0) + 1 / (60 + rank)
+                    why.setdefault(d, iss["issue"])
+        followed = []
+        for did in anchors[:1]:
+            cites = ws.call_tool("library_unit", {"unit": "citations", "document_id": did}).get("data") or []
+            for c in cites:
+                if len(followed) >= self.follow or not c.get("case_name"):
+                    continue
+                cand = (ws.call_tool("find_case", {"name": c["case_name"]}).get("candidates") or [{}])[0]
+                if cand.get("document_id") and cand.get("score", 0) >= 1.2 and cand["document_id"] not in anchors:
+                    followed.append({"from": did, "case_name": c["case_name"], "document_id": cand["document_id"]})
+        tr.emit("plan", "authorities_followed", items=followed)
+        ranked = sorted(score, key=lambda d: -score[d])
+        pool = list(dict.fromkeys(anchors + [f["document_id"] for f in followed] + ranked))[: max(self.cases,
+                                                                                                len(anchors) + 2)]
+        tr.emit("plan", "candidate_pool", pool=pool, fused={d: round(score.get(d, 0), 4) for d in pool})
+        for did in pool:
+            if not self._room(ws, 3):
+                break
+            query = why.get(did) or q["question"]
+            found = ws.call_tool("find_in_judgment", {"document_id": did, "query": query, "k": 3})
+            entry = gathered["judgments"].setdefault(did, {"title": ws.court.judgments[did]["title"],
+                                                           "searched_for": query, "windows": []})
+            spans = [(p["start"] - 300, p["end"] + 500) for p in (found.get("places") or [])[: self.reads_per_case]]
+            if op and did == op["document_id"]:
+                spans.insert(0, (op["start"] - 900, op["end"] + 900))
+            done: list[tuple[int, int]] = []
+            for a, b in spans:
+                a = max(0, a)
+                if any(a < y and b > x for x, y in done) or not self._room(ws, 1):
+                    continue
+                done.append((a, b))
+                r = ws.call_tool("read_judgment", {"document_id": did, "start": a, "end": b})
+                entry["windows"].append({"start": r.get("start"), "end": r.get("end"), "text": r.get("text")})
+        gathered["authorities_followed"] = followed
+        return gathered, issues
+
+    def _synthesise(self, ws, gathered, extra: str, issues: list[str], limit: int = 34000) -> dict:
+        return super()._synthesise(ws, gathered, CLIENT_RULE + extra, issues, limit)
+
+
 def make(strategy: str, llm: LLMClient):
     if strategy == "authority_trace":
         return AuthorityTrace(llm)
     if strategy == "authority_extract":
         return AuthorityExtract(llm)
+    if strategy == "case_scan":
+        return CaseScan(llm)
     if strategy == "issue_retrieve":
         return IssueRetrieve(llm)
     if strategy == "single_verify":
@@ -373,4 +459,4 @@ def make(strategy: str, llm: LLMClient):
 
 
 STRATEGIES = ["single_verify", "retrieve_read_plain", "retrieve_read_metadata", "iterative", "adversarial",
-              "issue_retrieve", "authority_trace", "authority_extract"]
+              "issue_retrieve", "authority_trace", "authority_extract", "case_scan"]

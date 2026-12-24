@@ -25,6 +25,11 @@ FIND_CASE = _fn("find_case", "Resolve a case name or party names (for example fr
                 "judgments in the library. Returns up to 5 candidates with ids, titles and dates.",
                 {"name": S}, ["name"])
 
+FIND_IN = _fn("find_in_judgment", "Search INSIDE one judgment (like Ctrl-F by meaning): ranks every passage of "
+              "three consecutive sentences by word match and meaning against your query and returns the best "
+              "places with start/end offsets and a short preview. Then read them with read_judgment(start, end).",
+              {"document_id": S, "query": S, "k": {"type": "integer"}}, ["document_id", "query"])
+
 CITED = {"type": "array", "items": CITATION}
 SAVE_INVESTIGATION = _fn(
     "save_investigation",
@@ -78,7 +83,7 @@ class InvestigationState(StoryState):
 
 
 class InvestigationWorkspace(StoryWorkspace):
-    read_only_tools = READ_ONLY | {"find_case"}
+    read_only_tools = READ_ONLY | {"find_case", "find_in_judgment"}
 
     def __init__(self, state: InvestigationState, question: dict, unavailable_tools: set[str] | None = None,
                  unavailable_units: set[str] | None = None):
@@ -111,10 +116,21 @@ class InvestigationWorkspace(StoryWorkspace):
 
     # ------------------------------------------------------------------ tools
     def tools(self) -> list[dict]:
-        return [t for n, t in {**TOOLS, "find_case": FIND_CASE}.items()
+        return [t for n, t in {**TOOLS, "find_case": FIND_CASE, "find_in_judgment": FIND_IN}.items()
                 if n not in self.unavailable_tools and n not in ("list_work",)]
 
     def call_tool(self, name: str, args: dict) -> dict:
+        if name == "find_in_judgment" and name not in self.unavailable_tools:
+            with self.st.lock:
+                self.tool_calls += 1
+            try:
+                out, status = find_in_judgment(self.court, self.rag, **(args or {})), "ok"
+            except (KeyError, TypeError, ValueError) as e:
+                out, status = {"error": str(e)}, "error"
+            self.tracer.emit("tool", name, status=status, input=args,
+                             output={"places": [{k: p[k] for k in ("start", "end", "score")}
+                                                for p in out.get("places", [])]})
+            return out
         if name == "find_case":
             with self.st.lock:
                 self.tool_calls += 1
@@ -221,3 +237,67 @@ class InvestigationWorkspace(StoryWorkspace):
                          request=self.q["question_id"], unverified_citations=problems)
         self.st.save()
         return {"saved": art["artifact_id"], "problems": problems}
+
+
+def _passages(court, document_id: str, width: int = 3) -> list[dict]:
+    sents = court.sentences.get(document_id)
+    if not sents:
+        raise KeyError(f"no sentence map for {document_id}")
+    text = court.text(document_id)
+    out = []
+    for i in range(0, len(sents), 1):
+        grp = sents[i:i + width]
+        a, b = grp[0]["start"], grp[-1]["end"]
+        out.append({"start": a, "end": b, "text": text[a:b]})
+    return out
+
+
+def find_in_judgment(court, rag, document_id: str, query: str, k: int = 3) -> dict:
+    """Rank the judgment's 3-sentence passages against the query: reciprocal-rank fusion of
+    (a) BM25 over this judgment's own passages (IDF from the judgment) and (b) meaning: the cosine of the query with
+    the library's PRECOMPUTED chunk vectors (plain profile) of this judgment, each passage taking the best chunk that
+    overlaps it. Only the query is encoded. Deterministic."""
+    import math
+    from collections import Counter
+
+    import numpy as np
+
+    from ..library.rag import tokenize
+    if document_id not in court.judgments:
+        raise KeyError(f"{document_id} is not in the library")
+    k = max(1, min(int(k or 3), 5))
+    ps = _passages(court, document_id)
+    toks = [Counter(tokenize(p["text"])) for p in ps]
+    q = tokenize(query)
+    n = len(ps)
+    avg = (sum(sum(t.values()) for t in toks) / n) or 1
+    df = Counter(w for t in toks for w in set(t))
+    bm = []
+    for t in toks:
+        ln = sum(t.values())
+        bm.append(sum(math.log(1 + (n - df[w] + 0.5) / (df[w] + 0.5)) * t[w] * 2.5 /
+                      (t[w] + 1.5 * (0.25 + 0.75 * ln / avg)) for w in q if t[w]))
+    idx = rag.indexes["plain"]
+    rows = [i for i, c in enumerate(idx.chunks) if c["document_id"] == document_id]
+    cos = [0.0] * n
+    if rows:
+        qv = rag.encoder.encode(query)
+        qv = qv / np.linalg.norm(qv)
+        sims = (idx.vectors[rows] @ qv).tolist()
+        spans = [(int(idx.chunks[i]["source_start"]), int(idx.chunks[i]["source_end"])) for i in rows]
+        for j, p in enumerate(ps):
+            cos[j] = max((sv for (a, b), sv in zip(spans, sims) if a < p["end"] and b > p["start"]), default=0.0)
+    rb = {i: r for r, i in enumerate(sorted(range(n), key=lambda i: -bm[i]))}
+    rc = {i: r for r, i in enumerate(sorted(range(n), key=lambda i: -cos[i]))}
+    fused = sorted(range(n), key=lambda i: -(1 / (60 + rb[i]) + 1 / (60 + rc[i])))
+    places = []
+    for i in fused:
+        p = ps[i]
+        if any(p["start"] < x["end"] and p["end"] > x["start"] for x in places):
+            continue
+        places.append({"start": p["start"], "end": p["end"], "score": round(1 / (60 + rb[i]) + 1 / (60 + rc[i]), 4),
+                       "preview": p["text"][:240]})
+        if len(places) >= k:
+            break
+    return {"document_id": document_id, "title": court.judgments[document_id]["title"], "query": query,
+            "chars_total": len(court.text(document_id)), "places": places}

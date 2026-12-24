@@ -70,3 +70,37 @@ def test_authority_extract_keeps_only_verified_quotes(tmp_path):
     recs = [json.loads(l) for l in (tmp_path / "trace.jsonl").open(encoding="utf-8")]
     ev = next(r for r in recs if r["name"] == "issue_evidence")
     assert ev["kept"] == 1 and ev["dropped"] == 1
+
+
+def test_find_in_judgment_ranks_passages_inside_one_judgment():
+    from vaidh.library.court import CourtLibrary
+    from vaidh.research.workspace import find_in_judgment
+    c = CourtLibrary()
+    from vaidh.story.workspace import library
+    r = find_in_judgment(c, library()[1], "sc-efbf193a24e75f12", "no claim certificate given under coercion and duress", k=3)
+    text = c.text("sc-efbf193a24e75f12")
+    assert 1 <= len(r["places"]) <= 3
+    assert all(0 <= p["start"] < p["end"] <= len(text) for p in r["places"])
+    assert "coercion" in " ".join(text[p["start"]:p["end"]].lower() for p in r["places"])
+    starts = sorted((p["start"], p["end"]) for p in r["places"])
+    assert all(a[1] <= b[0] for a, b in zip(starts, starts[1:]))          # no overlapping places
+
+
+def test_case_scan_searches_inside_each_case_within_budget(tmp_path):
+    from vaidh.research.strategies import CaseScan
+    q = load_questions()["R01"]
+    ws = InvestigationWorkspace(InvestigationState(tmp_path, q), q)
+    dec = {"issues": [{"issue": "effect of a no-dues certificate", "queries": ["no dues certificate bar claim"]},
+                      {"issue": "coercion or economic duress", "queries": ["economic duress full and final"]}]}
+    payload = {"conclusion": "c", "issues": ["a"], "findings": [], "competing_interpretations": [],
+               "claim_assessments": [], "missing_evidence": [], "outstanding_enquiries": [], "stop_reason": "s"}
+    save = {"tool_calls": [{"name": "save_investigation", "arguments": payload}]}
+    llm = LLMClient(provider="scripted", script=[json.dumps(dec), '{"passages": []}', '{"passages": []}', save, save])
+    llm.max_calls = 20
+    CaseScan(llm).run(ws)
+    recs = [json.loads(l) for l in (tmp_path / "trace.jsonl").open(encoding="utf-8")]
+    finds = [r for r in recs if r["name"] == "find_in_judgment"]
+    assert len(finds) >= 4 and all(r["status"] == "ok" for r in finds)
+    assert ws.tool_calls <= ws.max_tool_calls
+    op = q["offered_passage"]
+    assert any(r["name"] == "read_judgment" and r["input"].get("start") == max(0, op["start"] - 900) for r in recs)
