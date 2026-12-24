@@ -37,7 +37,7 @@ and the swap is recorded in the trace. Prompts are versioned files in `prompts/`
 ## Application
 
 ```sh
-streamlit run app.py
+python -m streamlit run app.py
 ```
 
 The UI has five pages:

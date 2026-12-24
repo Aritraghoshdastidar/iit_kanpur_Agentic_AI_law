@@ -1,6 +1,6 @@
 """VAIDH legal matter assistant - Streamlit UI over the SAME core as the CLI runners and benchmark adapter.
 
-    streamlit run app.py
+    python -m streamlit run app.py      (use the Python that has requirements.txt installed)
 
 Pages
   Assistant          send a request as a trusted actor (permissions enforced in the tools, not the UI)
@@ -27,6 +27,13 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 os.environ.setdefault("PYTHONUTF8", "1")
 os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+
+_missing = [m for m in ("openai",) if __import__("importlib.util").util.find_spec(m) is None]
+if _missing:
+    st.error(f"This Python ({sys.executable}) is missing {', '.join(_missing)}. Every model call would fail. "
+             "Start the app with the Python that has the project requirements installed: "
+             "`python -m streamlit run app.py` (or `pip install -r requirements.txt` for this Python).")
+    st.stop()
 
 from vaidh import config  # noqa: E402
 from vaidh.llm import LLMClient  # noqa: E402

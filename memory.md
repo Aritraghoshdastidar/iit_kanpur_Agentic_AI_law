@@ -885,3 +885,12 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 
 - (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.
 - User personally records demo video and writes handwritten report (I prepare outlines + evidence).
+
+## 8. Streamlit C01 "failure" (24 Dec, evening)
+
+- ❌ User saw C01 proposed FAIL in Streamlit (outcome failed, facts empty, 4 failed model calls, 0 tokens).
+  Root cause: NOT the agent. `streamlit` on PATH is the Python 3.8 install (no `openai` package); the UI runs the
+  adapter with sys.executable, so every LLM call raised "No module named 'openai'".
+- ✅ Fix: run with `python -m streamlit run app.py` (Python 3.13 has streamlit 1.69 + requirements); README and app
+  docstring updated; app.py now stops at start with a clear error if `openai` is missing in its Python.
+- ✅ Verified the same check.py path under Python 3.13: C01 proposed PASS, hearing 2027-01-17, 6 calls.
