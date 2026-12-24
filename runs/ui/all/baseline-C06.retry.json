@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "C06",
+    "trial": 1,
+    "passed": false,
+    "error": "Command '['C:/Python313/python.exe', 'C:/PESU/IIT/VAIDH_Agentic_AI_Assignment/baseline.py', 'C:\\\\Users\\\\aritr\\\\AppData\\\\Local\\\\Temp\\\\tmp3xpthyin\\\\input.json']' timed out after 180 seconds",
+    "wall_seconds": 246.931
+  }
+]

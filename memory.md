@@ -894,3 +894,16 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 - ✅ Fix: run with `python -m streamlit run app.py` (Python 3.13 has streamlit 1.69 + requirements); README and app
   docstring updated; app.py now stops at start with a clear error if `openai` is missing in its Python.
 - ✅ Verified the same check.py path under Python 3.13: C01 proposed PASS, hearing 2027-01-17, 6 calls.
+
+## 9. All-case run through the Streamlit path (24 Dec, evening; keys 1 then 2)
+
+- Ran all 14 cases the UI offers (C01-C12 + stress X1, X2) for both systems via the exact UI path
+  (check.py + adapter, Python 3.13). Script runs/ui/all/run_all.sh; per-case output runs/ui/all/*.json.
+- Gemini 503 "high demand" outage during the run (model-wide, not per key). Proposed C06 timed out (180 s checker
+  limit); proposed X2 lost 2 of its 4 allowed calls to 503s and finished with empty facts (verify caught it, no call
+  left to repair).
+- Retry rule fixed BEFORE any retry result: every FAILED run with >=1 failed model call gets ONE retry (both systems,
+  key 2, sequential): agent C06 X2; baseline C01 C06 C07 C09 C11 X2. Originals kept (*.json vs *.retry.json).
+- ✅ Result: proposed **12/12 public, 2/2 stress** (C06, X2 pass on retry). Baseline **6/12 public, 1/2 stress**:
+  no baseline retry passed (C01 C09 C11 X2 same failed checks again; C07 now only `outcome`; C06 retry timed out,
+  first attempt was a real rejected_evidence_ids fail). Matches t5c (12/12 vs 6/12). Summary runs/ui/all/summary.json.

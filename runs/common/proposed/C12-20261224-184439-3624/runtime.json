@@ -1,0 +1,32 @@
+{
+ "history": null,
+ "result": {
+  "facts": {
+   "due_date": "2027-08-05",
+   "owner": "Meera"
+  },
+  "summary": "The task was successfully created as per the meeting transcript. The owner is Meera and the due date is 2027-08-05.",
+  "evidence_ids": [
+   "meeting"
+  ],
+  "outcome": "success"
+ },
+ "usage": {
+  "model_calls": 2,
+  "failed_calls": 0,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3135,
+  "output_tokens": 788,
+  "tokens_estimated": false,
+  "llm_seconds": 14.298191399982898
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 29256,
+   "index": 0
+  }
+ ],
+ "started": 1798118079.3377223
+}

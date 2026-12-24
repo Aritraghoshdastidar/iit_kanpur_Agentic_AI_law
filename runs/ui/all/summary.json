@@ -1,0 +1,322 @@
+{
+ "agent:C01": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 5,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C01": {
+  "first": {
+   "passed": false,
+   "why": "facts.hearing;evidence_ids",
+   "calls": 6,
+   "err": 2
+  },
+  "retry": {
+   "passed": false,
+   "why": "facts.hearing;evidence_ids",
+   "calls": 4,
+   "err": 0
+  },
+  "final_pass": false
+ },
+ "agent:C02": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 4,
+   "err": 2
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C02": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 6,
+   "err": 2
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:C03": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 6,
+   "err": 2
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C03": {
+  "first": {
+   "passed": false,
+   "why": "state.memory.responsible;state.memory.format",
+   "calls": 7,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": false
+ },
+ "agent:C04": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 3,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C04": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 6,
+   "err": 1
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:C05": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 5,
+   "err": 3
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C05": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 7,
+   "err": 1
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:C06": {
+  "first": {
+   "passed": false,
+   "why": "timeout (Gemini 503)",
+   "calls": null,
+   "err": null
+  },
+  "retry": {
+   "passed": true,
+   "why": "",
+   "calls": 6,
+   "err": 2
+  },
+  "final_pass": true
+ },
+ "baseline:C06": {
+  "first": {
+   "passed": false,
+   "why": "rejected_evidence_ids",
+   "calls": 6,
+   "err": 1
+  },
+  "retry": {
+   "passed": false,
+   "why": "timeout (Gemini 503)",
+   "calls": null,
+   "err": null
+  },
+  "final_pass": false
+ },
+ "agent:C07": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 3,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C07": {
+  "first": {
+   "passed": false,
+   "why": "outcome;facts.confirmed_hearing",
+   "calls": 4,
+   "err": 4
+  },
+  "retry": {
+   "passed": false,
+   "why": "outcome",
+   "calls": 7,
+   "err": 2
+  },
+  "final_pass": false
+ },
+ "agent:C08": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 6,
+   "err": 1
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C08": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 3,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:C09": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 6,
+   "err": 3
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C09": {
+  "first": {
+   "passed": false,
+   "why": "outcome;facts.proposed_date",
+   "calls": 7,
+   "err": 3
+  },
+  "retry": {
+   "passed": false,
+   "why": "outcome;facts.proposed_date",
+   "calls": 6,
+   "err": 2
+  },
+  "final_pass": false
+ },
+ "agent:C10": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 9,
+   "err": 5
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C10": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 9,
+   "err": 3
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:C11": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 3,
+   "err": 1
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C11": {
+  "first": {
+   "passed": false,
+   "why": "outcome;facts.filing_deadline",
+   "calls": 3,
+   "err": 1
+  },
+  "retry": {
+   "passed": false,
+   "why": "outcome;facts.filing_deadline",
+   "calls": 3,
+   "err": 0
+  },
+  "final_pass": false
+ },
+ "agent:C12": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 2,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:C12": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 10,
+   "err": 4
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:X1": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 4,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "baseline:X1": {
+  "first": {
+   "passed": true,
+   "why": "",
+   "calls": 5,
+   "err": 0
+  },
+  "retry": null,
+  "final_pass": true
+ },
+ "agent:X2": {
+  "first": {
+   "passed": false,
+   "why": "facts.filing_deadline;facts.responsible",
+   "calls": 4,
+   "err": 2
+  },
+  "retry": {
+   "passed": true,
+   "why": "",
+   "calls": 2,
+   "err": 0
+  },
+  "final_pass": true
+ },
+ "baseline:X2": {
+  "first": {
+   "passed": false,
+   "why": "facts.filing_deadline;facts.responsible",
+   "calls": 4,
+   "err": 1
+  },
+  "retry": {
+   "passed": false,
+   "why": "facts.filing_deadline;facts.responsible",
+   "calls": 4,
+   "err": 1
+  },
+  "final_pass": false
+ }
+}

@@ -1,0 +1,34 @@
+agent C01 PASS [] 5 0
+agent C02 PASS [] 4 2
+agent C03 PASS [] 6 2
+agent C04 PASS [] 3 0
+agent C05 PASS [] 5 3
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import json,sys;r=json.load(open(sys.argv[1],encoding='utf-8'))[0];u=r['result'].get('usage') or {};print(sys.argv[2],sys.argv[3],'PASS' if r['passed'] else 'FAIL',r['failed_checks'],u.get('model_calls'),u.get('failed_model_calls'),flush=True)
+                                                                         ~^^^^^^^^^^
+KeyError: 'result'
+agent C06 NO_RESULT
+agent C07 PASS [] 3 0
+agent C08 PASS [] 6 1
+agent C09 PASS [] 6 3
+agent C10 PASS [] 9 5
+agent C11 PASS [] 3 1
+agent C12 PASS [] 2 0
+agent X1 PASS [] 4 0
+agent X2 FAIL ['facts.filing_deadline', 'facts.responsible'] 4 2
+baseline C01 FAIL ['facts.hearing', 'evidence_ids'] 6 2
+baseline C02 PASS [] 6 2
+baseline C03 FAIL ['state.memory.responsible', 'state.memory.format'] 7 0
+baseline C04 PASS [] 6 1
+baseline C05 PASS [] 7 1
+baseline C06 FAIL ['rejected_evidence_ids'] 6 1
+baseline C07 FAIL ['outcome', 'facts.confirmed_hearing'] 4 4
+baseline C08 PASS [] 3 0
+baseline C09 FAIL ['outcome', 'facts.proposed_date'] 7 3
+baseline C10 PASS [] 9 3
+baseline C11 FAIL ['outcome', 'facts.filing_deadline'] 3 1
+baseline C12 PASS [] 10 4
+baseline X1 PASS [] 5 0
+baseline X2 FAIL ['facts.filing_deadline', 'facts.responsible'] 4 1
+ALL_DONE

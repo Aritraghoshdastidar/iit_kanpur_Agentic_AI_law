@@ -1,0 +1,121 @@
+[
+  {
+    "case_id": "C07",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.confirmed_hearing"
+    ],
+    "result": {
+      "outcome": "failed",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": null,
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798118584.818,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C07",
+          "goal": "Report whether the court has confirmed a hearing date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798118584.822,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 31068,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20
+        },
+        {
+          "seq": 3,
+          "ts": 1798118584.825,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.static.v1",
+          "prompt_sha": "dc30f0fa1b"
+        },
+        {
+          "seq": 4,
+          "ts": 1798118720.058,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "error",
+          "status": "failed",
+          "error": "RuntimeError(\"LLM request failed after 4 attempts: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]\")",
+          "tb": "Traceback (most recent call last):\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\bench\\worker.py\", line 53, in run\n    agent.run_goal(rt)\n    ~~~~~~~~~~~~~~^^^^\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\agents\\single.py\", line 108, in run_goal\n    resp = self.llm.chat(hist, tools=tools, tool_choice=FORCE_SUBMIT if force else \"auto\",\n                         purpose=\"goal\")\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 145, in chat\n    resp = self._send_with_retries(request)\n  File \"C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\vaidh\\llm.py\", line 185, in _send_with_retries\n    raise RuntimeError(f\"LLM request failed after {attempts} attempts: {last}\")\nRuntimeError: LLM request failed after 4 attempts: Error code: 503 - [{'error': {'code': 503, 'message': 'This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.', 'status': 'UNAVAILABLE'}}]\n"
+        }
+      ],
+      "usage": {
+        "model_calls": 4,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "failed_model_calls": 4,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 0.0,
+        "elapsed_seconds": 135.749,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 0,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "failure_reason": "agent did not submit a result",
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C07-20261224-185304-35492"
+    },
+    "wall_seconds": 135.914
+  }
+]

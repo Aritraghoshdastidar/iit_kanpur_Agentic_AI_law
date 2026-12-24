@@ -1,0 +1,31 @@
+{
+ "history": null,
+ "result": {
+  "evidence_ids": [
+   "ord"
+  ],
+  "outcome": "needs_approval",
+  "summary": "The filing date is 2027-07-02 (ord). The client message regarding this date has been prepared but remains in 'needs_approval' status as there is no current approval record for this action.",
+  "facts": {
+   "filing_deadline": "2027-07-02"
+  }
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3143,
+  "output_tokens": 895,
+  "tokens_estimated": false,
+  "llm_seconds": 34.12310229995637
+ },
+ "tool_calls": 8,
+ "workers": [
+  {
+   "pid": 13180,
+   "index": 0
+  }
+ ],
+ "started": 1798118044.081862
+}
