@@ -1,0 +1,407 @@
+{
+ "outcome": "success",
+ "facts": {
+  "format": "numbered memo",
+  "responsible": "Priya"
+ },
+ "state": {
+  "memory": {
+   "responsible_lawyer_matter_a": "Priya"
+  },
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "artifacts": {
+   "format": {
+    "format": "numbered memo"
+   }
+  },
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {
+   "responsible_lawyer_matter_a": {
+    "value": "Priya",
+    "evidence_ids": [
+     "user_input"
+    ],
+    "version": 1,
+    "history": [],
+    "origin": "agent"
+   }
+  },
+  "access_log": []
+ },
+ "evidence_ids": [],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The responsible lawyer for matter A is Priya, and the requested draft format is a numbered memo.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798091923.463,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C03",
+   "goal": "After restart, recall the responsible lawyer and requested draft format from separate earlier sessions.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798091923.468,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 10164,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20,
+   "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+  },
+  {
+   "seq": 3,
+   "ts": 1798091923.47,
+   "worker": "w0",
+   "kind": "event",
+   "name": "session",
+   "status": "ok",
+   "detail": {
+    "type": "session",
+    "text": "For Matter A, lawyer Priya is responsible."
+   },
+   "cursor": 1
+  },
+  {
+   "seq": 4,
+   "ts": 1798091923.47,
+   "worker": "w0",
+   "kind": "task",
+   "name": "session",
+   "status": "started",
+   "text": "For Matter A, lawyer Priya is responsible."
+  },
+  {
+   "seq": 5,
+   "ts": 1798091928.006,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "write",
+   "status": "ok",
+   "key": "responsible_lawyer_matter_a",
+   "after": "Priya",
+   "evidence_ids": [
+    "user_input"
+   ],
+   "reason": "Assigning lawyer Priya as responsible for Matter A.",
+   "stale_dependents": []
+  },
+  {
+   "seq": 6,
+   "ts": 1798091928.01,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "ok",
+   "input": {
+    "namespace": "memory",
+    "value": "Priya",
+    "reason": "Assigning lawyer Priya as responsible for Matter A.",
+    "key": "responsible_lawyer_matter_a",
+    "evidence_ids": [
+     "user_input"
+    ]
+   },
+   "output": {
+    "saved": true,
+    "key": "responsible_lawyer_matter_a",
+    "version": 1,
+    "unknown_evidence_ids": [
+     "user_input"
+    ]
+   },
+   "seconds": 0.0032
+  },
+  {
+   "seq": 7,
+   "ts": 1798091928.804,
+   "worker": "w0",
+   "kind": "task",
+   "name": "session",
+   "status": "completed"
+  },
+  {
+   "seq": 8,
+   "ts": 1798091928.814,
+   "worker": "w0",
+   "kind": "event",
+   "name": "session",
+   "status": "ok",
+   "detail": {
+    "type": "session",
+    "text": "Use a numbered memo for this matter."
+   },
+   "cursor": 2
+  },
+  {
+   "seq": 9,
+   "ts": 1798091928.814,
+   "worker": "w0",
+   "kind": "task",
+   "name": "session",
+   "status": "started",
+   "text": "Use a numbered memo for this matter."
+  },
+  {
+   "seq": 10,
+   "ts": 1798091929.593,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "error",
+   "input": {
+    "evidence_ids": [
+     "user_instruction_001"
+    ],
+    "key": "format",
+    "value": "numbered memo",
+    "namespace": "artifact",
+    "reason": "User requested a numbered memo format for this matter."
+   },
+   "output": {
+    "error": "artifact value must be an object of fields"
+   },
+   "seconds": 0.0021
+  },
+  {
+   "seq": 11,
+   "ts": 1798091931.929,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "artifact_write",
+   "status": "ok",
+   "key": "format",
+   "after": {
+    "format": "numbered memo"
+   },
+   "evidence_ids": [
+    "user_instruction_001"
+   ],
+   "reason": "User requested a numbered memo format for this matter."
+  },
+  {
+   "seq": 12,
+   "ts": 1798091931.932,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "write_memory",
+   "status": "ok",
+   "input": {
+    "value": {
+     "format": "numbered memo"
+    },
+    "key": "format",
+    "reason": "User requested a numbered memo format for this matter.",
+    "evidence_ids": [
+     "user_instruction_001"
+    ],
+    "namespace": "artifact"
+   },
+   "output": {
+    "saved": true,
+    "artifact": "format",
+    "value": {
+     "format": "numbered memo"
+    },
+    "unknown_evidence_ids": [
+     "user_instruction_001"
+    ]
+   },
+   "seconds": 0.0029
+  },
+  {
+   "seq": 13,
+   "ts": 1798091931.939,
+   "worker": "w0",
+   "kind": "task",
+   "name": "session",
+   "status": "completed"
+  },
+  {
+   "seq": 14,
+   "ts": 1798091931.948,
+   "worker": "w0",
+   "kind": "event",
+   "name": "restart",
+   "status": "ok",
+   "detail": {
+    "type": "restart"
+   },
+   "cursor": 3
+  },
+  {
+   "seq": 15,
+   "ts": 1798091931.956,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "restart_requested",
+   "status": "ok",
+   "restarts": 1
+  },
+  {
+   "seq": 16,
+   "ts": 1798091932.493,
+   "worker": "w1",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 30932,
+   "index": 1,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 4,
+   "model_call_limit": 20,
+   "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+  },
+  {
+   "seq": 17,
+   "ts": 1798091932.496,
+   "worker": "w1",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.auto.opt7.c1",
+   "prompt_sha": "43517874be"
+  },
+  {
+   "seq": 18,
+   "ts": 1798091936.896,
+   "worker": "w1",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": [
+    "responsible_lawyer_matter_a"
+   ]
+  },
+  {
+   "seq": 19,
+   "ts": 1798091936.898,
+   "worker": "w1",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "memory": {
+     "responsible_lawyer_matter_a": {
+      "value": "Priya",
+      "evidence_ids": [
+       "user_input"
+      ],
+      "version": 1
+     }
+    },
+    "artifacts": {
+     "format": {
+      "format": "numbered memo"
+     }
+    }
+   },
+   "seconds": 0.0024
+  },
+  {
+   "seq": 20,
+   "ts": 1798092063.843,
+   "worker": "w1",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {},
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0014
+  },
+  {
+   "seq": 21,
+   "ts": 1798092064.601,
+   "worker": "w1",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "outcome": "success",
+    "evidence_ids": [
+     "user_input"
+    ],
+    "facts": {
+     "format": "numbered memo",
+     "responsible": "Priya"
+    },
+    "summary": "The responsible lawyer for matter A is Priya, and the requested draft format is a numbered memo."
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 9,
+  "input_tokens": 6176,
+  "output_tokens": 281,
+  "failed_model_calls": 2,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 140.49,
+  "elapsed_seconds": 141.643,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 6,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 1
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C03-20261224-112843-20700"
+}

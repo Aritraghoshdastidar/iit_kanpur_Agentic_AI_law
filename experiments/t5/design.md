@@ -97,3 +97,11 @@ not as an unseen-case result. 3 trials each on X1/X2: static.v1, auto.v1, auto.v
 Amendment 3 note (23 Dec ~22:00 IST): the first gate-v2 run (opt5) is INVALID (daily free-tier quota exhausted
 during candidate c1; kept in results/t5/invalid/opt5). The optimiser now stops with QuotaHit instead of taking a
 decision on rate-limited evaluations. Rerun tag: opt6 / t5s.
+
+## Amendment 4 (24 Dec 2026, POST-FIX, after t5s)
+opt7 (gate v2) retained c1 (dev 71->72, held-out 77->78, +6% calls, replicated) and rejected c2 on the held-out
+stage. On frozen X1/X2 (t5s): static 3/6, auto.v1 0/6, auto.v2 0/6. Trace reading AFTER all decisions: every X1
+failure under both auto prompts is a correct answer submitted with outcome "success," (malformed value), which the
+runtime silently exported as "failed"; 14/307 single-agent submissions were malformed, incl. static C04 runs that
+also decided opt7's held-out comparisons. Fix (tool contract, all prompts/systems): submit_result rejects an invalid
+outcome with the reason and the agent may resubmit. Rerun of X1/X2 for the three prompts = t5u, labelled POST-FIX.

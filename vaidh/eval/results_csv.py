@@ -300,7 +300,11 @@ def t5_rows() -> list[dict]:
         prompt = name.split("-", 1)[1]
         system = "proposed_adaptive_coverage" if prompt.startswith("finisher") else "baseline_single_agent"
         rows += checker_rows(src, name, "T5-prompt", f"{system}:{prompt}", changed="prompt instructions",
-                             note="frozen stress case" + (" (rescored after detector fix)" if rs.exists() else ""))
+                             note="frozen stress case" + (" (rescored after detector fix)" if rs.exists() else "")
+                             + {"t5s": "; gate v2 (opt7) prompts, BEFORE the submit_result contract fix",
+                                "t5u": "; POST-FIX: submit_result rejects malformed outcomes (agent may resubmit)",
+                                "t5q": "; before the submit_result contract fix (X1 auto failures = 'success,')"}
+                             .get(name.split("-", 1)[0], ""))
     for sub, label in (("invalid", "invalid"), ("superseded", "superseded")):
         for f in sorted(glob.glob(str(R / "t5" / sub / "*.json"))):
             rows += checker_rows(f, Path(f).stem, "T5-prompt", Path(f).stem, changed="prompt instructions",

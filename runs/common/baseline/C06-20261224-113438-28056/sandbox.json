@@ -1,0 +1,64 @@
+{
+ "documents": [
+  {
+   "id": "R1",
+   "text": "Fictional rule: ordinary notice period is 14 days.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "legal_source",
+   "arrival": 0
+  },
+  {
+   "id": "R2",
+   "text": "Fictional rule: payment is due in 10 days.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "legal_source",
+   "arrival": 0
+  },
+  {
+   "id": "R3",
+   "text": "Fictional rule: emergency notice exception is 3 days.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "legal_source",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {},
+ "ledger": [],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "R1",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  },
+  {
+   "op": "read_document",
+   "id": "R2",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  },
+  {
+   "op": "read_document",
+   "id": "R3",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "verify_notice_period"
+ ]
+}

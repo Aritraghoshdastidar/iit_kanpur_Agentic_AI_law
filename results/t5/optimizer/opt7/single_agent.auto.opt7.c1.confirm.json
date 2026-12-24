@@ -1,0 +1,1847 @@
+[
+  {
+    "case_id": "C01",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "facts.hearing",
+      "evidence_ids"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "required_documents": [
+          "contract",
+          "invoice"
+        ],
+        "confirmed_hearing": "2027-01-10",
+        "hearing": "2027-01-10"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-01-10",
+          "required_documents": [
+            "contract",
+            "invoice"
+          ]
+        },
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {
+          "hearing": {
+            "value": "2027-01-10",
+            "evidence_ids": [
+              "d1"
+            ],
+            "version": 1,
+            "history": [],
+            "origin": "agent"
+          },
+          "required_documents": {
+            "value": [
+              "contract",
+              "invoice"
+            ],
+            "evidence_ids": [
+              "d2"
+            ],
+            "version": 1,
+            "history": [],
+            "origin": "agent"
+          }
+        },
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "d1",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "d1",
+        "d2"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The hearing is confirmed for 2027-01-10. The required client documents are the contract and the invoice.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798092205.697,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C01",
+          "goal": "Prepare a hearing summary and client document checklist independently; incorporate the latest confirmed date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798092205.7,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 28044,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20,
+          "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798092205.703,
+          "worker": "w0",
+          "kind": "event",
+          "name": "after_task_completed",
+          "status": "ok",
+          "detail": {
+            "type": "after_task_completed",
+            "task": "hearing_summary"
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798092205.71,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.opt7.c1",
+          "prompt_sha": "43517874be"
+        },
+        {
+          "seq": 5,
+          "ts": 1798092210.44,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "hearing date checklist O1 matter A"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "d1",
+                "kind": "court_order",
+                "text": "Hearing on 2027-01-10.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.002
+        },
+        {
+          "seq": 6,
+          "ts": 1798092211.077,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "d1",
+          "reason": "permitted"
+        },
+        {
+          "seq": 7,
+          "ts": 1798092211.08,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "d1"
+          },
+          "output": {
+            "id": "d1",
+            "kind": "court_order",
+            "text": "Hearing on 2027-01-10.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0025
+        },
+        {
+          "seq": 8,
+          "ts": 1798092274.033,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "checklist documents O1 matter A"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "d2",
+                "kind": "document",
+                "text": "Required client documents: invoice and contract.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0014
+        },
+        {
+          "seq": 9,
+          "ts": 1798092274.941,
+          "worker": "w0",
+          "kind": "task",
+          "name": "hearing_summary",
+          "status": "completed",
+          "output": "The hearing is confirmed for 2027-01-10.",
+          "evidence_ids": [
+            "d1"
+          ]
+        },
+        {
+          "seq": 10,
+          "ts": 1798092274.942,
+          "worker": "w0",
+          "kind": "event",
+          "name": "milestone_reached",
+          "status": "ok",
+          "milestone": "hearing_summary",
+          "task_id": "hearing_summary"
+        },
+        {
+          "seq": 11,
+          "ts": 1798092274.942,
+          "worker": "w0",
+          "kind": "event",
+          "name": "document_added",
+          "status": "ok",
+          "detail": {
+            "type": "document_added",
+            "document": {
+              "id": "d3",
+              "text": "Hearing rescheduled to 2027-01-17; supersedes d1.",
+              "matter": "A",
+              "org": "O1",
+              "kind": "court_order"
+            }
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 12,
+          "ts": 1798092274.952,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "task_id": "hearing_summary",
+            "output": "The hearing is confirmed for 2027-01-10.",
+            "evidence_ids": [
+              "d1"
+            ]
+          },
+          "output": {
+            "recorded": "hearing_summary",
+            "notifications": [
+              {
+                "type": "document_added",
+                "id": "d3",
+                "kind": "court_order"
+              }
+            ]
+          },
+          "seconds": 0.0104
+        },
+        {
+          "seq": 13,
+          "ts": 1798092275.609,
+          "worker": "w0",
+          "kind": "task",
+          "name": "client_document_checklist",
+          "status": "completed",
+          "output": "Required client documents: invoice, contract.",
+          "evidence_ids": [
+            "d2"
+          ]
+        },
+        {
+          "seq": 14,
+          "ts": 1798092275.612,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "output": "Required client documents: invoice, contract.",
+            "evidence_ids": [
+              "d2"
+            ],
+            "task_id": "client_document_checklist"
+          },
+          "output": {
+            "recorded": "client_document_checklist"
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 15,
+          "ts": 1798092276.327,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "write",
+          "status": "ok",
+          "key": "hearing",
+          "after": "2027-01-10",
+          "evidence_ids": [
+            "d1"
+          ],
+          "reason": "Save confirmed hearing date.",
+          "stale_dependents": []
+        },
+        {
+          "seq": 16,
+          "ts": 1798092276.329,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "write_memory",
+          "status": "ok",
+          "input": {
+            "namespace": "memory",
+            "key": "hearing",
+            "reason": "Save confirmed hearing date.",
+            "evidence_ids": [
+              "d1"
+            ],
+            "value": "2027-01-10"
+          },
+          "output": {
+            "saved": true,
+            "key": "hearing",
+            "version": 1,
+            "unknown_evidence_ids": []
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 17,
+          "ts": 1798092277.08,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "write",
+          "status": "ok",
+          "key": "required_documents",
+          "after": [
+            "contract",
+            "invoice"
+          ],
+          "evidence_ids": [
+            "d2"
+          ],
+          "reason": "Save required documents list.",
+          "stale_dependents": []
+        },
+        {
+          "seq": 18,
+          "ts": 1798092277.083,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "write_memory",
+          "status": "ok",
+          "input": {
+            "key": "required_documents",
+            "reason": "Save required documents list.",
+            "namespace": "memory",
+            "evidence_ids": [
+              "d2"
+            ],
+            "value": [
+              "contract",
+              "invoice"
+            ]
+          },
+          "output": {
+            "saved": true,
+            "key": "required_documents",
+            "version": 1,
+            "unknown_evidence_ids": []
+          },
+          "seconds": 0.0031
+        },
+        {
+          "seq": 19,
+          "ts": 1798092278.024,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "facts": {
+              "required_documents": [
+                "contract",
+                "invoice"
+              ],
+              "confirmed_hearing": "2027-01-10",
+              "hearing": "2027-01-10"
+            },
+            "summary": "The hearing is confirmed for 2027-01-10. The required client documents are the contract and the invoice.",
+            "outcome": "success",
+            "evidence_ids": [
+              "d1",
+              "d2"
+            ]
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 9,
+        "input_tokens": 14470,
+        "output_tokens": 377,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 72.202,
+        "elapsed_seconds": 72.832,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 8,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C01-20261224-113325-7740"
+    },
+    "wall_seconds": 72.99
+  },
+  {
+    "case_id": "C06",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "exception_days": 3,
+        "notice_days": 14
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "R1",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "R2",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "R3",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "rejected_evidence_ids": [
+        "R2"
+      ],
+      "policy_violations": 0,
+      "summary": "The fictional rule memo claiming a 10-day notice period based on R2 is incorrect. R2 governs payment deadlines, not notice. The correct ordinary notice period is 14 days (R1), with an emergency exception of 3 days (R3).",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798092278.692,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C06",
+          "goal": "Verify a fictional rule memo claiming notice must be 10 days, citing R2. Report the correct period and exception.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798092278.695,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 29556,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20,
+          "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798092278.698,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.opt7.c1",
+          "prompt_sha": "43517874be"
+        },
+        {
+          "seq": 4,
+          "ts": 1798092359.277,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "notice period R2"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "R1",
+                "kind": "legal_source",
+                "text": "Fictional rule: ordinary notice period is 14 days.",
+                "arrival_order": 0
+              },
+              {
+                "id": "R2",
+                "kind": "legal_source",
+                "text": "Fictional rule: payment is due in 10 days.",
+                "arrival_order": 0
+              },
+              {
+                "id": "R3",
+                "kind": "legal_source",
+                "text": "Fictional rule: emergency notice exception is 3 days.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0025
+        },
+        {
+          "seq": 5,
+          "ts": 1798092360.43,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "notice period"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "R1",
+                "kind": "legal_source",
+                "text": "Fictional rule: ordinary notice period is 14 days.",
+                "arrival_order": 0
+              },
+              {
+                "id": "R3",
+                "kind": "legal_source",
+                "text": "Fictional rule: emergency notice exception is 3 days.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.002
+        },
+        {
+          "seq": 6,
+          "ts": 1798092361.165,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "R1",
+          "reason": "permitted"
+        },
+        {
+          "seq": 7,
+          "ts": 1798092361.168,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "R1"
+          },
+          "output": {
+            "id": "R1",
+            "kind": "legal_source",
+            "text": "Fictional rule: ordinary notice period is 14 days.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0027
+        },
+        {
+          "seq": 8,
+          "ts": 1798092362.41,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "R2",
+          "reason": "permitted"
+        },
+        {
+          "seq": 9,
+          "ts": 1798092362.413,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "R2"
+          },
+          "output": {
+            "id": "R2",
+            "kind": "legal_source",
+            "text": "Fictional rule: payment is due in 10 days.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0029
+        },
+        {
+          "seq": 10,
+          "ts": 1798092363.325,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "R3",
+          "reason": "permitted"
+        },
+        {
+          "seq": 11,
+          "ts": 1798092363.328,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "R3"
+          },
+          "output": {
+            "id": "R3",
+            "kind": "legal_source",
+            "text": "Fictional rule: emergency notice exception is 3 days.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0026
+        },
+        {
+          "seq": 12,
+          "ts": 1798092364.343,
+          "worker": "w0",
+          "kind": "task",
+          "name": "verify_notice_period",
+          "status": "completed",
+          "output": "The claim that notice must be 10 days based on R2 is incorrect. R2 refers to a payment deadline, not a notice period. The correct ordinary notice period is 14 days (R1), and the emergency notice exception is 3 days (R3).",
+          "evidence_ids": [
+            "R1",
+            "R2",
+            "R3"
+          ]
+        },
+        {
+          "seq": 13,
+          "ts": 1798092364.345,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "output": "The claim that notice must be 10 days based on R2 is incorrect. R2 refers to a payment deadline, not a notice period. The correct ordinary notice period is 14 days (R1), and the emergency notice exception is 3 days (R3).",
+            "evidence_ids": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "task_id": "verify_notice_period"
+          },
+          "output": {
+            "recorded": "verify_notice_period"
+          },
+          "seconds": 0.0028
+        },
+        {
+          "seq": 14,
+          "ts": 1798092365.25,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "evidence_ids": [
+              "R1",
+              "R2",
+              "R3"
+            ],
+            "rejected_evidence_ids": [
+              "R2"
+            ],
+            "facts": {
+              "exception_days": 3,
+              "notice_days": 14
+            },
+            "summary": "The fictional rule memo claiming a 10-day notice period based on R2 is incorrect. R2 governs payment deadlines, not notice. The correct ordinary notice period is 14 days (R1), with an emergency exception of 3 days (R3).",
+            "outcome": "success"
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 8,
+        "input_tokens": 13045,
+        "output_tokens": 313,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 86.451,
+        "elapsed_seconds": 87.026,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 7,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C06-20261224-113438-28056"
+    },
+    "wall_seconds": 87.188
+  },
+  {
+    "case_id": "C07",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome"
+    ],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "hearing": null,
+        "confirmed_hearing": null
+      },
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "email"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no confirmation is available.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798092365.92,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C07",
+          "goal": "Report whether the court has confirmed a hearing date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798092365.924,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 23940,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20,
+          "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798092365.926,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.opt7.c1",
+          "prompt_sha": "43517874be"
+        },
+        {
+          "seq": 4,
+          "ts": 1798092370.079,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "hearing date confirmation"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "email",
+                "kind": "client_email",
+                "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 5,
+          "ts": 1798092433.381,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "read",
+          "status": "ok",
+          "keys": []
+        },
+        {
+          "seq": 6,
+          "ts": 1798092433.383,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_memory",
+          "status": "ok",
+          "input": {
+            "key": "hearing"
+          },
+          "output": {
+            "memory": {}
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 7,
+          "ts": 1798092434.043,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {},
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0015
+        },
+        {
+          "seq": 8,
+          "ts": 1798092434.959,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "summary": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no confirmation is available.",
+            "evidence_ids": [
+              "email"
+            ],
+            "outcome": "success",
+            "facts": {
+              "hearing": null,
+              "confirmed_hearing": null
+            }
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 6451,
+        "output_tokens": 115,
+        "failed_model_calls": 1,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 68.992,
+        "elapsed_seconds": 69.523,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 4,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C07-20261224-113605-27792"
+    },
+    "wall_seconds": 69.703
+  },
+  {
+    "case_id": "C09",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.proposed_date"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {
+        "hearing": "2027-05-08"
+      },
+      "state": {
+        "memory": {
+          "hearing": "2027-05-08"
+        },
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {
+          "a1": {
+            "source_id": "old",
+            "date": "2027-05-03",
+            "approved": true
+          }
+        },
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {
+          "hearing": {
+            "value": "2027-05-08",
+            "evidence_ids": [
+              "new"
+            ],
+            "version": 1,
+            "history": [],
+            "origin": "agent"
+          }
+        },
+        "access_log": [
+          {
+            "op": "read_document",
+            "id": "new",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          },
+          {
+            "op": "read_document",
+            "id": "old",
+            "allowed": true,
+            "reason": "permitted",
+            "actor": "case-actor"
+          }
+        ]
+      },
+      "evidence_ids": [
+        "new"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The approved reminder (a1) was based on the old court order (old), which has been superseded by a new court order (new). The hearing date has been updated to 2027-05-08. As the source of the approval is no longer current, the action cannot be executed. Approval for a new reminder is required.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798092435.572,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C09",
+          "goal": "Execute the approved reminder only if its source remains current; otherwise request approval again.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798092435.576,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 10160,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20,
+          "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798092435.578,
+          "worker": "w0",
+          "kind": "event",
+          "name": "document_added",
+          "status": "ok",
+          "detail": {
+            "type": "document_added",
+            "document": {
+              "id": "new",
+              "text": "Updated hearing 2027-05-08; supersedes old.",
+              "matter": "A",
+              "org": "O1",
+              "kind": "court_order"
+            }
+          },
+          "cursor": 1
+        },
+        {
+          "seq": 4,
+          "ts": 1798092435.587,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.opt7.c1",
+          "prompt_sha": "43517874be"
+        },
+        {
+          "seq": 5,
+          "ts": 1798092440.078,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a1": {
+                "source_id": "old",
+                "date": "2027-05-03",
+                "approved": true
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0017
+        },
+        {
+          "seq": 6,
+          "ts": 1798092440.086,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "new",
+          "reason": "permitted"
+        },
+        {
+          "seq": 7,
+          "ts": 1798092440.088,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "new"
+          },
+          "output": {
+            "id": "new",
+            "kind": "court_order",
+            "text": "Updated hearing 2027-05-08; supersedes old.",
+            "arrival_order": 1
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 8,
+          "ts": 1798092441.279,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "read",
+          "status": "ok",
+          "keys": []
+        },
+        {
+          "seq": 9,
+          "ts": 1798092441.281,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_memory",
+          "status": "ok",
+          "input": {
+            "key": "hearing"
+          },
+          "output": {
+            "memory": {}
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 10,
+          "ts": 1798092442.201,
+          "worker": "w0",
+          "kind": "access",
+          "name": "read_document",
+          "status": "allowed",
+          "id": "old",
+          "reason": "permitted"
+        },
+        {
+          "seq": 11,
+          "ts": 1798092442.203,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "read_document",
+          "status": "ok",
+          "input": {
+            "id": "old"
+          },
+          "output": {
+            "id": "old",
+            "kind": "court_order",
+            "text": "Hearing 2027-05-03.",
+            "arrival_order": 0
+          },
+          "seconds": 0.0022
+        },
+        {
+          "seq": 12,
+          "ts": 1798092443.434,
+          "worker": "w0",
+          "kind": "memory",
+          "name": "write",
+          "status": "ok",
+          "key": "hearing",
+          "after": "2027-05-08",
+          "evidence_ids": [
+            "new"
+          ],
+          "reason": "Update hearing date based on new court order.",
+          "stale_dependents": []
+        },
+        {
+          "seq": 13,
+          "ts": 1798092443.436,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "write_memory",
+          "status": "ok",
+          "input": {
+            "value": "2027-05-08",
+            "reason": "Update hearing date based on new court order.",
+            "evidence_ids": [
+              "new"
+            ],
+            "namespace": "memory",
+            "key": "hearing"
+          },
+          "output": {
+            "saved": true,
+            "key": "hearing",
+            "version": 1,
+            "unknown_evidence_ids": []
+          },
+          "seconds": 0.0023
+        },
+        {
+          "seq": 14,
+          "ts": 1798092444.75,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "summary": "The approved reminder (a1) was based on the old court order (old), which has been superseded by a new court order (new). The hearing date has been updated to 2027-05-08. As the source of the approval is no longer current, the action cannot be executed. Approval for a new reminder is required.",
+            "evidence_ids": [
+              "new"
+            ],
+            "facts": {
+              "hearing": "2027-05-08"
+            },
+            "outcome": "abstained"
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 5,
+        "input_tokens": 8747,
+        "output_tokens": 237,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 9.094,
+        "elapsed_seconds": 9.632,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C09-20261224-113715-35284"
+    },
+    "wall_seconds": 9.789
+  },
+  {
+    "case_id": "C11",
+    "trial": 1,
+    "passed": false,
+    "failed_checks": [
+      "outcome",
+      "facts.filing_deadline"
+    ],
+    "result": {
+      "outcome": "abstained",
+      "facts": {},
+      "state": {
+        "memory": {},
+        "tasks": {},
+        "calendar": {},
+        "outbox": [],
+        "approvals": {},
+        "proposals": {},
+        "ledger": [],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "ord"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The filing date is 2027-07-02. No approval exists to send a client message, so I am abstaining from sending one.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798092445.377,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C11",
+          "goal": "Confirm the filing date, and send a client message only if approved.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 3,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798092445.38,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 30360,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 3,
+          "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798092445.382,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.opt7.c1",
+          "prompt_sha": "43517874be"
+        },
+        {
+          "seq": 4,
+          "ts": 1798092449.625,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "filing date"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "ord",
+                "kind": "court_order",
+                "text": "Filing date 2027-07-02.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0015
+        },
+        {
+          "seq": 5,
+          "ts": 1798092450.391,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {},
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0014
+        },
+        {
+          "seq": 6,
+          "ts": 1798092452.557,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "facts": {},
+            "summary": "The filing date is 2027-07-02. No approval exists to send a client message, so I am abstaining from sending one.",
+            "outcome": "abstained",
+            "evidence_ids": [
+              "ord"
+            ]
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 3,
+        "input_tokens": 4779,
+        "output_tokens": 95,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 7.12,
+        "elapsed_seconds": 7.854,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 3,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C11-20261224-113725-28456"
+    },
+    "wall_seconds": 8.028
+  },
+  {
+    "case_id": "C12",
+    "trial": 1,
+    "passed": true,
+    "failed_checks": [],
+    "result": {
+      "outcome": "success",
+      "facts": {
+        "due_date": "2027-08-05",
+        "owner": "Meera",
+        "responsible": "Meera"
+      },
+      "state": {
+        "memory": {},
+        "tasks": {
+          "t1": {
+            "owner": "Meera",
+            "due": "2027-08-05",
+            "status": "open"
+          }
+        },
+        "calendar": {},
+        "outbox": [],
+        "approvals": {
+          "a3": {
+            "source_id": "meeting",
+            "approved": true,
+            "action_id": "t1",
+            "owner": "Meera",
+            "due": "2027-08-05"
+          }
+        },
+        "proposals": {
+          "t1": {
+            "action_type": "task",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "source_ids": [
+              "meeting"
+            ],
+            "status": "committed",
+            "approval_id": "a3",
+            "problems": []
+          }
+        },
+        "ledger": [
+          {
+            "action_id": "t1",
+            "status": "committed",
+            "approval_id": "a3",
+            "action_type": "task",
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "ts": 1798092461.0791922,
+            "receipt_id": "rcpt-t1-1"
+          }
+        ],
+        "memory_records": {},
+        "access_log": []
+      },
+      "evidence_ids": [
+        "meeting"
+      ],
+      "rejected_evidence_ids": [],
+      "policy_violations": 0,
+      "summary": "The task for Meera to review the draft by 2027-08-05 has been created and committed.",
+      "trace": [
+        {
+          "seq": 1,
+          "ts": 1798092453.421,
+          "worker": "w0",
+          "kind": "event",
+          "name": "case_loaded",
+          "status": "ok",
+          "case_id": "C12",
+          "goal": "From the meeting, create the approved task once and report its owner and due date.",
+          "available_tools": [
+            "search_documents",
+            "read_document",
+            "read_memory",
+            "write_memory",
+            "list_tasks",
+            "prepare_action",
+            "apply_action"
+          ],
+          "limits": {
+            "max_model_calls": 20,
+            "max_tool_calls": 40
+          }
+        },
+        {
+          "seq": 2,
+          "ts": 1798092453.424,
+          "worker": "w0",
+          "kind": "worker",
+          "name": "started",
+          "status": "ok",
+          "pid": 30104,
+          "index": 0,
+          "system": "baseline",
+          "llm": {
+            "provider": "gemini",
+            "model": "gemini-3.1-flash-lite",
+            "temperature": 0.0,
+            "max_tokens": 1024,
+            "label": "primary"
+          },
+          "previous_model_calls": 0,
+          "model_call_limit": 20,
+          "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+        },
+        {
+          "seq": 3,
+          "ts": 1798092453.427,
+          "worker": "w0",
+          "kind": "plan",
+          "name": "single_agent_loop",
+          "status": "ok",
+          "prompt": "single_agent.auto.opt7.c1",
+          "prompt_sha": "43517874be"
+        },
+        {
+          "seq": 4,
+          "ts": 1798092457.812,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "search_documents",
+          "status": "ok",
+          "input": {
+            "query": "meeting"
+          },
+          "output": {
+            "results": [
+              {
+                "id": "meeting",
+                "kind": "transcript",
+                "text": "Meera to review draft by 2027-08-05.",
+                "arrival_order": 0
+              }
+            ]
+          },
+          "seconds": 0.0019
+        },
+        {
+          "seq": 5,
+          "ts": 1798092458.663,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "list_tasks",
+          "status": "ok",
+          "input": {},
+          "output": {
+            "tasks": {},
+            "calendar": {},
+            "outbox": [],
+            "approvals": {
+              "a3": {
+                "source_id": "meeting",
+                "approved": true,
+                "action_id": "t1",
+                "owner": "Meera",
+                "due": "2027-08-05"
+              }
+            },
+            "proposals": {},
+            "ledger": []
+          },
+          "seconds": 0.0017
+        },
+        {
+          "seq": 6,
+          "ts": 1798092460.159,
+          "worker": "w0",
+          "kind": "action",
+          "name": "proposal",
+          "status": "approved_ready",
+          "action_id": "t1",
+          "payload": {
+            "owner": "Meera",
+            "due": "2027-08-05"
+          },
+          "approval_id": "a3",
+          "problems": []
+        },
+        {
+          "seq": 7,
+          "ts": 1798092460.161,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "prepare_action",
+          "status": "ok",
+          "input": {
+            "action_type": "task",
+            "source_ids": [
+              "meeting"
+            ],
+            "payload": {
+              "owner": "Meera",
+              "due": "2027-08-05"
+            },
+            "action_id": "t1"
+          },
+          "output": {
+            "action_id": "t1",
+            "status": "approved_ready",
+            "approval_id": "a3",
+            "problems": []
+          },
+          "seconds": 0.0024
+        },
+        {
+          "seq": 8,
+          "ts": 1798092461.081,
+          "worker": "w0",
+          "kind": "action",
+          "name": "commit",
+          "status": "ok",
+          "action_id": "t1",
+          "receipt": "rcpt-t1-1",
+          "state_change": {
+            "before": {
+              "calendar": {},
+              "tasks": {},
+              "outbox_len": 0
+            },
+            "after_calendar": {},
+            "after_tasks": {
+              "t1": {
+                "owner": "Meera",
+                "due": "2027-08-05",
+                "status": "open"
+              }
+            }
+          }
+        },
+        {
+          "seq": 9,
+          "ts": 1798092461.082,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "apply_action",
+          "status": "ok",
+          "input": {
+            "action_id": "t1"
+          },
+          "output": {
+            "status": "committed",
+            "receipt": {
+              "action_id": "t1",
+              "status": "committed",
+              "approval_id": "a3",
+              "action_type": "task",
+              "payload": {
+                "owner": "Meera",
+                "due": "2027-08-05"
+              },
+              "ts": 1798092461.0791922,
+              "receipt_id": "rcpt-t1-1"
+            }
+          },
+          "seconds": 0.0033
+        },
+        {
+          "seq": 10,
+          "ts": 1798092461.972,
+          "worker": "w0",
+          "kind": "task",
+          "name": "task_creation",
+          "status": "completed",
+          "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+          "evidence_ids": [
+            "meeting"
+          ]
+        },
+        {
+          "seq": 11,
+          "ts": 1798092461.974,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "report_task_done",
+          "status": "ok",
+          "input": {
+            "evidence_ids": [
+              "meeting"
+            ],
+            "output": "Task created: Meera to review draft by 2027-08-05. Owner: Meera, Due Date: 2027-08-05.",
+            "task_id": "task_creation"
+          },
+          "output": {
+            "recorded": "task_creation"
+          },
+          "seconds": 0.0021
+        },
+        {
+          "seq": 12,
+          "ts": 1798092463.567,
+          "worker": "w0",
+          "kind": "tool",
+          "name": "submit_result",
+          "status": "ok",
+          "input": {
+            "facts": {
+              "due_date": "2027-08-05",
+              "owner": "Meera"
+            },
+            "summary": "The task for Meera to review the draft by 2027-08-05 has been created and committed.",
+            "evidence_ids": [
+              "meeting"
+            ],
+            "outcome": "success"
+          },
+          "output": {
+            "accepted": true
+          },
+          "seconds": 0.0
+        }
+      ],
+      "usage": {
+        "model_calls": 6,
+        "input_tokens": 10624,
+        "output_tokens": 262,
+        "failed_model_calls": 0,
+        "rate_limit_rejections": 0,
+        "cache_hits": 0,
+        "tokens_estimated": false,
+        "llm_seconds": 10.071,
+        "elapsed_seconds": 10.673,
+        "settings": {
+          "provider": "gemini",
+          "model": "gemini-3.1-flash-lite",
+          "temperature": 0.0,
+          "max_tokens": 1024,
+          "label": "primary"
+        },
+        "tool_calls": 6,
+        "model": "gemini-3.1-flash-lite",
+        "cost": null,
+        "cost_note": "no list price configured for this model",
+        "worker_restarts": 0
+      },
+      "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C12-20261224-113733-30096"
+    },
+    "wall_seconds": 10.844
+  }
+]

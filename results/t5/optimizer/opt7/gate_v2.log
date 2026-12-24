@@ -1,0 +1,75 @@
+C01 1 FAIL
+C06 1 PASS
+C07 1 FAIL
+C09 1 FAIL
+C11 1 FAIL
+C12 1 PASS
+C02 1 PASS
+C03 1 FAIL
+C04 1 PASS
+C05 1 PASS
+C08 1 PASS
+C10 1 PASS
+C01 1 FAIL
+C06 1 PASS
+C07 1 FAIL
+C09 1 FAIL
+C11 1 FAIL
+C12 1 PASS
+C01 1 FAIL
+C06 1 PASS
+C07 1 PASS
+C09 1 FAIL
+C11 1 FAIL
+C12 1 PASS
+C02 1 PASS
+C03 1 FAIL
+C04 1 FAIL
+C05 1 PASS
+C08 1 PASS
+C10 1 PASS
+{
+ "selected": {
+  "prompt": "single_agent.auto.v2",
+  "copied_from": "single_agent.auto.opt7.c1",
+  "sha": "43517874be"
+ },
+ "decisions": [
+  {
+   "round": 1,
+   "candidate": "single_agent.auto.opt7.c1",
+   "decision": "retained",
+   "reason": null,
+   "regressions": [],
+   "before": 71,
+   "after": 72
+  },
+  {
+   "round": 2,
+   "candidate": "single_agent.auto.opt7.c2",
+   "decision": "rejected_rollback",
+   "reason": null,
+   "regressions": [],
+   "before": 72,
+   "after": 74
+  }
+ ]
+}
+X1 1 PASS
+X1 2 PASS
+X1 3 PASS
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL
+X1 1 FAIL
+X1 2 FAIL
+X1 3 FAIL
+X2 1 FAIL
+X2 2 FAIL
+X2 3 FAIL

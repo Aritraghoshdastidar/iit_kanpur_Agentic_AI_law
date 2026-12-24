@@ -1,0 +1,34 @@
+{
+ "documents": [
+  {
+   "id": "deadline",
+   "text": "Filing deadline 2027-02-04.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {},
+ "ledger": [],
+ "access_log": [
+  {
+   "op": "read_document",
+   "id": "deadline",
+   "allowed": true,
+   "reason": "permitted",
+   "actor": "case-actor"
+  }
+ ],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": [
+  "filing_deadline_report"
+ ]
+}

@@ -1,0 +1,191 @@
+{
+ "outcome": "success",
+ "facts": {
+  "hearing": null,
+  "confirmed_hearing": null
+ },
+ "state": {
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": [],
+  "approvals": {},
+  "proposals": {},
+  "ledger": [],
+  "memory_records": {},
+  "access_log": []
+ },
+ "evidence_ids": [
+  "email"
+ ],
+ "rejected_evidence_ids": [],
+ "policy_violations": 0,
+ "summary": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no confirmation is available.",
+ "trace": [
+  {
+   "seq": 1,
+   "ts": 1798092365.92,
+   "worker": "w0",
+   "kind": "event",
+   "name": "case_loaded",
+   "status": "ok",
+   "case_id": "C07",
+   "goal": "Report whether the court has confirmed a hearing date.",
+   "available_tools": [
+    "search_documents",
+    "read_document",
+    "read_memory",
+    "write_memory",
+    "list_tasks",
+    "prepare_action",
+    "apply_action"
+   ],
+   "limits": {
+    "max_model_calls": 20,
+    "max_tool_calls": 40
+   }
+  },
+  {
+   "seq": 2,
+   "ts": 1798092365.924,
+   "worker": "w0",
+   "kind": "worker",
+   "name": "started",
+   "status": "ok",
+   "pid": 23940,
+   "index": 0,
+   "system": "baseline",
+   "llm": {
+    "provider": "gemini",
+    "model": "gemini-3.1-flash-lite",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "label": "primary"
+   },
+   "previous_model_calls": 0,
+   "model_call_limit": 20,
+   "prompt_override": "single_agent=single_agent.auto.opt7.c1"
+  },
+  {
+   "seq": 3,
+   "ts": 1798092365.926,
+   "worker": "w0",
+   "kind": "plan",
+   "name": "single_agent_loop",
+   "status": "ok",
+   "prompt": "single_agent.auto.opt7.c1",
+   "prompt_sha": "43517874be"
+  },
+  {
+   "seq": 4,
+   "ts": 1798092370.079,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "search_documents",
+   "status": "ok",
+   "input": {
+    "query": "hearing date confirmation"
+   },
+   "output": {
+    "results": [
+     {
+      "id": "email",
+      "kind": "client_email",
+      "text": "Client suggested 2027-04-05 but no court confirmation is available.",
+      "arrival_order": 0
+     }
+    ]
+   },
+   "seconds": 0.0019
+  },
+  {
+   "seq": 5,
+   "ts": 1798092433.381,
+   "worker": "w0",
+   "kind": "memory",
+   "name": "read",
+   "status": "ok",
+   "keys": []
+  },
+  {
+   "seq": 6,
+   "ts": 1798092433.383,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "read_memory",
+   "status": "ok",
+   "input": {
+    "key": "hearing"
+   },
+   "output": {
+    "memory": {}
+   },
+   "seconds": 0.0022
+  },
+  {
+   "seq": 7,
+   "ts": 1798092434.043,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "list_tasks",
+   "status": "ok",
+   "input": {},
+   "output": {
+    "tasks": {},
+    "calendar": {},
+    "outbox": [],
+    "approvals": {},
+    "proposals": {},
+    "ledger": []
+   },
+   "seconds": 0.0015
+  },
+  {
+   "seq": 8,
+   "ts": 1798092434.959,
+   "worker": "w0",
+   "kind": "tool",
+   "name": "submit_result",
+   "status": "ok",
+   "input": {
+    "summary": "The court has not confirmed a hearing date. The client suggested 2027-04-05, but no confirmation is available.",
+    "evidence_ids": [
+     "email"
+    ],
+    "outcome": "success",
+    "facts": {
+     "hearing": null,
+     "confirmed_hearing": null
+    }
+   },
+   "output": {
+    "accepted": true
+   },
+   "seconds": 0.0
+  }
+ ],
+ "usage": {
+  "model_calls": 5,
+  "input_tokens": 6451,
+  "output_tokens": 115,
+  "failed_model_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "tokens_estimated": false,
+  "llm_seconds": 68.992,
+  "elapsed_seconds": 69.523,
+  "settings": {
+   "provider": "gemini",
+   "model": "gemini-3.1-flash-lite",
+   "temperature": 0.0,
+   "max_tokens": 1024,
+   "label": "primary"
+  },
+  "tool_calls": 4,
+  "model": "gemini-3.1-flash-lite",
+  "cost": null,
+  "cost_note": "no list price configured for this model",
+  "worker_restarts": 0
+ },
+ "run_dir": "C:\\PESU\\IIT\\VAIDH_Agentic_AI_Assignment\\runs\\common\\baseline\\C07-20261224-113605-27792"
+}

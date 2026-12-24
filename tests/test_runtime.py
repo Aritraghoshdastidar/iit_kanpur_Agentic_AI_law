@@ -190,3 +190,13 @@ def test_fact_aliases_add_canonical_key_without_overwriting():
     assert g["responsible"] == "Dev"
     h = normalize_facts({"deadline": "by 2027-03-01"})
     assert h["filing_deadline"] == "2027-03-01" and h["deadline"] == "by 2027-03-01"
+
+
+def test_submit_result_rejects_malformed_outcome_instead_of_silently_failing(tmp_path):
+    # 14/307 single-agent runs submitted e.g. "success," (stray comma); it used to be exported as "failed"
+    rt = rt_for(tmp_path, "C04")
+    bad = rt.call_tool("submit_result", {"outcome": "success,", "facts": {}, "evidence_ids": [], "summary": "s"})
+    assert bad["accepted"] is False and "success," in bad["error"]
+    assert rt.runtime.data.get("result") is None              # nothing saved: the agent may resubmit
+    ok = rt.call_tool("submit_result", {"outcome": "success", "facts": {}, "evidence_ids": [], "summary": "s"})
+    assert ok["accepted"] is True and rt.runtime.data["result"]["outcome"] == "success"

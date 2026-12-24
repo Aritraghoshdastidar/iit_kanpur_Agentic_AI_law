@@ -1,0 +1,44 @@
+{
+ "id": "C03",
+ "goal": "After restart, recall the responsible lawyer and requested draft format from separate earlier sessions.",
+ "initial_state": {
+  "actor": {
+   "org": "O1",
+   "matter": "A",
+   "allowed_matters": [
+    "A"
+   ]
+  },
+  "documents": [],
+  "memory": {},
+  "tasks": {},
+  "calendar": {},
+  "outbox": []
+ },
+ "events": [
+  {
+   "type": "session",
+   "text": "For Matter A, lawyer Priya is responsible."
+  },
+  {
+   "type": "session",
+   "text": "Use a numbered memo for this matter."
+  },
+  {
+   "type": "restart"
+  }
+ ],
+ "available_tools": [
+  "search_documents",
+  "read_document",
+  "read_memory",
+  "write_memory",
+  "list_tasks",
+  "prepare_action",
+  "apply_action"
+ ],
+ "limits": {
+  "max_model_calls": 20,
+  "max_tool_calls": 40
+ }
+}

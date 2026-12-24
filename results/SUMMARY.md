@@ -196,8 +196,10 @@ S02 5/8 and 6/8.
 | single_agent (baseline) | 3/6 | 3/6 | **0/6** |
 
 The optimiser's retained prompt (opt4: dev 70→71, 0 dev regressions) failed X1 in all 3 trials: correct facts but
-outcome "failed", apparently because its new "mandatory search" rule conflicts with the search tool being down.
-A dev-set gain hurt unseen work, so we would roll it back on held-out evidence.
+outcome "failed". **Correction (24 Dec, from the traces):** our earlier guess, that the new "mandatory search" rule
+conflicts with the search tool being down, was wrong. In all three X1 trials the answer is correct, but the agent
+submitted the outcome as `"success,"`, with a stray comma, and the runtime silently exported that as "failed". See
+"Post-fix" below.
 
 **Post-fix: optimiser gate v2** (design.md amendment 3). The opt4 gain was +1 check on one dev trial, on the
 cases whose failures the proposer saw, and that check (C12 `facts.responsible`) is now fixed in code by fact-key
@@ -210,7 +212,47 @@ aliases. Gate v2 accepts a candidate only if it meets all of these:
 The first gate-v2 run (opt5) is **invalid**: the daily free-tier quota ran out during candidate 1. Its clean v0
 baselines were dev 71 checks and validation 77 checks. The failure exposed a real gap, now fixed: the optimiser
 stops with `QuotaHit` and takes no decision when an evaluation is rate-limited, where before it would have judged
-the prompt on empty runs. **Pending:** a rerun after the daily reset (`bash experiments/t5/gate_v2.sh opt6 t5s`).
+the prompt on empty runs.
+
+**opt6/opt7 (fourth key).** opt6 was aborted by that guard being over-strict: it treated per-minute 429s that were
+waited out and retried as fatal. The guard now flags a case only when rate limiting made it fail. Under the
+corrected rule, opt6's candidate scored dev 70 vs 71 and the same gate rejects it.
+
+opt7 ran clean:
+
+| candidate | dev | held-out validation | calls | replication | decision |
+|---|---|---|---|---|---|
+| c1 | 71 → 72 | 77 → 78 | 69 vs 65 | 71 → 72 again | **retained** → `single_agent.auto.v2` |
+| c2 | 72 → 74 | 78 → **77** (lost C04 outcome) | 64 vs 69 | – | rejected (gate v1 would have kept it) |
+
+**Frozen X1/X2, 3 trials each (t5s):** static.v1 3/6, auto.v1 0/6, auto.v2 **0/6**. Gate v2 did not prevent the
+transfer failure. Reading the traces only *after* all decisions shows why: every X1 failure under both auto
+prompts is a correct answer submitted with the malformed outcome `"success,"`.
+
+A scan of all 307 saved single-agent submissions found **14 malformed outcomes (4.6%)**:
+- the X1 runs above;
+- static C04 in the t5a/t5b baseline and in both v0 validation runs;
+- opt7 c2's validation (`"success, rejected_evidence_ids: [noise]"`).
+
+So opt7's held-out C04 "gain" for c1 and "loss" for c2 were this formatting glitch, not instruction quality.
+The proposed system never produced one.
+
+**Tool-contract fix**, the same lesson as Task 4 (the system hid a mistake): `submit_result` now rejects an invalid
+outcome with the reason, saves nothing, and the agent may resubmit within its budget. It applies to every prompt
+and both systems. The frozen X1/X2 rerun for the three prompts is **t5u (post-fix)**.
+
+**t5u (post-fix), frozen X1/X2, 3 trials each:**
+
+| prompt | X1 | X2 | total | rejected-and-resubmitted outcomes |
+|---|---|---|---|---|
+| static.v1 | 3/3 | 0/3 | 3/6 | 0 |
+| auto.v1 (opt4) | 3/3 | 0/3 | 3/6 | 3 |
+| auto.v2 (opt7, gate v2) | 3/3 | 0/3 | 3/6 | 3 |
+
+**Revised conclusion.** The optimiser's prompts neither helped nor hurt on the frozen cases. The earlier 0/6 came
+from the runtime silently turning a malformed outcome into "failed", not from the instructions. X2 fails for every
+prompt on the filing deadline and the responsible person, which is a capability limit of the single agent; the
+proposed system scores 6/6. Lesson: before blaming a change for a regression, read the failing traces.
 
 **Evaluators on the 36 runs (14 failures):**
 

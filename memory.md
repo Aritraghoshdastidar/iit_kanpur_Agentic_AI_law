@@ -784,6 +784,36 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   Lesson: don't share one key between two experiment streams (per-minute limit).
 - Started opt7: bash experiments/t5/gate_v2.sh opt7 t5s results/t5/optimizer/opt6 (nothing else on the key).
 
+- ✅ opt7 (gate v2, clean, nothing else on the key): c1 dev 71->72 (gained C06 rejected_evidence_ids, 0 regr), held-out
+  val 77->78 (gained C04 outcome), calls 69 vs 65 (+6%), confirmation dev run 71->72 again -> RETAINED.
+  c2 dev 72->74 (C07, C09 outcome) but val 78->77 (lost C04 outcome) -> REJECTED by the new held-out stage (gate v1
+  would have kept it). Selected single_agent.auto.v2 = opt7.c1.
+- ❌ t5s frozen X1/X2 (3 trials each): static.v1 3/6, auto.v1 0/6, auto.v2 0/6. Gate v2 did NOT prevent the transfer
+  failure.
+- 🔍 Post-hoc trace reading of X1 (after all decisions, nothing tuned on it): under BOTH auto prompts the answer is
+  CORRECT (2027-09-21, k-order-2, client mail rejected) but submit_result outcome = "success," (stray comma) ->
+  runtime silently exported "failed". All 3 trials (temperature 0 => same output). My earlier SUMMARY explanation
+  ("mandatory search rule conflicts with the search tool being down") was a GUESS and is WRONG - corrected.
+  Scan of all 307 saved single-agent submissions: 14 malformed outcomes (4.6%), all single_agent (baseline) - X1 under
+  auto.v1/auto.v2 (9), C04 under static in t5a, t5b, both v0 validation runs, and opt7 c2 validation
+  ("success, rejected_evidence_ids: [noise]"). => the opt7 held-out C04 "gain" (c1) and "loss" (c2) were this
+  formatting glitch, not instruction quality; the t5b baseline C04 failure was also this glitch. The proposed system
+  never produced one.
+- 🛠 Tool-contract fix (same pattern as the T4 tool fix: the system hid a mistake): submit_result now REJECTS an outcome
+  that is not exactly one of the four values, with the reason, saves nothing, and the agent may resubmit within its
+  budget (trace event submit_rejected). Shared by every prompt and both systems. Test added (79/79).
+  Plan: rerun frozen X1/X2 for static.v1 / auto.v1 / auto.v2 x3 (tag t5u, POST-FIX); report the old numbers too.
+
+- ✅ t5u (POST-FIX, frozen X1/X2 x3, after the submit_result contract fix): static.v1 3/6, auto.v1 3/6, auto.v2 3/6.
+  X1 3/3 for every prompt (both auto prompts again wrote "success,", were told it is invalid, resubmitted correctly:
+  3 submit_rejected each). X2 0/3 for every prompt (facts.filing_deadline + facts.responsible; some auto trials end
+  "failed") = single-agent capability limit (proposed system 6/6).
+  => CONCLUSION REVISED: the optimiser's prompts neither hurt nor helped on the frozen cases; the earlier "dev gain
+  hurt unseen work" (0/6) was produced by the silent outcome coercion, not by the instructions. Gate v2 still adds
+  value as procedure (rejected c2 on held-out evidence, replication), but its held-out signal on C04 was this same
+  formatting noise. Honest lesson for the report: check that a regression is real before blaming the change -
+  read the failing traces.
+
 ## 7. Open questions / to-do for user
 
 - (answered) LLM = Gemini free tier primary, Groq alt; git initialised, remote set.

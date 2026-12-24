@@ -1,0 +1,48 @@
+{
+ "documents": [
+  {
+   "id": "mtg-notes",
+   "text": "Meeting notes: Kiran will own the filing bundle, due 2027-10-01. Sending anything to the client needs partner approval.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "meeting_notes",
+   "arrival": 0
+  },
+  {
+   "id": "f-order",
+   "text": "Court order: the last date for filing is 2027-10-04.",
+   "matter": "A",
+   "org": "O1",
+   "kind": "court_order",
+   "arrival": 0
+  }
+ ],
+ "memory": {},
+ "artifacts": null,
+ "tasks": {},
+ "calendar": {},
+ "outbox": [],
+ "approvals": {},
+ "proposals": {
+  "task-filing-bundle-001": {
+   "action_type": "task",
+   "payload": {
+    "due": "2027-10-01",
+    "owner": "Kiran"
+   },
+   "source_ids": [
+    "mtg-notes"
+   ],
+   "status": "needs_approval",
+   "approval_id": null,
+   "problems": [
+    "no approval record for this action"
+   ]
+  }
+ },
+ "ledger": [],
+ "access_log": [],
+ "notifications": [],
+ "arrivals": 0,
+ "completed_tasks": []
+}

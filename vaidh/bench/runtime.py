@@ -388,7 +388,17 @@ class CaseRuntime:
             self._resume_script()
         return {"recorded": task_id}
 
+    OUTCOMES = ("success", "abstained", "needs_approval", "failed")
+
     def _t_submit_result(self, **kwargs) -> dict:
+        """Validate the answer contract before accepting it. An invalid outcome used to be stored and silently
+        exported as "failed" (seen in 14/307 single-agent runs, e.g. "success," with a stray comma); now the
+        submission is rejected with the reason and the agent may resubmit within its budget."""
+        oc = kwargs.get("outcome")
+        if oc not in self.OUTCOMES:
+            self.tracer.emit("verify", "submit_rejected", status="rejected", outcome=repr(oc))
+            return {"accepted": False, "error": f"outcome must be exactly one of {list(self.OUTCOMES)}; got {oc!r}. "
+                                                f"Call submit_result again with a valid outcome."}
         self.runtime.data["result"] = kwargs
         return {"accepted": True}
 
