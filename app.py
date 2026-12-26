@@ -45,6 +45,7 @@ from vaidh.story.runner import SYSTEMS, make_orchestrator  # noqa: E402
 from vaidh.story.workspace import StoryState, StoryWorkspace  # noqa: E402
 from vaidh.ui import bench as B  # noqa: E402
 from vaidh.ui import headlines as H  # noqa: E402
+from vaidh.ui import story_runs as SR  # noqa: E402
 
 st.set_page_config(page_title="VAIDH matter assistant", layout="wide")
 UI_RUNS = ROOT / "runs" / "ui"
@@ -150,13 +151,6 @@ def page_overview() -> None:
                "`docs/research_notes.md`")
 
 
-def saved_story_runs() -> list[Path]:
-    if not UI_RUNS.exists():
-        return []
-    return sorted([d for d in UI_RUNS.iterdir() if d.is_dir() and (d / "sandbox.json").exists()
-                   and (d / "trace.jsonl").exists()], key=lambda p: p.stat().st_mtime, reverse=True)
-
-
 def page_assistant() -> None:
     fx = fixture()
     st.header("Matter assistant")
@@ -208,46 +202,118 @@ def page_assistant() -> None:
                                               "elapsed_seconds": round(time.time() - t0, 2), "error": err})
         stt.save()
         st.session_state["last_ui_run"] = str(run_dir)
+        st.session_state["last_ui_request"] = req["request_id"]
         if err:
             st.error(err)
-    saved = saved_story_runs()
+    saved = SR.list_runs()
     if saved:
-        with st.expander("Open a saved request (no model calls)"):
-            pick_run = st.selectbox("Saved request", ["(none)"] + [str(d) for d in saved],
-                                    format_func=lambda p: Path(p).name if p != "(none)" else p)
-            if pick_run != "(none)" and st.button("Open"):
+        with st.expander("Open a saved request — official Task 1 runs or earlier app runs (no model calls)",
+                         expanded=not st.session_state.get("last_ui_run")):
+            c = st.columns([3, 1, 1])
+            paths = [str(r.path) for r in saved]
+            labels = {str(r.path): r.label for r in saved}
+            pick_run = c[0].selectbox("Saved run", paths, format_func=lambda x: labels[x])
+            reqs = SR.requests(Path(pick_run))
+            pick_req = c[1].selectbox("Request", reqs or ["—"])
+            c[2].markdown("<div style='height: 1.75rem'></div>", unsafe_allow_html=True)
+            if c[2].button("Open", width="stretch", disabled=not reqs):
                 st.session_state["last_ui_run"] = pick_run
+                st.session_state["last_ui_request"] = pick_req
     last = st.session_state.get("last_ui_run")
     if last:
-        render_story_run(Path(last))
+        render_story_run(Path(last), st.session_state.get("last_ui_request"))
 
 
-def render_story_run(run_dir: Path) -> None:
-    stt = StoryState(run_dir)
-    trace = read_trace(run_dir)
-    u = (stt.s.get("usage") or [{}])[-1]
+def render_plan(trace: list[dict]) -> None:
+    """The first plan of a request: understanding, resource choices with reasons, steps and decisions."""
+    plan = next((e for e in trace if e.get("kind") == "plan" and e.get("name") == "plan_created"), None)
+    if not plan:
+        st.caption("This approach makes no separate plan (single agent: it chooses each tool as it goes) — "
+                   "see the tool calls below.")
+        return
+    if plan.get("understanding"):
+        st.markdown(f"**Understanding.** {plan['understanding']}")
+    choices = plan.get("resource_choices") or []
+    if choices:
+        st.dataframe(pd.DataFrame([{"resource": c.get("resource"), "use": "use" if c.get("use") else "skip",
+                                    "reason": c.get("why")} for c in choices]), hide_index=True,
+                     column_config={"reason": st.column_config.TextColumn(width="large")})
+    steps = plan.get("steps") or []
+    if steps:
+        st.dataframe(pd.DataFrame([{"step": x.get("id"), "kind": x.get("kind"), "tool": x.get("tool") or "",
+                                    "depends on": ", ".join(x.get("depends_on") or x.get("deps") or []) or "—",
+                                    "purpose": x.get("purpose") or ""} for x in steps]), hide_index=True)
+        st.caption("Steps with no unmet dependency run together in one wave (parallel); the rest wait for their "
+                   "inputs (sequential).")
+    d = plan.get("decisions") or {}
+    if d:
+        st.markdown(f"**Decisions** · ask: {', '.join(map(str, d.get('ask') or [])) or 'nothing'} · "
+                    f"defer: {', '.join(map(str, d.get('defer') or [])) or 'nothing'} · "
+                    f"stop when: {d.get('stop_when') or '—'}")
+    replans = [e for e in trace if e.get("name") == "replanned"]
+    if replans:
+        st.info("Replanned " + ", ".join(f"(revision {e.get('revision')}: {e.get('reason')})" for e in replans))
+
+
+def render_t1_score(run_dir: Path, request: str) -> None:
+    score = SR.t1_score(run_dir, request)
+    if not score or not score.get("items"):
+        return
+    required = SR.required_items(request)
+    met, total = score.get("required_met"), score.get("required_total")
+    (st.success if score.get("task_success") else st.warning)(
+        f"Task 1 checklist: **{met}/{total} required items** met"
+        f"{' — task success' if score.get('task_success') else ''} · "
+        f"{score.get('unverified_citations', 0)} unverified citations · "
+        f"{score.get('verified_court_citations', 0)} verified court citations")
+    st.dataframe(_styled(pd.DataFrame([{"item": k, "required": "yes" if k in required else "no",
+                                        "met": "PASS" if v else "MISS"} for k, v in score["items"].items()]),
+                         ["met"]), hide_index=True)
+    st.caption(f"Scored with our own labels (experiments/t1/labels.json, fixed before the runs) · "
+               f"source `{score['_source']}`")
+
+
+def render_story_run(run_dir: Path, request: str | None = None) -> None:
+    reqs = SR.requests(run_dir)
+    request = request if request in reqs else (reqs[-1] if reqs else None)
+    trace = SR.slice_trace(read_trace(run_dir), request) if request else read_trace(run_dir)
+    u = SR.usage(run_dir, request) if request else {}
+    st.divider()
+    st.subheader(f"{request or 'Request'} · {u.get('system', '')}")
     m = st.columns(5)
-    m[0].metric("Model calls", u.get("model_calls"))
-    m[1].metric("Tool calls", u.get("tool_calls"))
-    m[2].metric("Input tokens", u.get("input_tokens"))
-    m[3].metric("Output tokens", u.get("output_tokens"))
-    m[4].metric("Seconds", u.get("elapsed_seconds"))
-    arts = [x for x in stt.s["artifacts"] if x.get("request") == u.get("request")] or stt.s["artifacts"][-1:]
-    if arts:
-        art = arts[-1]
-        st.subheader(f"{art.get('title') or art['artifact_id']} - {art['artifact_id']} {art['version']} "
-                     f"(visibility {art.get('visibility')})")
-        st.markdown(art.get("content") or art.get("text") or "")
-        c = st.columns(2)
-        c[0].markdown("**Missing evidence**\n" + "\n".join(f"- {x}" for x in art.get("missing_evidence") or []))
-        c[1].markdown("**Next steps**\n" + "\n".join(f"- {x}" for x in art.get("next_steps") or []))
-        show_json("Citations (verified against the sources read)", art.get("citations"))
-    plans = [e for e in trace if e.get("kind") == "plan"]
-    st.subheader("Plan, verification and repairs")
-    st.dataframe(trace_table(plans), hide_index=True)
-    st.subheader("Tool calls and access decisions")
-    st.dataframe(trace_table(trace, ["tool", "access"]), hide_index=True)
-    st.caption(f"Run directory: {run_dir}")
+    m[0].metric("Model calls", u.get("model_calls", "—"))
+    m[1].metric("Tool calls", u.get("tool_calls", "—"))
+    m[2].metric("Input tokens", u.get("input_tokens", "—"))
+    m[3].metric("Output tokens", u.get("output_tokens", "—"))
+    m[4].metric("Seconds", f"{float(u['elapsed_seconds']):.1f}" if u.get("elapsed_seconds") else "—")
+    t_brief, t_plan, t_score, t_trace = st.tabs(["Brief", "Plan and resource choices", "Checklist score",
+                                                 "Trace"])
+    with t_brief:
+        art = SR.artifact(run_dir, request) if request else None
+        if art:
+            body = art.get("content") or art.get("text") or ""
+            if not body.lstrip().startswith("#"):
+                st.markdown(f"#### {art.get('title') or art['artifact_id']}")
+            st.caption(f"{art['artifact_id']} {art['version']} · visibility {art.get('visibility')}")
+            st.markdown(body)
+            c = st.columns(2)
+            c[0].markdown("**Missing evidence**\n" + "\n".join(f"- {x}" for x in art.get("missing_evidence") or []))
+            c[1].markdown("**Next steps**\n" + "\n".join(f"- {x}" for x in art.get("next_steps") or []))
+            show_json("Citations (verified against the sources read)", art.get("citations"))
+        else:
+            st.info("No brief was saved for this request.")
+    with t_plan:
+        render_plan(trace)
+    with t_score:
+        if SR.t1_score(run_dir, request or "") is None:
+            st.caption("Not a scored Task 1 run.")
+        render_t1_score(run_dir, request or "")
+    with t_trace:
+        st.markdown("**Plan, verification and repairs**")
+        st.dataframe(trace_table([e for e in trace if e.get("kind") == "plan"]), hide_index=True)
+        st.markdown("**Tool calls and access decisions**")
+        st.dataframe(trace_table(trace, ["tool", "access"]), hide_index=True)
+    st.caption(f"Run directory: `{run_dir.relative_to(ROOT).as_posix() if run_dir.is_relative_to(ROOT) else run_dir}`")
 
 
 def page_workflow() -> None:
@@ -358,7 +424,7 @@ def _styled(df: pd.DataFrame, cols: list[str]):
             return ""
         if v.startswith("PASS"):
             return "background-color: rgba(34,139,34,0.14); font-weight: 600"
-        if v.startswith("FAIL"):
+        if v.startswith(("FAIL", "MISS")):
             return "background-color: rgba(200,40,40,0.13); font-weight: 600"
         return ""
     return df.style.map(tint, subset=cols)

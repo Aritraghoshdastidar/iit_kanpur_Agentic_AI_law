@@ -927,3 +927,10 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 - ❌ Mistake: I overwrote the existing tests/test_ui.py (7 tests). Caught by the test count (86 vs expected 93);
   restored the scripted-replay and folder regression tests; page renders are covered by the new parametrised test.
   Full suite: 88 passed.
+- ✅ (26 Dec) Assistant page: official Task 1 runs in the saved-request picker (t1c single / plan_execute /
+  adaptive, t1y1-3 adaptive_coverage) + request selector (S01/S02 share one run folder). New
+  vaidh/ui/story_runs.py (per-request trace slice, brief, usage, Task 1 checklist score from results/t1 with our
+  own labels). Request view now has tabs: Brief · Plan and resource choices (understanding, use/skip + reason per
+  resource, steps with dependencies, ask/defer/stop, replans) · Checklist score (PASS/MISS per item) · Trace.
+  Checked with screenshots (S01 brief, S01 plan, S02 8/8). Scripted-replay UI test now deletes its run folder.
+  Full suite 90 passed.

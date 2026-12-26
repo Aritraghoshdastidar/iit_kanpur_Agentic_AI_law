@@ -77,13 +77,20 @@ def test_load_dir_pairs_first_attempt_and_retry(tmp_path):
 
 
 def test_workflow_scripted_replay_from_ui():
-    at = AppTest.from_file(APP, default_timeout=180)
-    at.run()
-    at.sidebar.radio[0].set_value("Workflow").run()
-    btn = next(b for b in at.button if b.label == "Run replay")
-    btn.click().run()
-    assert not at.exception, [e.message for e in at.exception]
-    assert any("stopped_before_E14" in c.value for c in at.code)
+    import shutil
+    t4 = B.ROOT / "runs" / "t4"
+    before = set(t4.glob("ui-*-scripted")) if t4.exists() else set()
+    try:
+        at = AppTest.from_file(APP, default_timeout=180)
+        at.run()
+        at.sidebar.radio[0].set_value("Workflow").run()
+        btn = next(b for b in at.button if b.label == "Run replay")
+        btn.click().run()
+        assert not at.exception, [e.message for e in at.exception]
+        assert any("stopped_before_E14" in c.value for c in at.code)
+    finally:                                   # the replay writes a run folder: remove what this test created
+        for d in set(t4.glob("ui-*-scripted")) - before:
+            shutil.rmtree(d, ignore_errors=True)
 
 
 def test_workflow_page_ignores_folders_without_run_state():
@@ -98,3 +105,33 @@ def test_workflow_page_ignores_folders_without_run_state():
         assert not at.exception
     finally:
         junk.rmdir()
+
+
+def test_story_runs_split_per_request():
+    from vaidh.ui import story_runs as S
+    runs = {r.path.name: r for r in S.list_runs()}
+    if "t1y1-adaptive_coverage" not in runs:
+        pytest.skip("official Task 1 runs not present")
+    d = runs["t1y1-adaptive_coverage"].path
+    assert S.requests(d) == ["S01", "S02"]
+    trace = [json.loads(x) for x in (d / "trace.jsonl").read_text(encoding="utf-8").splitlines() if x.strip()]
+    s01, s02 = S.slice_trace(trace, "S01"), S.slice_trace(trace, "S02")
+    assert s01[0]["request"] == "S01" and s02[0]["request"] == "S02" and len(s01) + len(s02) <= len(trace)
+    assert S.artifact(d, "S01")["version"] == "v1" and S.artifact(d, "S02")["version"] == "v2"
+    score = S.t1_score(d, "S01")
+    assert score["required_total"] == 9 and score["_source"].startswith("results/t1/")
+    assert "hearing_date_unknown" in S.required_items("S01")
+
+
+def test_assistant_opens_saved_task1_request_without_model_calls():
+    from vaidh.ui import story_runs as S
+    runs = [r for r in S.list_runs() if r.path.name == "t1y1-adaptive_coverage"]
+    if not runs:
+        pytest.skip("official Task 1 runs not present")
+    at = _app("Assistant")
+    run_box = next(s for s in at.selectbox if s.label == "Saved run")
+    run_box.set_value(str(runs[0].path)).run()
+    next(s for s in at.selectbox if s.label == "Request").set_value("S01").run()
+    next(b for b in at.button if b.label == "Open").click().run()
+    assert not at.exception, at.exception
+    assert any("9/9 required items" in x.value for x in at.success)

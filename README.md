@@ -44,8 +44,14 @@ Use the Python that has `requirements.txt` installed; the app stops with a clear
 
 The UI has six pages:
 - **Overview**: headline results of all five tasks, read from the saved result files, with each source path.
-- **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace. Earlier requests can
-  be reopened without model calls.
+- **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace. The official Task 1
+  runs (each approach, and the three final trials) and earlier app requests can be reopened without model calls.
+  Each request opens in four tabs:
+  - *Brief*;
+  - *Plan and resource choices*: the tools used or skipped with reasons, the steps and their dependencies, and the
+    ask / defer / stop decisions;
+  - *Checklist score*: each required item met or missed;
+  - *Trace*.
 - **Workflow**: event stream, approvals and restart. It runs live or replays the scripted run.
 - **Common benchmark**, in three modes:
   - *Single case*: one case and one system through `check.py`.
