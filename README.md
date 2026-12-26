@@ -40,12 +40,24 @@ and the swap is recorded in the trace. Prompts are versioned files in `prompts/`
 python -m streamlit run app.py
 ```
 
-The UI has five pages:
-- **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace.
+Use the Python that has `requirements.txt` installed; the app stops with a clear message if it does not.
+
+The UI has six pages:
+- **Overview**: headline results of all five tasks, read from the saved result files, with each source path.
+- **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace. Earlier requests can
+  be reopened without model calls.
 - **Workflow**: event stream, approvals and restart. It runs live or replays the scripted run.
-- **Common benchmark**: runs a case through `check.py`.
+- **Common benchmark**, in three modes:
+  - *Single case*: one case and one system through `check.py`.
+  - *All cases*: public, stress or all cases for one or both systems, one at a time, with a live pass/fail
+    table. It shows a call estimate and needs explicit consent before using the API. Optionally, a run that failed
+    with a provider error gets one retry, with the same rule for both systems; the first attempt is kept. Each
+    batch is saved in `runs/ui/batches/`.
+  - *Saved runs*: replays the official T5 matrix, any saved batch or single run with **no model calls**. Select a
+    row to see that case's verdict, answer, facts, evidence, state and trace. Use this mode for demos when the
+    provider is unreliable.
 - **Run explorer**: any saved trace.
-- **Results**: this summary.
+- **Results**: `results/results.csv` with filters, and this summary.
 
 Permissions are trusted-actor scope (matter AND visibility), and they are enforced in tools, not in prompts.
 

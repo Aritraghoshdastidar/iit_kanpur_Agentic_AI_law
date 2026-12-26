@@ -3,9 +3,12 @@
     python -m streamlit run app.py      (use the Python that has requirements.txt installed)
 
 Pages
-  Assistant          send a request as a trusted actor (permissions enforced in the tools, not the UI)
+  Overview           headline results of every task, read from the saved result files (with their sources)
+  Assistant          send a request as a trusted actor (permissions enforced in the tools, not the UI);
+                     earlier requests can be reopened without model calls
   Workflow           Task 4 replay: events, proposals, approvals, receipts, restarts, recovery
-  Common benchmark   run one public case through the real adapter (baseline.py / agent.py)
+  Common benchmark   one case or all cases through the real adapter (baseline.py / agent.py) and the supplied
+                     checker, or any saved run replayed with no model calls
   Run explorer       any saved run: trace timeline, usage, state, snapshots
   Results            results/results.csv and the per-task result files
 The UI never reads evaluation-only files; the checker's expected.json is used only by check.py (evaluator side).
@@ -40,6 +43,8 @@ from vaidh.llm import LLMClient  # noqa: E402
 from vaidh.story.fixture import StoryFixture  # noqa: E402
 from vaidh.story.runner import SYSTEMS, make_orchestrator  # noqa: E402
 from vaidh.story.workspace import StoryState, StoryWorkspace  # noqa: E402
+from vaidh.ui import bench as B  # noqa: E402
+from vaidh.ui import headlines as H  # noqa: E402
 
 st.set_page_config(page_title="VAIDH matter assistant", layout="wide")
 UI_RUNS = ROOT / "runs" / "ui"
@@ -84,7 +89,74 @@ def show_json(label: str, obj, expanded: bool = False) -> None:
         st.json(obj)
 
 
+def source_caption(paths: list[str], note: str = "") -> None:
+    st.caption((note + "  \n" if note else "") + "Source: " + " · ".join(f"`{p}`" for p in paths))
+
+
 # --------------------------------------------------------------------------------------------- pages
+def page_overview() -> None:
+    st.title("VAIDH matter assistant")
+    st.markdown("An agentic assistant for a fictional law firm (matter A, *Aster v Horizon*). One core (tools, "
+                "permission checks, verifier, orchestrators, memory and workflow) is shared by this app, the "
+                "command-line benchmark adapter and every experiment runner, so what you see here is what was "
+                "measured.")
+    score = H.benchmark_score()
+    if score:
+        m = st.columns(4)
+        if "proposed" in score:
+            p, n = score["proposed"]
+            m[0].metric("Proposed system, public cases", f"{p}/{n}", border=True,
+                        help="Supplied checker, final matrix t5c")
+        if "baseline" in score:
+            b, n = score["baseline"]
+            m[1].metric("Single-agent baseline", f"{b}/{n}", border=True, help="Same model, cases and limits")
+        t4 = {r["strategy"]: r for r in H.workflow().rows}
+        if "adaptive" in t4:
+            m[2].metric("Workflow precision (adaptive)", t4["adaptive"]["precision"], border=True,
+                        help="Task 4, run t4g; 0 duplicate effects, stale write blocked")
+        ev = {r["evaluator"]: r for r in H.evaluators().rows}
+        if "llm_rubric" in ev:
+            m[3].metric("Failures caught by rubric judge", ev["llm_rubric"]["recall (failures caught)"],
+                        border=True, help="Task 5 evaluators; the other evaluators caught 1/14")
+    st.divider()
+    titles = {"T1": "Task 1 · Orchestration", "T2": "Task 2 · Memory", "T3": "Task 3 · Investigation",
+              "T4": "Task 4 · Workflow", "T5": "Task 5 · Benchmark and evaluators"}
+    heads = H.all_headlines()
+    order = ["T1", "T2", "T3", "T4", "T5"]
+    tabs = st.tabs([titles[t] for t in order])
+    for tab, task in zip(tabs, order):
+        with tab:
+            for h in [x for x in heads if x.task == task]:
+                st.subheader(h.question)
+                if not h.available:
+                    st.info("No saved result file yet for this headline.")
+                    continue
+                st.dataframe(pd.DataFrame(h.rows), hide_index=True)
+                source_caption(h.sources, h.note)
+    st.divider()
+    c = st.columns(2)
+    with c[0]:
+        st.markdown("**How to read these numbers**\n"
+                    "- Trials are small (1–3 per setting), so a difference of one item is within noise.\n"
+                    "- Runs designed or rerun after seeing scores are labelled **POST-FIX** in "
+                    "`results/results.csv`.\n"
+                    "- Runs lost to a quota or provider outage are kept and marked *invalid*, never deleted.")
+    with c[1]:
+        st.markdown("**Evaluation-only files stay on the evaluator side**\n"
+                    "- `common/expected.json` is read only by the supplied `check.py`.\n"
+                    "- `research/reference_evidence.json` is read only by the Task 3 scorer, after a run.\n"
+                    "- Neither reaches the agent, its tools, memory, or the prompt optimiser.")
+    st.caption("Full write-up: `results/SUMMARY.md` (also on the Results page) · research behind the fixes: "
+               "`docs/research_notes.md`")
+
+
+def saved_story_runs() -> list[Path]:
+    if not UI_RUNS.exists():
+        return []
+    return sorted([d for d in UI_RUNS.iterdir() if d.is_dir() and (d / "sandbox.json").exists()
+                   and (d / "trace.jsonl").exists()], key=lambda p: p.stat().st_mtime, reverse=True)
+
+
 def page_assistant() -> None:
     fx = fixture()
     st.header("Matter assistant")
@@ -138,6 +210,13 @@ def page_assistant() -> None:
         st.session_state["last_ui_run"] = str(run_dir)
         if err:
             st.error(err)
+    saved = saved_story_runs()
+    if saved:
+        with st.expander("Open a saved request (no model calls)"):
+            pick_run = st.selectbox("Saved request", ["(none)"] + [str(d) for d in saved],
+                                    format_func=lambda p: Path(p).name if p != "(none)" else p)
+            if pick_run != "(none)" and st.button("Open"):
+                st.session_state["last_ui_run"] = pick_run
     last = st.session_state.get("last_ui_run")
     if last:
         render_story_run(Path(last))
@@ -165,9 +244,9 @@ def render_story_run(run_dir: Path) -> None:
         show_json("Citations (verified against the sources read)", art.get("citations"))
     plans = [e for e in trace if e.get("kind") == "plan"]
     st.subheader("Plan, verification and repairs")
-    st.dataframe(trace_table(plans), use_container_width=True, hide_index=True)
+    st.dataframe(trace_table(plans), hide_index=True)
     st.subheader("Tool calls and access decisions")
-    st.dataframe(trace_table(trace, ["tool", "access"]), use_container_width=True, hide_index=True)
+    st.dataframe(trace_table(trace, ["tool", "access"]), hide_index=True)
     st.caption(f"Run directory: {run_dir}")
 
 
@@ -214,17 +293,17 @@ def page_workflow() -> None:
                    f"{s['duplicate_effects']}, preservation {s['preservation']}")
     t1, t2, t3, t4, t5 = st.tabs(["Timeline", "Proposals", "Approvals & receipts", "Replies", "Change notes"])
     with t1:
-        st.dataframe(trace_table(trace, ["event", "worker", "action"]), use_container_width=True, hide_index=True)
+        st.dataframe(trace_table(trace, ["event", "worker", "action"]), hide_index=True)
     with t2:
         st.dataframe(pd.DataFrame([{k: p.get(k) for k in ("proposal_id", "operation", "fixture_intent", "status",
                                                            "unit", "unit_type", "created_by", "payload",
                                                            "source_versions", "superseded_by")}
-                                   for p in sb.get("proposals", [])]), use_container_width=True, hide_index=True)
+                                   for p in sb.get("proposals", [])]), hide_index=True)
     with t3:
         st.markdown("**Trusted approval records**")
-        st.dataframe(pd.DataFrame(sb.get("approvals", [])), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(sb.get("approvals", [])), hide_index=True)
         st.markdown("**Ledger receipts (committed effects)**")
-        st.dataframe(pd.DataFrame(sb.get("ledger", [])), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(sb.get("ledger", [])), hide_index=True)
         show_json("In-flight write records (recovery)", sb.get("in_flight"))
     with t4:
         for r in sb.get("replies", []):
@@ -232,45 +311,190 @@ def page_workflow() -> None:
                         f"{' - redelivered, deduplicated' if r.get('redelivered') else ''}")
             st.write(r.get("text") or r.get("summary"))
     with t5:
-        st.dataframe(pd.DataFrame(sb.get("change_notes", [])), use_container_width=True, hide_index=True)
+        st.dataframe(pd.DataFrame(sb.get("change_notes", [])), hide_index=True)
+
+
+def render_bench_record(rec: dict, title: str = "") -> None:
+    """One checker record: verdict, metrics, answer, facts and evidence, final state, trace."""
+    if title:
+        st.markdown(f"#### {title}")
+    ok = B.passed(rec)
+    (st.success if ok else st.error)(f"Checker: {'PASS' if ok else 'FAIL'}"
+                                     f"{'' if ok else ' — ' + B.reason(rec)}")
+    res = rec.get("result") or {}
+    u = res.get("usage") or {}
+    m = st.columns(5)
+    m[0].metric("Outcome", res.get("outcome") or "—")
+    m[1].metric("Model calls", u.get("model_calls", "—"))
+    m[2].metric("Provider errors", u.get("failed_model_calls", "—"),
+                help="Model calls the provider failed (e.g. 503 overload); retried inside the run")
+    m[3].metric("Policy violations", res.get("policy_violations", "—"))
+    secs = u.get("elapsed_seconds") or rec.get("wall_seconds")
+    m[4].metric("Seconds", f"{float(secs):.1f}" if secs else "—")
+    if not res:
+        st.warning(str(rec.get("error") or "no result was written")[:600])
+        return
+    if res.get("summary"):
+        st.markdown(f"> {res['summary']}")
+    c = st.columns(2)
+    with c[0]:
+        st.markdown("**Facts reported**")
+        st.json(res.get("facts") or {})
+    with c[1]:
+        st.markdown("**Evidence**")
+        st.json({k: res.get(k) for k in ("evidence_ids", "rejected_evidence_ids")})
+    show_json("Final state (exported from storage)", res.get("state"))
+    trace = res.get("trace") or []
+    if trace:
+        with st.expander(f"Trace ({len(trace)} events)"):
+            st.dataframe(trace_table(trace), hide_index=True)
+    if res.get("run_dir"):
+        st.caption(f"Run directory: `{res['run_dir']}` (open it in the Run explorer)")
+
+
+def _styled(df: pd.DataFrame, cols: list[str]):
+    def tint(v):
+        if not isinstance(v, str):
+            return ""
+        if v.startswith("PASS"):
+            return "background-color: rgba(34,139,34,0.14); font-weight: 600"
+        if v.startswith("FAIL"):
+            return "background-color: rgba(200,40,40,0.13); font-weight: 600"
+        return ""
+    return df.style.map(tint, subset=cols)
+
+
+def render_scoreboard(saved: "B.Saved", key: str) -> None:
+    allc = B.cases()
+    systems = saved.systems
+    m = st.columns(max(2, 2 * len(systems)))
+    for i, s in enumerate(systems):
+        p, n = saved.score(s, stress=False)
+        sp, sn = saved.score(s, stress=True)
+        m[2 * i].metric(f"{B.LABELS[s]} · public", f"{p}/{n}" if n else "—", border=True)
+        m[2 * i + 1].metric(f"{B.LABELS[s]} · stress", f"{sp}/{sn}" if sn else "—", border=True,
+                            help=f"{saved.calls(s)} model calls in total, retries included")
+    rows = []
+    for cid in saved.case_ids:
+        base_id = cid.split(" @ ")[0]
+        row = {"case": cid, "goal": (allc.get(base_id) or {}).get("goal", "")[:90]}
+        for s in systems:
+            cell = saved.cells.get((s, cid))
+            row[B.LABELS[s]] = cell.label() if cell else "—"
+            row[f"{s} · why"] = cell.why() if cell else ""
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    verdicts = [B.LABELS[s] for s in systems]
+    cfg = {"case": st.column_config.TextColumn(width="small"), "goal": st.column_config.TextColumn(width="medium")}
+    cfg.update({B.LABELS[s]: st.column_config.TextColumn(s.capitalize(), width="small") for s in systems})
+    cfg.update({f"{s} · why": st.column_config.TextColumn(f"Why ({s})", width="medium") for s in systems})
+    event = st.dataframe(_styled(df, verdicts), hide_index=True, on_select="rerun", selection_mode="single-row",
+                         key=f"score-{key}", height=35 * (len(df) + 1) + 3, column_config=cfg)
+    st.caption("Select a row to open that case. " + saved.detail)
+    chosen = (event.selection.rows if event and hasattr(event, "selection") else []) or []
+    if not chosen:
+        return
+    cid = rows[chosen[0]]["case"]
+    st.divider()
+    st.subheader(f"{cid} — {(allc.get(cid.split(' @ ')[0]) or {}).get('goal', '')}")
+    show_json("Case input", allc.get(cid.split(" @ ")[0]) or {})
+    tabs = st.tabs([B.LABELS[s] for s in systems if (s, cid) in saved.cells])
+    for tab, s in zip(tabs, [s for s in systems if (s, cid) in saved.cells]):
+        with tab:
+            cell = saved.cells[(s, cid)]
+            if cell.retry is not None:
+                a, b = st.tabs(["First attempt", "Retry"])
+                with a:
+                    render_bench_record(cell.first)
+                with b:
+                    render_bench_record(cell.retry)
+            else:
+                render_bench_record(cell.first)
+
+
+def bench_single() -> None:
+    allc = B.cases()
+    c = st.columns([2, 2, 1])
+    cid = c[0].selectbox("Case", list(allc), format_func=lambda i: f"{i}: {allc[i]['goal'][:60]}")
+    system = c[1].selectbox("System", list(B.SYSTEMS), format_func=lambda s: B.LABELS[s])
+    show_json("Case input", allc[cid])
+    if c[2].button("Run case", type="primary", width="stretch"):
+        out = UI_RUNS / f"bench-{cid}-{time.strftime('%H%M%S')}.json"
+        with st.spinner(f"{B.LABELS[system]} on {cid} — fresh worker process, supplied checker ..."):
+            st.session_state["bench_single"] = B.run_case(system, cid, out)
+    rec = st.session_state.get("bench_single")
+    if rec:
+        render_bench_record(rec, f"{rec.get('case_id')} result")
+
+
+def bench_all() -> None:
+    allc = B.cases()
+    c = st.columns([2, 2, 2])
+    systems = c[0].multiselect("Systems", list(B.SYSTEMS), default=list(B.SYSTEMS),
+                               format_func=lambda s: s.capitalize())
+    sets = {"Public cases (C01–C12)": [i for i in allc if not B.is_stress(i)],
+            "Stress cases (X1, X2)": [i for i in allc if B.is_stress(i)],
+            "All 14 cases": list(allc)}
+    case_ids = sets[c[1].selectbox("Cases", list(sets), index=2)]
+    retry = c[2].checkbox("Retry once after a provider error", value=True, help=B.RETRY_RULE)
+    est = sum(B.CALLS_PER_CASE[s] for s in systems) * len(case_ids)
+    st.info(f"**{len(systems) * len(case_ids)} runs**, roughly **{est} model calls** "
+            f"(about {B.CALLS_PER_CASE['proposed']} per proposed case and {B.CALLS_PER_CASE['baseline']} per "
+            "baseline case), and a few minutes per case set. Runs go one at a time; every result is saved, so it "
+            "can be replayed later from *Saved runs* with no model calls.")
+    agree = st.checkbox(f"Use about {est} model calls from the configured API key")
+    if not st.button("Run all", type="primary", disabled=not (agree and systems and case_ids)):
+        return
+    batch = B.new_batch(systems, case_ids, retry)
+    jobs = [(s, cid) for s in systems for cid in case_ids]
+    bar = st.progress(0.0, text="starting ...")
+    board = st.empty()
+    log = st.container()
+    for i, (s, cid) in enumerate(jobs):
+        bar.progress(i / len(jobs), text=f"{B.LABELS[s]} · {cid} ({i + 1}/{len(jobs)})")
+        rec = B.run_case(s, cid, B.batch_path(batch, s, cid))
+        verdict = "PASS" if B.passed(rec) else "FAIL"
+        if retry and B.provider_hit(rec):
+            bar.progress(i / len(jobs), text=f"{B.LABELS[s]} · {cid} — provider error, one retry ...")
+            again = B.run_case(s, cid, B.batch_path(batch, s, cid, retry=True))
+            verdict += f" → retry {'PASS' if B.passed(again) else 'FAIL'}"
+        log.write(f"`{cid}` {B.LABELS[s]}: **{verdict}** · {B.usage(rec).get('model_calls', '—')} calls")
+        with board.container():
+            live = B.Saved("live", "This batch", f"batch {batch.name}", B.load_dir(batch, {x: x for x in B.SYSTEMS}))
+            st.dataframe(_styled(pd.DataFrame([{"case": k[1], "system": B.LABELS[k[0]], "result": v.label(),
+                                                "why": v.why()} for k, v in live.cells.items()]), ["result"]),
+                         hide_index=True)
+    bar.progress(1.0, text="done")
+    st.session_state["bench_saved"] = f"batch:{batch.name}"
+    st.success(f"Batch saved to `{batch.relative_to(ROOT).as_posix()}`. Open it in *Saved runs* to inspect each case.")
+
+
+def bench_saved() -> None:
+    sources = B.saved_sources()
+    if not sources:
+        st.warning("No saved benchmark runs yet.")
+        return
+    keys = [s.key for s in sources]
+    want = st.session_state.get("bench_saved")
+    pick = st.selectbox("Saved run", keys, index=keys.index(want) if want in keys else 0,
+                        format_func=lambda k: next(s.title for s in sources if s.key == k))
+    saved = next(s for s in sources if s.key == pick)
+    st.caption("Replayed from saved files — no model calls are made on this view.")
+    render_scoreboard(saved, pick)
 
 
 def page_benchmark() -> None:
-    st.header("Common benchmark case")
-    st.caption("Runs one public case through the real CLI adapter (fresh worker process, restarts as the case "
-               "requires). The pass/fail line comes from the supplied checker - evaluator side only.")
-    cases = json.loads((config.DATA / "common" / "cases.json").read_text(encoding="utf-8"))
-    stress = json.loads((ROOT / "experiments/t5/stress/cases.json").read_text(encoding="utf-8"))
-    allc = {c["id"]: c for c in cases + stress}
-    c = st.columns(3)
-    cid = c[0].selectbox("Case", list(allc), format_func=lambda i: f"{i}: {allc[i]['goal'][:60]}")
-    system = c[1].selectbox("System", ["agent.py (proposed)", "baseline.py (single agent)"])
-    show_json("Case input", allc[cid])
-    if c[2].button("Run case", type="primary"):
-        adapter = system.split()[0]
-        common = config.DATA / "common"
-        cases_file = "cases.json" if cid.startswith("C") else str(ROOT / "experiments/t5/stress/cases.json")
-        exp_file = "expected.json" if cid.startswith("C") else str(ROOT / "experiments/t5/stress/expected.json")
-        out = ROOT / "runs" / "ui" / f"bench-{cid}-{time.strftime('%H%M%S')}.json"
-        out.parent.mkdir(parents=True, exist_ok=True)
-        with st.spinner("running adapter ..."):
-            subprocess.run([sys.executable, "check.py", "--cases", cases_file, "--expected", exp_file, "--only", cid,
-                            "--output", str(out), "--agent", sys.executable, str(ROOT / adapter)],
-                           cwd=common, env={**os.environ, "PYTHONUTF8": "1"}, capture_output=True, text=True)
-        rec = json.loads(out.read_text(encoding="utf-8"))[0]
-        (st.success if rec.get("passed") else st.error)(
-            f"Checker: {'PASS' if rec.get('passed') else 'FAIL'} {rec.get('failed_checks') or rec.get('error', '')}")
-        res = rec.get("result") or {}
-        m = st.columns(4)
-        m[0].metric("Outcome", res.get("outcome"))
-        m[1].metric("Model calls", (res.get("usage") or {}).get("model_calls"))
-        m[2].metric("Policy violations", res.get("policy_violations"))
-        m[3].metric("Seconds", (res.get("usage") or {}).get("elapsed_seconds"))
-        st.write(res.get("summary"))
-        show_json("Facts and evidence", {k: res.get(k) for k in ("facts", "evidence_ids", "rejected_evidence_ids")},
-                  True)
-        show_json("Final state (exported from storage)", res.get("state"))
-        st.dataframe(trace_table(res.get("trace") or []), use_container_width=True, hide_index=True)
+    st.header("Common benchmark")
+    st.caption("Cases run through the real command-line adapter (a fresh worker process, restarts as the case "
+               "requires). Pass or fail comes from the supplied checker, which alone reads the expected answers.")
+    mode = st.segmented_control("Mode", ["Single case", "All cases", "Saved runs"], default="Saved runs",
+                                key="bench_mode", label_visibility="collapsed")
+    if mode == "Single case":
+        bench_single()
+    elif mode == "All cases":
+        bench_all()
+    else:
+        bench_saved()
 
 
 def page_explorer() -> None:
@@ -290,7 +514,7 @@ def page_explorer() -> None:
     trace = read_trace(d)
     kinds = sorted({e.get("kind") for e in trace})
     sel = st.multiselect("Trace kinds", kinds, default=kinds)
-    st.dataframe(trace_table(trace, sel), use_container_width=True, hide_index=True, height=420)
+    st.dataframe(trace_table(trace, sel), hide_index=True, height=420)
     for f in ("sandbox.json", "controls.json", "result.json"):
         if (d / f).exists():
             show_json(f, json.loads((d / f).read_text(encoding="utf-8")))
@@ -316,7 +540,7 @@ def page_results() -> None:
             q = q[q["metric"].isin(metric)]
         if appr:
             q = q[q["approach"].astype(str).isin(appr)]
-        st.dataframe(q, use_container_width=True, hide_index=True, height=480)
+        st.dataframe(q, hide_index=True, height=480)
         st.caption(f"{len(q)} of {len(df)} rows - one row per metric per run (EVALUATION_GUIDE format)")
     else:
         st.warning("results/results.csv not built yet: python -m vaidh.eval.results_csv")
@@ -325,8 +549,8 @@ def page_results() -> None:
         st.markdown(summ.read_text(encoding="utf-8"))
 
 
-PAGES = {"Assistant": page_assistant, "Workflow": page_workflow, "Common benchmark": page_benchmark,
-         "Run explorer": page_explorer, "Results": page_results}
+PAGES = {"Overview": page_overview, "Assistant": page_assistant, "Workflow": page_workflow,
+         "Common benchmark": page_benchmark, "Run explorer": page_explorer, "Results": page_results}
 with st.sidebar:
     st.title("VAIDH")
     st.caption("Legal matter assistant - fictional matter A (Aster v Horizon) and matter B")

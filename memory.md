@@ -907,3 +907,23 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 - ✅ Result: proposed **12/12 public, 2/2 stress** (C06, X2 pass on retry). Baseline **6/12 public, 1/2 stress**:
   no baseline retry passed (C01 C09 C11 X2 same failed checks again; C07 now only `outcome`; C06 retry timed out,
   first attempt was a real rejected_evidence_ids fail). Matches t5c (12/12 vs 6/12). Summary runs/ui/all/summary.json.
+
+## 10. UI upgrade (26 Dec)
+
+- User asked for (1) a home page with headline results, (2) a "Run all cases" button, (3) replay of saved runs
+  with no API calls, "done professionally".
+- ✅ New `vaidh/ui/` package (plain functions, no Streamlit import, unit-tested):
+  `headlines.py` reads every Overview number from the saved result files and returns its source paths
+  (t5c, t1c/t1y, t2e + v2, t3a/b/e/f, t4g, evaluators); `bench.py` runs a case through check.py, saves batches
+  (runs/ui/batches/<ts>/ + manifest with the retry rule), applies the one-retry-after-provider-error rule, and loads
+  saved sources (UI batches, the 24 Dec all-case run, official t5c matrix, single UI runs).
+- ✅ app.py: Overview page (metric cards + per-task tables with sources + honesty notes); Common benchmark page
+  with Single case / All cases (estimate + consent checkbox, progress bar, live table) / Saved runs (default;
+  scoreboard with PASS/FAIL tints, row select -> per-system tabs, first attempt vs retry); Assistant page can
+  reopen saved requests. Deprecated use_container_width removed.
+- ✅ Checked visually with headless Chromium screenshots (playwright-core in the scratchpad only): fixed table
+  cut-off at 10 rows, truncated headers/chips, truncated case title, 3-decimal seconds.
+- ✅ Live check through the app (AppTest): proposed on X1 + X2 -> PASS/PASS, 8 calls, batch 20261226-100818.
+- ❌ Mistake: I overwrote the existing tests/test_ui.py (7 tests). Caught by the test count (86 vs expected 93);
+  restored the scripted-replay and folder regression tests; page renders are covered by the new parametrised test.
+  Full suite: 88 passed.

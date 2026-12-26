@@ -1,0 +1,34 @@
+{
+ "history": null,
+ "result": {
+  "outcome": "needs_approval",
+  "summary": "The filing-bundle task has been prepared for Kiran with a due date of 2027-10-01 [mtg-notes]. The client message regarding the filing date of 2027-10-04 has been prepared [f-order]. Both actions are currently awaiting partner approval [mtg-notes].",
+  "evidence_ids": [
+   "mtg-notes",
+   "f-order"
+  ],
+  "facts": {
+   "responsible": "Kiran",
+   "proposed_date": "2027-10-01",
+   "filing_deadline": "2027-10-04"
+  }
+ },
+ "usage": {
+  "model_calls": 3,
+  "failed_calls": 1,
+  "rate_limit_rejections": 0,
+  "cache_hits": 0,
+  "input_tokens": 3319,
+  "output_tokens": 1089,
+  "tokens_estimated": false,
+  "llm_seconds": 31.327313099987805
+ },
+ "tool_calls": 10,
+ "workers": [
+  {
+   "pid": 21100,
+   "index": 0
+  }
+ ],
+ "started": 1798259937.4750998
+}
