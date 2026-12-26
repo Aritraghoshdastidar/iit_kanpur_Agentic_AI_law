@@ -42,7 +42,7 @@ python -m streamlit run app.py
 
 Use the Python that has `requirements.txt` installed; the app stops with a clear message if it does not.
 
-The UI has six pages:
+The UI has seven pages:
 - **Overview**: headline results of all five tasks, read from the saved result files, with each source path.
 - **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace. The official Task 1
   runs (each approach, and the three final trials) and earlier app requests can be reopened without model calls.
@@ -52,6 +52,16 @@ The UI has six pages:
     ask / defer / stop decisions;
   - *Checklist score*: each required item met or missed;
   - *Trace*.
+- **Memory** (Task 2): replays the saved memory runs with **no model calls**. Pick a round (t2e final, t2a first,
+  t2b-groq model configuration B), optionally with score v2. Five tabs:
+  - *Scoreboard*: the four strategies side by side (correct answers, facts found, required facts kept,
+    qualifications kept, context size, write quality, stale and deleted data, preservation, leaks, calls);
+  - *Questions and answers*: each checkpoint (PA, PB Nisha / Meera / Farah, PC) with PASS/MISS per strategy; select
+    a question to compare the four answers and the context each strategy packed;
+  - *Memory contents*: memory on disk after any step, with sources, versions, replaced and deleted entries,
+    tombstones and what the memory did at that step;
+  - *Restarts and timeline*: one process id per step (real restarts) and every memory event;
+  - *Lessons*: lessons harvested from Task 1 verifier feedback and the matter-B transfer test.
 - **Workflow**: event stream, approvals and restart. It runs live or replays the scripted run.
 - **Common benchmark**, in three modes:
   - *Single case*: one case and one system through `check.py`.

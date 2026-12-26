@@ -8,6 +8,7 @@ import pytest
 
 from vaidh.ui import bench as B
 from vaidh.ui import headlines as H
+from vaidh.ui import memory_runs as M
 
 pytest.importorskip("streamlit")
 from streamlit.testing.v1 import AppTest  # noqa: E402
@@ -22,7 +23,7 @@ def _app(page: str) -> AppTest:
     return at
 
 
-@pytest.mark.parametrize("page", ["Overview", "Assistant", "Workflow", "Common benchmark", "Run explorer",
+@pytest.mark.parametrize("page", ["Overview", "Assistant", "Memory", "Workflow", "Common benchmark", "Run explorer",
                                   "Results"])
 def test_every_page_renders(page):
     at = _app(page)
@@ -135,3 +136,38 @@ def test_assistant_opens_saved_task1_request_without_model_calls():
     next(b for b in at.button if b.label == "Open").click().run()
     assert not at.exception, at.exception
     assert any("9/9 required items" in x.value for x in at.success)
+
+
+def test_memory_scoreboard_and_answers_come_from_saved_files():
+    res = M.results("t2e")
+    if not res:
+        pytest.skip("no saved Task 2 results")
+    board = {r["strategy"]: r for r in M.scoreboard(res)}
+    raw = res["versioned"]["answer_accuracy"]
+    assert board[M.LABELS["versioned"]]["correct"] == f"{raw['correct']}/{raw['total']}"
+    rows, cols = M.question_rows(res, "PA")
+    assert len(rows) == len(res["versioned"]["probes"]["PA"]["questions"])
+    assert set(cols) == {M.SHORT[s] for s in res}
+    assert set(rows[0]["answers"]) == set(res)
+    assert all(r[c].startswith(("PASS", "MISS", "—")) for r in rows for c in cols)
+
+
+def test_memory_views_show_versions_and_tombstone():
+    res = M.results("t2e")
+    if "versioned" not in res:
+        pytest.skip("no saved versioned run")
+    final = M.memory_at(res["versioned"])
+    assert final.kind == "items" and final.tombstones
+    assert {"superseded", "deleted"} <= {r["status"] for r in final.rows}
+    pids = [r["process id"] for r in M.steps(res["versioned"])]
+    assert len(pids) == len(set(pids)) == len(res["versioned"]["restarts"])     # one fresh process per step
+    assert any(e["event"] == "item_rejected" for e in M.memory_events(res["versioned"], "X1R"))
+
+
+def test_memory_page_switches_round_and_tabs_without_errors():
+    at = _app("Memory")
+    assert not at.exception, at.exception
+    for tag in M.rounds():
+        at.selectbox(key="mem_round").set_value(tag).run()
+        assert not at.exception, (tag, at.exception)
+    assert not [b for b in at.button if b.type == "primary"]                     # nothing live on this page

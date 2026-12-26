@@ -934,3 +934,14 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   resource, steps with dependencies, ask/defer/stop, replans) · Checklist score (PASS/MISS per item) · Trace.
   Checked with screenshots (S01 brief, S01 plan, S02 8/8). Scripted-replay UI test now deletes its run folder.
   Full suite 90 passed.
+- ✅ (26 Dec) New **Memory** page (Task 2), user: "yes add the memory page". New vaidh/ui/memory_runs.py
+  (read-only: results/t2/<tag>.json for verdicts, runs/t2/<run>/probes, memory.json, snapshots, trace.jsonl).
+  Tabs: Scoreboard (measures x strategies, deleted-data PASS/FAIL tint) · Questions and answers (checkpoint chips,
+  PASS/MISS per strategy with short reason, row select -> four answers side by side + packed context) · Memory
+  contents (strategy + step slider; items with source/rank/version/visibility, replaced/deleted styling,
+  tombstones, events at that step) · Restarts and timeline (12 steps, 12 distinct pids) · Lessons (experiences,
+  kept lessons, transfer test). Rounds t2e / t2a / t2b-groq, score v2 toggle for t2e.
+  Screenshot fixes: tables too wide (scoreboard turned to measures x strategies, answers moved to cards), MISS
+  reasons truncated (shortened + legend), tabs pushed below the fold (scoreboard moved into a tab), memory table
+  cut at 11 rows (height fits rows). Note: a running Streamlit server keeps the old vaidh.ui module in memory;
+  restart it after editing modules. 3 new tests; full suite 94 passed.

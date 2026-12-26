@@ -6,6 +6,8 @@ Pages
   Overview           headline results of every task, read from the saved result files (with their sources)
   Assistant          send a request as a trusted actor (permissions enforced in the tools, not the UI);
                      earlier requests can be reopened without model calls
+  Memory             Task 2 replay: four memory strategies, answers per checkpoint, memory contents with versions
+                     and tombstones, restarts (process ids) and the lessons transfer test
   Workflow           Task 4 replay: events, proposals, approvals, receipts, restarts, recovery
   Common benchmark   one case or all cases through the real adapter (baseline.py / agent.py) and the supplied
                      checker, or any saved run replayed with no model calls
@@ -45,6 +47,7 @@ from vaidh.story.runner import SYSTEMS, make_orchestrator  # noqa: E402
 from vaidh.story.workspace import StoryState, StoryWorkspace  # noqa: E402
 from vaidh.ui import bench as B  # noqa: E402
 from vaidh.ui import headlines as H  # noqa: E402
+from vaidh.ui import memory_runs as M  # noqa: E402
 from vaidh.ui import story_runs as SR  # noqa: E402
 
 st.set_page_config(page_title="VAIDH matter assistant", layout="wide")
@@ -563,6 +566,182 @@ def page_benchmark() -> None:
         bench_saved()
 
 
+def memory_questions(res: dict) -> None:
+    probe = st.segmented_control("Checkpoint", list(M.PROBES), default="PA", key="mem_probe",
+                                 format_func=lambda p: M.PROBES[p].split(" (")[0])
+    probe = probe or "PA"
+    st.caption(M.PROBES[probe] + ". Each strategy answered from the context it packed itself, inside the same "
+               "1000-token budget and with the same answering prompt.")
+    rows, cols = M.question_rows(res, probe)
+    if not rows:
+        st.info("No saved answers for this checkpoint.")
+        return
+    df = pd.DataFrame([{k: v for k, v in r.items() if k != "answers"} for r in rows])
+    cfg = {"id": st.column_config.TextColumn(width="small"), "question": st.column_config.TextColumn(width="large")}
+    cfg.update({c: st.column_config.TextColumn(width="small") for c in cols})
+    st.caption("MISS · value = wrong or missing value · detail = a required detail absent · stale / misleading / "
+               "pollution / forbidden = the trap the answer fell into")
+    event = st.dataframe(_styled(df, cols), hide_index=True, column_config=cfg, on_select="rerun",
+                         selection_mode="single-row", key=f"mem_q_{probe}", height=35 * (len(df) + 1) + 3)
+    chosen = (event.selection.rows if event and hasattr(event, "selection") else []) or [0]
+    r = rows[chosen[0]]
+    st.markdown(f"**{r['id']} · {r['question']}**")
+    st.caption("Select another row to compare its answers.")
+    boxes = st.columns(len(res))
+    for box, (s, rec) in zip(boxes, res.items()):
+        ans = r["answers"].get(s) or {}
+        v = r.get(M.SHORT[s], "—")
+        with box.container(border=True):
+            st.markdown(f"**{M.LABELS[s]}**  \n" + (":green[PASS]" if v.startswith("PASS") else f":red[{v}]"))
+            st.write(ans.get("value") or "—")
+            if ans.get("note"):
+                st.caption(ans["note"])
+            if ans.get("sources"):
+                st.caption("Sources: " + ", ".join(ans["sources"]))
+    with st.expander("What each strategy put in front of the model for this checkpoint"):
+        tabs = st.tabs([M.LABELS[s] for s in res])
+        for tab, (s, rec) in zip(tabs, res.items()):
+            with tab:
+                ctx = M.context(rec, probe)
+                st.caption(f"{ctx.get('tokens', '—')} context tokens · items used: "
+                           f"{', '.join(ctx.get('refs') or []) or '—'}")
+                st.code(ctx.get("text", ""), language=None, wrap_lines=True)
+
+
+def memory_contents(res: dict) -> None:
+    c = st.columns([1, 2])
+    s = c[0].selectbox("Strategy", list(res), index=len(res) - 1, format_func=lambda x: M.LABELS[x],
+                       key="mem_strategy")
+    rec = res[s]
+    snaps = M.snapshots(rec)
+    if not snaps:
+        st.info("This run saved no memory snapshots.")
+        return
+    snap = c[1].select_slider("Memory after step", snaps, value=snaps[-1], key=f"mem_snap_{s}",
+                              format_func=lambda n: n.split("-", 1)[-1])
+    step = snap.split("-", 1)[-1]
+    st.markdown(f"**{step}** — {M.STEPS.get(step, '')}")
+    view = M.memory_at(rec, snap)
+    st.caption(f"Memory on disk after this step: {view.size}. This is the only thing the next process "
+               "inherits.")
+    df = pd.DataFrame(view.rows)
+    if view.kind in ("items", "notes") and not df.empty:
+        show_all = st.toggle("Show replaced and deleted entries", value=True, key=f"mem_all_{s}")
+        if not show_all:
+            df = df[df["status"] == "active"]
+
+        def tint(v):
+            return {"superseded": "color: #8a6d00", "deleted": "color: #b03030; text-decoration: line-through"
+                    }.get(v, "")
+        st.dataframe(df.style.map(tint, subset=["status"]), hide_index=True,
+                     height=min(35 * (len(df) + 1) + 3, 950))
+    elif view.kind == "summaries":
+        for r in view.rows:
+            st.markdown(f"**Matter {r['matter']} summary**")
+            st.code(r["text"], language=None, wrap_lines=True)
+    else:
+        st.dataframe(df, hide_index=True, height=420)
+    if view.tombstones:
+        st.markdown("**Tombstones** — deleted data that must not come back")
+        st.dataframe(pd.DataFrame([{"target": t.get("target"), "keys": ", ".join(t.get("keys") or []),
+                                    "patterns": len(t.get("patterns") or []), "deleted by": t.get("by"),
+                                    "step": t.get("session")} for t in view.tombstones]), hide_index=True)
+    ev = M.memory_events(rec, step)
+    if ev:
+        st.markdown(f"**What the memory did at {step}**")
+        st.dataframe(pd.DataFrame(ev), hide_index=True)
+
+
+def memory_timeline(res: dict) -> None:
+    s = st.selectbox("Strategy", list(res), index=len(res) - 1, format_func=lambda x: M.LABELS[x],
+                     key="mem_tl_strategy")
+    rows = M.steps(res[s])
+    if not rows:
+        st.info("No step records in this run.")
+        return
+    pids = {r["process id"] for r in rows}
+    m = st.columns(3)
+    m[0].metric("Steps", len(rows), border=True)
+    m[1].metric("Distinct process ids", len(pids), border=True,
+                help="Each step ran in a new process: memory survives only through what was saved to disk")
+    m[2].metric("Model calls", sum(r["model calls"] or 0 for r in rows), border=True)
+    st.dataframe(pd.DataFrame(rows), hide_index=True, height=35 * (len(rows) + 1) + 3)
+    ev = M.memory_events(res[s])
+    if ev:
+        with st.expander(f"Every memory event in this run ({len(ev)})"):
+            st.dataframe(pd.DataFrame(ev), hide_index=True)
+
+
+def memory_lessons() -> None:
+    L = M.lessons()
+    if not L:
+        st.info("results/t2/lessons.json not found.")
+        return
+    st.markdown("Lessons are harvested from the **verifier's feedback in earlier Task 1 runs**, never from labels. "
+                "A problem type that recurred at least twice becomes one general lesson; a code filter rejects any "
+                "lesson containing digits, dates, names or ids, so a lesson cannot carry an old answer forward.")
+    exp = L.get("experiences") or {}
+    st.dataframe(pd.DataFrame([{"problem type": k, "occurrences": v.get("occurrences"), "runs": len(v.get("runs") or []),
+                                "fixed later": v.get("fixed"), "still present at save": v.get("unresolved")}
+                               for k, v in exp.items()]), hide_index=True)
+    st.markdown("**Lessons kept**")
+    st.dataframe(pd.DataFrame([{"lesson": x.get("lesson_id"), "text": x.get("text"), "why kept": x.get("why_kept"),
+                                "source runs": len(x.get("source_executions") or [])}
+                               for x in L.get("lessons") or []]), hide_index=True,
+                 column_config={"text": st.column_config.TextColumn(width="large")})
+    if L.get("rejected"):
+        show_json("Lessons rejected by the copy filter", L["rejected"])
+    tr = M.lesson_transfer()
+    if tr:
+        st.markdown("**Transfer test** — an unfamiliar matter-B request (Farah), with and without the lessons")
+        st.dataframe(pd.DataFrame(tr), hide_index=True)
+        st.caption("Same checklist score both ways: no measurable benefit, at one extra call and more input tokens. "
+                   "Both runs carried a matter-A idea (no-dues certificate) into matter B — a contamination risk, "
+                   "not a lesson effect.")
+    source_caption(["results/t2/lessons.json", "results/t2/lessons-trial1.out", "runs/t2/lessons-*"])
+
+
+def page_memory() -> None:
+    st.header("Memory (Task 2)")
+    st.caption("Four memory strategies fed the same sessions, then questioned at checkpoints by different people. "
+               "Replayed from saved runs — no model calls are made on this page.")
+    tags = M.rounds()
+    if not tags:
+        st.warning("No saved Task 2 results in results/t2.")
+        return
+    c = st.columns([3, 1])
+    tag = c[0].selectbox("Run", tags, format_func=lambda t: M.ROUNDS[t][0], key="mem_round")
+    v2 = c[1].toggle("Score v2", value=False, disabled=not M.has_v2(tag), key="mem_v2",
+                     help="POST-FIX scorer: ISO dates in answers (2026-04-23) are read as dates before matching. "
+                          "No new model calls.")
+    res = M.results(tag, v2)
+    st.caption(M.ROUNDS[tag][1])
+    with st.expander("How the test runs (same schedule for every strategy)"):
+        st.dataframe(pd.DataFrame([{"step": k, "what arrives": v} for k, v in M.STEPS.items()]), hide_index=True,
+                     height=35 * (len(M.STEPS) + 1) + 3)
+        st.caption("Each step is a fresh process (a real restart). Steps starting with X are our own declared "
+                   "stress inputs (experiments/t2/custom_sessions.json); the rest come from the supplied story.")
+    tabs = st.tabs(["Scoreboard", "Questions and answers", "Memory contents", "Restarts and timeline", "Lessons"])
+    with tabs[0]:
+        board = pd.DataFrame(M.scoreboard_by_measure(res))
+        st.dataframe(_styled(board, [c for c in board.columns if c != "measure"]), hide_index=True,
+                     height=35 * (len(board) + 1) + 3,
+                     column_config={"measure": st.column_config.TextColumn(width="medium")})
+        source_caption([M.result_path(tag, v2)], "correct = answers right out of 21 · facts found = needed facts "
+                       "present in the packed context · required kept = facts still in memory at PA · "
+                       "qualifications kept = adverse qualifiers that survived (e.g. bank material still being "
+                       "checked) · context ratio = context tokens ÷ all history the asker may see · unaffected "
+                       "kept = valid answers kept after the corrections and the deletion")
+    with tabs[1]:
+        memory_questions(res)
+    with tabs[2]:
+        memory_contents(res)
+    with tabs[3]:
+        memory_timeline(res)
+    with tabs[4]:
+        memory_lessons()
+
+
 def page_explorer() -> None:
     st.header("Run explorer")
     groups = {"story (Task 1)": "runs/story", "memory (Task 2)": "runs/t2", "research (Task 3)": "runs/t3",
@@ -615,7 +794,7 @@ def page_results() -> None:
         st.markdown(summ.read_text(encoding="utf-8"))
 
 
-PAGES = {"Overview": page_overview, "Assistant": page_assistant, "Workflow": page_workflow,
+PAGES = {"Overview": page_overview, "Assistant": page_assistant, "Memory": page_memory, "Workflow": page_workflow,
          "Common benchmark": page_benchmark, "Run explorer": page_explorer, "Results": page_results}
 with st.sidebar:
     st.title("VAIDH")
