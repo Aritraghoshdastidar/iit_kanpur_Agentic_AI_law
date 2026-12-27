@@ -18,7 +18,7 @@ one core package (`vaidh/`).
 
 | level | needs | time | command | what it shows |
 |---|---|---|---|---|
-| 1. verify | data pack, no API key | ~30 s (+75 s tests) | `python scripts/verify_offline.py --tests` | every committed result is re-derived from the committed raw runs by the task's own scorer; `results.csv` rebuilds byte-identically; every trace path exists; reported model calls match the raw call logs |
+| 1. verify | data pack, no API key | ~30 s (+75 s tests) | `python scripts/verify_offline.py --tests` | every committed result is re-derived from the committed raw runs by the task's own scorer; `results.csv` rebuilds identically; every trace path exists; reported model calls match the raw call logs |
 | 2. smoke | data pack, no API key | ~10 s | `python scripts/smoke_offline.py` | the real pipelines (worker processes, restarts, approvals, memory store, the supplied `check.py`) run end to end with a deterministic scripted model |
 | 3. rerun live | data pack + free Gemini key | 3–15 min per task | `bash experiments/<task>/run.sh <new tag>` | new runs with the live model, scored by the same scorers (table below) |
 

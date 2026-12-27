@@ -27,10 +27,20 @@ def _j(p) -> object:
 
 
 def _rel(p) -> str:
+    """Repository-relative path. The checker's output files record absolute run folders from the machine that ran
+    them, so a path outside this checkout is re-anchored at its runs/ or results/ component when that exists here."""
+    s = str(p).replace("\\", "/")
     try:
-        return str(Path(p).resolve().relative_to(config.ROOT)).replace("\\", "/")
+        return str(Path(s).resolve().relative_to(config.ROOT)).replace("\\", "/")
     except (ValueError, OSError):
-        return str(p)
+        pass
+    parts = s.split("/")
+    for anchor in ("runs", "results"):
+        if anchor in parts:
+            cand = "/".join(parts[parts.index(anchor):])
+            if (config.ROOT / cand).exists():
+                return cand
+    return s
 
 
 def _kept(rel: str) -> str:

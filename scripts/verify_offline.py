@@ -7,7 +7,7 @@ What it does:
   1. copies every saved run that a result file was scored from into a temporary folder, re-runs the
      task's own scorer there (the committed run folders are never touched) and compares every scored
      field with the committed result file;
-  2. rebuilds results/results.csv into a temporary file and compares it byte for byte;
+  2. rebuilds results/results.csv into a temporary file and compares it line for line (line endings normalised);
   3. checks that every raw_trace_path in results.csv exists;
   4. recomputes the final common-benchmark headline (t5c) from the checker's own output files and checks
      the reported model calls against the raw llm_calls.jsonl logs;
@@ -20,7 +20,6 @@ from __future__ import annotations
 
 import argparse
 import collections
-import filecmp
 import glob
 import json
 import os
@@ -48,6 +47,12 @@ def load(p: Path):
 
 def norm(p: str) -> str:
     return str(p).replace("\\", "/")
+
+
+def local(p: str) -> Path:
+    """A run folder recorded as an absolute path on another machine, re-anchored at its runs/ component here."""
+    parts = norm(p).split("/")
+    return ROOT.joinpath(*parts[parts.index("runs"):]) if "runs" in parts else ROOT / norm(p)
 
 
 def key(x: dict) -> tuple:
@@ -148,9 +153,15 @@ def rebuild_csv(tmp: Path) -> None:
     if p.returncode != 0:
         add("results.csv rebuild", False, p.stderr.strip()[-300:])
         return
-    same = filecmp.cmp(out, ROOT / "results/results.csv", shallow=False)
-    n = sum(1 for _ in out.open(encoding="utf-8")) - 1
-    add("results.csv rebuild", same, f"{n} rows, " + ("byte-identical to the committed file" if same else "DIFFERS"))
+    fresh = out.read_bytes().replace(b"\r\n", b"\n")
+    committed = (ROOT / "results/results.csv").read_bytes().replace(b"\r\n", b"\n")
+    n = fresh.count(b"\n") - 1
+    detail = "identical to the committed file (line endings normalised)"
+    if fresh != committed:
+        a_, b_ = committed.decode("utf-8").splitlines(), fresh.decode("utf-8").splitlines()
+        bad = [i + 1 for i, (x, y) in enumerate(zip(a_, b_)) if x != y]
+        detail = f"DIFFERS: {len(bad)} lines, first at line {bad[0] if bad else min(len(a_), len(b_)) + 1}"
+    add("results.csv rebuild", fresh == committed, f"{n} rows, {detail}")
 
 
 def trace_paths() -> None:
@@ -174,12 +185,12 @@ def headline() -> None:
         for r in recs:
             res = r.get("result") or {}
             rd, us = res.get("run_dir"), res.get("usage") or {}
-            log = ROOT / norm(rd) / "llm_calls.jsonl" if rd else None
+            log = local(rd) / "llm_calls.jsonl" if rd else None
             if log and log.exists():
                 checked += 1
                 n = sum(1 for line in log.open(encoding="utf-8") if line.strip())
                 logged += n == (us.get("model_calls") or 0) - (us.get("failed_model_calls") or 0)
-        add(f"T5 common t5c {system}", passed == expect and logged == checked,
+        add(f"T5 common t5c {system}", passed == expect and logged == checked == len(recs),
             f"{passed}/{len(recs)} passed (expected {expect}/12), {calls} model calls, {tin / 1000:.1f}K input tokens; "
             f"reported calls minus failed attempts = calls in raw llm_calls.jsonl for {logged}/{checked} runs")
 

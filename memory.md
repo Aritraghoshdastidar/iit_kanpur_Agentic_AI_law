@@ -1023,3 +1023,10 @@ no strategy decision may read expected.json or reference_evidence.json values; v
     in D3 (re-rendered), the app's What-to-demonstrate page, and both guides.
   - There is no post-fix (t5u) run of the manual prompt: t5u = static, auto.v1, auto.v2 (all 3/6); manual 3/6 is
     from t5q before the fix -> charts and text corrected ("manual was not rerun").
+- ❌ Reviewer simulation (fresh extract of the ZIP in another folder) found two portability bugs, invisible on this
+  machine: (1) the checker output stores absolute run_dir paths from this PC, so results_csv rebuilt absolute paths
+  elsewhere and the verifier's call check would have found no logs (0/0 counted as pass); (2) git stores
+  results.csv with LF while the csv writer emits CRLF, so "byte-identical" could only pass on Windows.
+  ✅ results_csv._rel re-anchors a foreign absolute path at its runs/ or results/ component; the verifier does the
+  same, requires all 12 runs to be checked, and compares the CSV with line endings normalised. Fresh extract:
+  0 failed. Local results.csv unchanged.

@@ -810,7 +810,7 @@ def reproduce() -> str:
   <div class="levels">
     <div><b>1 · Verify</b><span class="t">no API key · ~30 s (+75 s tests)</span><code>python scripts/verify_offline.py --tests</code><br>
     Re-derives every committed result from the committed raw runs with the task's own scorer; rebuilds <code>results.csv</code>
-    byte for byte; checks every trace path; reconciles call counts with the raw logs.</div>
+    line for line; checks every trace path; reconciles call counts with the raw logs.</div>
     <div><b>2 · Smoke</b><span class="t">no API key · ~10 s</span><code>python scripts/smoke_offline.py</code><br>
     Runs the real pipelines (worker processes, restarts, approvals, memory store, the supplied <code>check.py</code>) end to end
     with a deterministic scripted model, into a temporary folder.</div>
