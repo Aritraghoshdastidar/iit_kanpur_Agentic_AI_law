@@ -8,7 +8,7 @@ repository root (the folder that contains `app.py`).
 |---|---|---|---|
 | 0 | install the prerequisites | no | once |
 | 1 | get the code | no | 1 min |
-| 2 | add the data pack | no | 1 min |
+| 2 | check the data pack is there | no | seconds |
 | 3 | one-command setup (venv, install, checks) | no | 3–10 min |
 | 4 | activate the environment (every new terminal) | no | seconds |
 | 5 | check that the results are genuine | no | ~2 min |
@@ -29,7 +29,7 @@ Steps 1–7 need **no API key and no paid service**. All saved results, traces a
   `python`.
 - **git** (or download the ZIP from GitHub instead).
 - **Windows only, for step 9:** the experiment scripts are bash. Git for Windows includes **Git Bash**.
-- The supplied **data pack** folder `VAIDH_Agentic_AI_Data_230/` (about 110 MB). It is not in git.
+- Nothing else to download: the supplied **data pack** `VAIDH_Agentic_AI_Data_230/` (about 110 MB) is included.
 - Internet access the first time, for `pip install`. No GPU is needed.
 
 ## 1. Get the code
@@ -42,17 +42,16 @@ cd iit_kanpur_Agentic_AI_law
 Without git, download the ZIP from the GitHub page (*Code → Download ZIP*), extract it, and open a terminal in
 the extracted folder.
 
-## 2. Add the data pack
+## 2. Check the data pack is there
 
-**Using the submission ZIP?** The data pack is already inside it: skip this step.
-
-From git: copy the supplied `VAIDH_Agentic_AI_Data_230` folder into the repository root, so that this file exists:
+The supplied data pack is included in the repository and in the submission ZIP, so there is nothing to copy.
+This file should exist:
 
 ```
 iit_kanpur_Agentic_AI_law/VAIDH_Agentic_AI_Data_230/verify_data.py
 ```
 
-To keep the data pack somewhere else, point to it instead (PowerShell: `$env:VAIDH_DATA = "D:\path\to\VAIDH_Agentic_AI_Data_230"`,
+To use a copy of the data pack somewhere else, point to it instead (PowerShell: `$env:VAIDH_DATA = "D:\path\to\VAIDH_Agentic_AI_Data_230"`,
 bash: `export VAIDH_DATA=/path/to/VAIDH_Agentic_AI_Data_230`).
 
 ## 3. One-command setup

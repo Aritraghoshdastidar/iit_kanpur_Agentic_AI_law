@@ -4,10 +4,9 @@ raw runs, docs): exactly what is in git at HEAD, so no .env, keys or caches can 
     python scripts/make_zip.py              # -> dist/vaidh_agentic_ai_submission.zip
     python scripts/make_zip.py --add "path/to/demo.mp4=video/demo.mp4"   # also add a file that is not in git
                                             # (for example the demo video); media is stored uncompressed
-    python scripts/make_zip.py --add VAIDH_Agentic_AI_Data_230           # a folder is added recursively
+    python scripts/make_zip.py --add some/folder=extra/folder           # a folder is added recursively
 
-The supplied data pack (VAIDH_Agentic_AI_Data_230, 110 MB) is not in git; add it with --add so the extracted
-folder runs as is, or place it in the extracted folder before running anything.
+The supplied data pack (VAIDH_Agentic_AI_Data_230) is in git, so it is included automatically.
 """
 from __future__ import annotations
 

@@ -1,2 +1,4 @@
 # shell scripts must keep LF endings on every platform (bash fails on CR)
 *.sh text eol=lf
+# the supplied data pack is stored byte for byte: verify_data.py checks every file's sha256
+VAIDH_Agentic_AI_Data_230/** -text

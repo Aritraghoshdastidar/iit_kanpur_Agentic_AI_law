@@ -1079,3 +1079,7 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 - ✅ The submission ZIP now includes the supplied data pack (VAIDH_Agentic_AI_Data_230, verified unmodified
   with verify_data.py: 58 files plus its manifest), so the extracted folder runs without a separate download.
   It stays out of the public git repository. make_zip.py --add accepts folders.
+- ✅ At the author's explicit request, the full data pack (including the evaluation-only answer files) is now
+  committed to the public repository too. .gitattributes marks it `-text` so Windows checkouts keep every byte
+  and verify_data.py's sha256 checks still pass on a fresh clone. The agent-side guard on the evaluation-only
+  files is unchanged: they are still read only by the scorers.

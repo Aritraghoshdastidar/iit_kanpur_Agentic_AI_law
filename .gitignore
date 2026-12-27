@@ -3,7 +3,6 @@
 *.key
 
 # supplied data pack (110 MB, distributed separately; place it beside this README)
-VAIDH_Agentic_AI_Data_230/
 Agentic_AI_Assignment.pdf
 
 # caches (runs/ = raw evidence, committed)
