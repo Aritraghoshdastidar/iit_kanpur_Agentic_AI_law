@@ -974,3 +974,11 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   - Scores are in results/t4/checks/; SUMMARY has a POST-FIX 3 note.
 - Demo advice: the live T4 replay takes about 10 min today, so show the saved t4g runs or the scripted replay.
 - Full suite: 99 passed. results.csv rebuilt with no change. verify_data OK.
+
+## 12. Hand-drawing reference diagrams D1-D3 (27 Dec)
+- Step: generated proper image diagrams for the handwritten report in docs/diagrams/ (make_diagrams.py writes SVG; rendered to PNG at 2x with headless Chromium, 3400 px wide).
+  - D1_system_design.png: components, numbered execution flow, saved state, trust boundaries (untrusted input, external service, trusted core, evaluation-only).
+  - D2_alternative_architecture.png: design-only router + specialists on a blackboard, trade-off table vs D1, Q1 decision.
+  - D3_memory_lifecycle.png: sources/ranks, selection filters, revision (ADD/SUPERSEDE/CONFIRM/UNCONFIRMED), deletion + tombstones, access-controlled retrieval, restart continuation, lessons, results.
+- Failures fixed during review: boundary dashes striking through notes (white halo), labels overlapping boxes/lines, missing ADD/DELETE arrows into memory, library wrongly shown writing saved state.
+- Success: all three re-inspected at full size; no overlaps left.
