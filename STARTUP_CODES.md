@@ -44,7 +44,9 @@ the extracted folder.
 
 ## 2. Add the data pack
 
-Copy the supplied `VAIDH_Agentic_AI_Data_230` folder into the repository root, so that this file exists:
+**Using the submission ZIP?** The data pack is already inside it: skip this step.
+
+From git: copy the supplied `VAIDH_Agentic_AI_Data_230` folder into the repository root, so that this file exists:
 
 ```
 iit_kanpur_Agentic_AI_law/VAIDH_Agentic_AI_Data_230/verify_data.py

@@ -22,7 +22,7 @@ one core package (`vaidh/`).
 ```sh
 git clone https://github.com/Aritraghoshdastidar/iit_kanpur_Agentic_AI_law
 cd iit_kanpur_Agentic_AI_law
-# copy the supplied VAIDH_Agentic_AI_Data_230/ folder here, then:
+# from git: copy the supplied VAIDH_Agentic_AI_Data_230/ folder here (the submission ZIP already includes it), then:
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # Windows   (Linux / macOS / Git Bash: bash scripts/setup.sh)
 .venv\Scripts\Activate.ps1; $env:PYTHONUTF8 = "1"             # Windows   (bash: . .venv/bin/activate; export PYTHONUTF8=1)
 python -m streamlit run app.py                                 # opens http://localhost:8501
@@ -86,7 +86,8 @@ supplied data pack, and for live runs only a free-tier Gemini key.
 1. Get the code: `git clone https://github.com/Aritraghoshdastidar/iit_kanpur_Agentic_AI_law`, or download the
    ZIP from GitHub, or build one from a checkout with `python scripts/make_zip.py`.
 2. Place the supplied data pack folder `VAIDH_Agentic_AI_Data_230/` in the repository root (or set
-   `VAIDH_DATA=<path>`). It is distributed separately (110 MB) and is not in git.
+   `VAIDH_DATA=<path>`). It is not in git (110 MB, supplied with the assignment); the submission ZIP already
+   includes it.
 3. Run the setup script. It creates `.venv`, installs the dependencies, creates `.env` from the template, checks
    the data pack, and runs the 99 unit tests and the offline verification:
 

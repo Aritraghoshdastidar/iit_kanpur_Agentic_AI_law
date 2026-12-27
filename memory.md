@@ -1076,3 +1076,6 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   notes) from the repository and the ZIP; local copies kept and excluded via .git/info/exclude.
   docs/report_qna/ was never committed.
 - ✅ make_zip.py --add SRC=NAME adds files that are not in git (the demo videos), stored uncompressed.
+- ✅ The submission ZIP now includes the supplied data pack (VAIDH_Agentic_AI_Data_230, verified unmodified
+  with verify_data.py: 58 files plus its manifest), so the extracted folder runs without a separate download.
+  It stays out of the public git repository. make_zip.py --add accepts folders.
