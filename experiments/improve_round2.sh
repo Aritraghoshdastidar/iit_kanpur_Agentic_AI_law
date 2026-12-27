@@ -5,6 +5,9 @@
 #   X1/X2 stress on the final proposed system (finisher static, current code), 3 trials
 # usage: bash experiments/improve_round2.sh [t4tag=t4e] [t2tag=t2e] [stresstag=fix3]   (t4d/t2d/fix2 = invalid, 429)
 set -u
+# Historical round, kept for the record: it re-creates committed tags in place, so it only runs with
+# VAIDH_ALLOW_TAG_REUSE=1. To reproduce, use the per-task scripts with a new tag.
+[ "${VAIDH_ALLOW_TAG_REUSE:-0}" = 1 ] || { echo "historical script: set VAIDH_ALLOW_TAG_REUSE=1 to re-run it in place" >&2; exit 2; }
 T4=${1:-t4e}; T2=${2:-t2e}; FX=${3:-fix3}
 cd "$(dirname "$0")/.."
 export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1

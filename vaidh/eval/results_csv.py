@@ -33,6 +33,19 @@ def _rel(p) -> str:
         return str(p)
 
 
+def _kept(rel: str) -> str:
+    """Invalid runs were moved into an invalid/ folder beside their task's runs; point at where they are kept."""
+    rel = str(rel).replace("\\", "/")
+    if not rel or (config.ROOT / rel).exists():
+        return rel
+    parts = rel.split("/")
+    for i in range(len(parts) - 1, 1, -1):
+        cand = "/".join(parts[:i] + ["invalid"] + parts[i:])
+        if (config.ROOT / cand).exists():
+            return cand
+    return rel
+
+
 def row(_base: dict | None = None, **kw) -> dict:
     kw = {**(_base or {}), **kw}
     out = {k: "" for k in FIELDS}
@@ -158,7 +171,7 @@ def t2_rows() -> list[dict]:
                 "model configuration" if "groq" in exp else "memory strategy"), case_id="sessions+probes", trial=1,
                 model=r.get("model"), budget=f"{r.get('budget_tokens')} context tokens",
                 input_tokens=u.get("input_tokens"), output_tokens=u.get("output_tokens"),
-                model_calls=u.get("model_calls"), raw_trace_path=_rel(r.get("run", "")),
+                model_calls=u.get("model_calls"), raw_trace_path=_kept(_rel(r.get("run", ""))),
                 validity=t2_valid, note=t2_note)
             a, m = r["answer_accuracy"], r["memory_recall"]
             if not a.get("total"):
@@ -261,7 +274,7 @@ def t4_rows() -> list[dict]:
                         changed_component="workflow strategy", case_id="E05-E13 + declared fault", trial=1,
                         model=GEMINI, budget="8 calls/request; windows 5/3/0", input_tokens=co.get("input_tokens"),
                         output_tokens=co.get("output_tokens"), model_calls=co.get("model_calls"),
-                        elapsed_seconds=co.get("elapsed_seconds"), raw_trace_path=f"runs/t4/{r['run']}/trace.jsonl",
+                        elapsed_seconds=co.get("elapsed_seconds"), raw_trace_path=_kept(f"runs/t4/{r['run']}/trace.jsonl"),
                         validity=valid, note=(("429 daily quota (no model calls)" if Path(f).stem == "t4d" else
                                                "Gemini 503 killed adaptive S05; replay incomplete"
                                                if Path(f).stem.startswith("t4f") else
@@ -392,8 +405,11 @@ def t5_rows() -> list[dict]:
 
 
 def main() -> None:
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default=str(R / "results.csv"), help="where to write (default results/results.csv)")
+    out = Path(ap.parse_args().out)
     rows = common_rows() + t1_rows() + t2_rows() + t3_rows() + t4_rows() + t5_rows()
-    out = R / "results.csv"
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()

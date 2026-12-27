@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Task 5 reduced-budget comparison: proposed system with a declared limit of 4 model calls on matched cases.
-# Both sides run here with the same timeout: case limit vs declared limit 4. usage: ... <tag>
+# Both sides run here with the same timeout: case limit vs declared limit 4. usage: bash experiments/t5/reduced_budget.sh <new tag>
 set -u
-TAG=${1:?tag}
+TAG=${1:-}
+(cd "$(dirname "$0")/../.." && . experiments/guard.sh && guard_tag "$TAG") || exit 2
 cd "$(dirname "$0")/../../VAIDH_Agentic_AI_Data_230/common"
 export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1 VAIDH_LLM_TIMEOUT=60   # design.md amendment 1
 unset VAIDH_PROMPT_OVERRIDE

@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
 # Task 1 orchestration comparison. Same model, tools, budget (20 model calls / 40 tool calls per request)
 # and inputs for every system; only the orchestration changes.
-# Usage: bash experiments/t1/run.sh <tag>
+# Usage: bash experiments/t1/run.sh <new tag>   (e.g. rev1; committed tags are refused)
 set -u
 cd "$(dirname "$0")/../.."
-TAG=${1:-t1}
+TAG=${1:-}
+. experiments/guard.sh; guard_tag "$TAG" story
 export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1
 mkdir -p runs/story results/t1
 

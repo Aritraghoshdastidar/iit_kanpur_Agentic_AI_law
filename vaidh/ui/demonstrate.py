@@ -269,7 +269,7 @@ def task2() -> Task:
               "- **Correction:** a stronger or newer source *supersedes* the old item, which is kept as history.\n"
               "- **Deletion:** leaves a *tombstone* so the fact cannot come back.\n"
               "- **Misleading input:** instructions aimed at the assistant are rejected.\n"
-              "- **Restricted readers:** Meera (client) and Farah (other organisation) get only what "
+              "- **Restricted readers:** Meera (client) and Farah (matter-B lawyer, no matter A access) get only what "
               "`check_read` permits.\n"
               "- **Unaffected items** must survive, and the scoreboard measures this.",
               [t2_scoreboard()],

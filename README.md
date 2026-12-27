@@ -3,36 +3,139 @@
 This is one agentic application for Mehta & Rao Legal's matter A (Aster Components v. Horizon Assemblies).
 It covers the five assignment tasks: orchestration, memory, investigation, proactive workflow, and
 evaluation/optimisation. The Streamlit UI, the common-benchmark CLI adapter and the experiment runners all share
-one core package (`vaidh/`). Headline results are in [results/SUMMARY.md](results/SUMMARY.md). The full metric table is
-`results/results.csv`, and raw traces are under `runs/`.
-`memory.md` is the running engineering log, including every failure and fix.
+one core package (`vaidh/`).
 
-## Setup / reset
+| start here | what it is |
+|---|---|
+| [docs/guide/VAIDH_project_guide.pdf](docs/guide/VAIDH_project_guide.pdf) | illustrated project guide: architecture, each task's design and results, failures, how to reproduce |
+| [results/SUMMARY.md](results/SUMMARY.md) | headline results of every task, with the run tags behind each number |
+| [results/VERIFY.md](results/VERIFY.md) | offline verification report: committed results re-derived from the committed raw runs |
+| `results/results.csv` | every metric of every run (2,184 rows), each with a `raw_trace_path` into `runs/` |
+| `runs/` | raw evidence: one folder per run with its trace, every model call, and the final state |
+| `memory.md` | the running engineering log, including every failure and fix |
+
+## For reviewers: three levels of reproduction
+
+| level | needs | time | command | what it shows |
+|---|---|---|---|---|
+| 1. verify | data pack, no API key | ~30 s (+75 s tests) | `python scripts/verify_offline.py --tests` | every committed result is re-derived from the committed raw runs by the task's own scorer; `results.csv` rebuilds byte-identically; every trace path exists; reported model calls match the raw call logs |
+| 2. smoke | data pack, no API key | ~10 s | `python scripts/smoke_offline.py` | the real pipelines (worker processes, restarts, approvals, memory store, the supplied `check.py`) run end to end with a deterministic scripted model |
+| 3. rerun live | data pack + free Gemini key | 3–15 min per task | `bash experiments/<task>/run.sh <new tag>` | new runs with the live model, scored by the same scorers (table below) |
+
+Level 1 is the fastest check of the submission: no number in `results/` is typed by hand, and the script shows
+it. Live reruns use temperature 0, but a hosted model is not bit-for-bit deterministic, so expect small
+differences (trial counts are 1–3; see Limitations).
+
+## Setup
+
+Requirements: Python 3.10+ (tested on 3.13.7, CPU only, Windows 11; the experiment scripts are bash), the
+supplied data pack, and for live runs only a free-tier Gemini key.
+
+1. Get the code: `git clone https://github.com/Aritraghoshdastidar/iit_kanpur_Agentic_AI_law`, or download the
+   ZIP from GitHub, or build one from a checkout with `python scripts/make_zip.py`.
+2. Place the supplied data pack folder `VAIDH_Agentic_AI_Data_230/` in the repository root (or set
+   `VAIDH_DATA=<path>`). It is distributed separately (110 MB) and is not in git.
+3. Run the setup script. It creates `.venv`, installs the dependencies, creates `.env` from the template, checks
+   the data pack, and runs the 99 unit tests and the offline verification:
 
 ```sh
-python -m pip install -r requirements.txt
-cp .env.example .env              # add a free-tier key (GEMINI_API_KEY; GROQ_API_KEY for model config B)
-# place the supplied data pack at ./VAIDH_Agentic_AI_Data_230 (or set VAIDH_DATA)
-export PYTHONUTF8=1               # required on Windows: cp1252 cannot read the data pack
-python VAIDH_Agentic_AI_Data_230/verify_data.py
-python -m pytest tests -q
+bash scripts/setup.sh                 # Linux / macOS / Git Bash;  --locked for the exact tested versions
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1      # Windows PowerShell;  -Locked
 ```
 
-Reset: each run writes to its own fresh directory under `runs/`, and nothing in the data pack is modified.
-To start clean, delete `runs/` and `.cache/`. The LLM cache is off for trials (`VAIDH_LLM_CACHE=off`).
+Manual equivalent:
+
+```sh
+python -m pip install -r requirements.txt        # or requirements-lock.txt (exact tested versions)
+cp .env.example .env                             # add GEMINI_API_KEY only for live runs
+export PYTHONUTF8=1                              # required on Windows: cp1252 cannot read the data pack
+python VAIDH_Agentic_AI_Data_230/verify_data.py
+python -m pytest tests -q
+python scripts/verify_offline.py
+```
 
 ## Models and configuration
 
-| config | provider / model | use |
-|---|---|---|
-| A (primary) | Gemini `gemini-3.1-flash-lite`, free tier, temperature 0 | all graded runs |
-| B | Groq `openai/gpt-oss-120b`, free tier | Task 2 model-configuration comparison |
-| scripted | deterministic replay (`VAIDH_PROVIDER=scripted VAIDH_SCRIPT=module:fn`) | tests, offline demo |
+| config | provider / model | settings | use |
+|---|---|---|---|
+| A (primary) | Google Gemini `gemini-3.1-flash-lite`, free tier, OpenAI-compatible endpoint | temperature 0; 1,024 output tokens per call unless a step sets more; 4 attempts; client throttle 14 requests/min | every graded run |
+| B | Groq `openai/gpt-oss-120b`, free tier | temperature 0 | Task 2 model-configuration comparison (t2b-groq) and one Task 1 probe (t1x-groq) |
+| scripted | deterministic replay (`VAIDH_PROVIDER=scripted VAIDH_SCRIPT=module:fn`) | no network | unit tests, smoke test, offline demo |
+| query encoder | `BAAI/bge-m3` at revision `5617a9f61b028005a4858fdac845db406aefb181`, pinned in the data pack's `rag/encoder.json` | CPU, normalised | encodes new court-library queries against the supplied vectors; about 2.3 GB, downloaded on first use; query vectors cached in `.cache/` |
 
-Budgets: story requests use 20 model / 40 tool calls. Common cases use each case's own limits.
-`VAIDH_LLM_TIMEOUT=60` applies to Task 5 runs (experiments/t5/design.md amendment 1).
-`VAIDH_MAX_MODEL_CALLS` can only lower a budget. `VAIDH_PROMPT_OVERRIDE=role=file` swaps a prompt version,
-and the swap is recorded in the trace. Prompts are versioned files in `prompts/`.
+The raw logs confirm this: `results/VERIFY.md` counts the provider, model and temperature recorded in every
+`llm_calls.jsonl` (3,056 Gemini calls and 18 Groq calls; the rest are scripted test calls).
+
+Configuration is read from `.env` (template `.env.example`); real environment variables win.
+
+| variable | default | meaning |
+|---|---|---|
+| `VAIDH_PROVIDER`, `VAIDH_MODEL` | `gemini`, `gemini-3.1-flash-lite` | model configuration |
+| `GEMINI_API_KEY` (`GROQ_API_KEY` for config B) | — | free-tier key, only for live runs |
+| `VAIDH_LLM_TIMEOUT` | 20 s (Task 5 scripts and live app runs: 60 s) | per-call timeout (`experiments/t5/design.md` amendment 1) |
+| `VAIDH_LLM_CACHE` | `off` | response cache; always off for trials |
+| `VAIDH_MAX_MODEL_CALLS` | — | can only lower a budget (reduced-budget test) |
+| `VAIDH_PROMPT_OVERRIDE` | — | `role=file` swaps a prompt version; the swap is recorded in the trace |
+| `VAIDH_DATA`, `VAIDH_RUNS` | `./VAIDH_Agentic_AI_Data_230`, `./runs` | data pack and run output locations |
+
+Budgets: story requests use 20 model / 40 tool calls; common cases use each case's own limits; Task 2 packs
+1,000 context tokens; Task 4 windows have 5/3/0 calls plus a 2-call repair reserve. Prompts are versioned files
+in `prompts/` (`<role>.static|manual|auto.vN.md`), and traces record the prompt version and its hash.
+
+## Re-running the experiments live
+
+Every script takes a **new tag** (for example `rev1`) and writes to new folders, `runs/<task>/<tag>-*` and
+`results/<task>/<tag>*.json`. A tag already used by the committed evidence is refused, so a rerun can never
+overwrite a committed run. Run from the repository root with bash. The costs are those of the committed run.
+
+| task | command | committed run | model calls / time |
+|---|---|---|---|
+| T1 orchestration (single, plan-execute, adaptive; S01/S02 + C01/C02) | `bash experiments/t1/run.sh rev1` | t1c | ~43 / 3 min |
+| T1 final trials (adaptive_coverage) | `bash experiments/t1/finish.sh rev1` | t1y1–3, t1z1–5 | ~11 per trial |
+| T2 memory, 4 strategies, one process per step | `bash experiments/t2/run.sh rev1` | t2e | ~57 |
+| T2 model configuration B | `VAIDH_PROVIDER=groq VAIDH_MODEL=openai/gpt-oss-120b bash experiments/t2/run.sh rev1-groq versioned` | t2b-groq | ~14 |
+| T2 lessons transfer (matter B) | `bash experiments/t2/run_lessons.sh rev1` | lessons-trial1 | ~10 |
+| T3 investigation, 5 strategies × R01/R02 | `bash experiments/t3/run.sh rev1` | t3a | ~57 / 6 min |
+| T4 proactive workflow, 3 strategies, faults + restarts | `bash experiments/t4/run.sh rev1` | t4g | ~121 / 9 min |
+| T5 36-run common matrix (baseline vs proposed) | `bash experiments/t5/common36.sh rev1` | t5c | ~167 / 14 min |
+| T5 reduced budget | `bash experiments/t5/reduced_budget.sh rev1` | t5b | ~30 / 4 min |
+| T5 ablation (coverage ledger removed) | `bash experiments/t5/ablation.sh 2 rev1` | t5abl1–2 | ~43 / 6 min |
+| T5 optimiser gate v2 + frozen X1/X2 comparison | `bash experiments/t5/gate_v2.sh rev1opt rev1` | opt7 + t5u | ~150 |
+| T5 prompts on the frozen stress cases X1/X2 | `bash experiments/t5/prompt_final.sh rev1 single_agent baseline.py` | t5u | ~84 / 11 min |
+| T5 evaluators | `python -m vaidh.eval.evaluators --out results/t5/evaluators-rev1.json` (`--no-llm`: rule-based ones only) | evaluators.json | ~108 |
+| common checker, one system | `cd VAIDH_Agentic_AI_Data_230/common && python check.py --output ../../results/common/rev1.json --agent python ../../agent.py` (`baseline.py` = single agent) | — | ~4 per case |
+| results table | `python -m vaidh.eval.results_csv` (or `--out other.csv`) | results.csv | none |
+
+Single components can be run directly, for example
+`python -m vaidh.story.runner --system adaptive_coverage --stop-before E04 --run-dir runs/story/rev1-x`
+(systems: single, plan_execute, adaptive, adaptive_coverage; `--disable-units/--disable-tools` for the
+unavailable-resource test), and likewise `vaidh.memory.runner`, `vaidh.research.runner` and `vaidh.workflow.runner`.
+`gate_v2.sh` writes the retained candidate to `prompts/single_agent.auto.v2.md`, by design.
+
+## Reset
+
+```sh
+python scripts/reset.py --tag rev1        # delete the runs and result files of your rerun tag (committed tags are refused)
+python scripts/reset.py --restore         # list what differs from the committed runs/, results/, prompts/; add --yes to restore
+python scripts/reset.py --caches          # clear .cache/ (LLM cache, query vectors), __pycache__, .pytest_cache
+```
+
+Nothing in the data pack is ever modified. Each run has its own folder; runs started from the app go to `runs/ui/`.
+
+## Raw evidence: what a run folder contains
+
+| file | content |
+|---|---|
+| `trace.jsonl` | every event in order: plans, tool calls with inputs and outputs, verifier verdicts, memory operations, approvals, worker starts and restarts with process ids |
+| `llm_calls.jsonl` | every successful model call: purpose, provider/model/temperature, full messages, output, tokens, seconds (failed attempts are counted in the usage totals) |
+| `sandbox.json`, `controls.json` | final state (saved work, proposals, ledger, receipts) and the run's controls (budget, faults, disabled resources) |
+| `snapshots/` | state after each step (Task 2) or work unit (Task 4) |
+| `memory.json`, `probes/` (Task 2) | memory on disk with versions and tombstones; each checkpoint's questions, packed context and answers |
+| `judge.json` (Task 3) | the evaluator-side judge's cached verdicts, so re-scoring needs no model calls |
+| `t4_score.json` (Task 4) | the scorer's output for that run |
+
+Common-benchmark runs are in `runs/common/<system>/<case>-<time>-<pid>/`; the checker's own output files are in
+`results/t5/common/`. `results/results.csv` links each metric to its run folder.
 
 ## Application
 
@@ -41,73 +144,34 @@ python -m streamlit run app.py
 ```
 
 Use the Python that has `requirements.txt` installed; the app stops with a clear message if it does not.
-Live runs started from the app wait up to 60 s per model call (`VAIDH_LLM_TIMEOUT`, overridable in `.env`).
+Pages that show results read the saved files, so the app works without a key; only live runs need one, and they
+wait up to 60 s per model call.
 
 The UI has eight pages:
 - **Overview**: headline results of all five tasks, read from the saved result files, with each source path.
 - **What to demonstrate**: one tab per task (T1–T5). Each "What to demonstrate" requirement is quoted from the
-  assignment, followed by what was built, the measured evidence (tables read from the saved results and run
-  folders, no model calls), where to show it live in the app, and its known limitation.
+  assignment, followed by what was built, the measured evidence (read from the saved results, no model calls),
+  where to show it live in the app, and its known limitation.
 - **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace. The official Task 1
-  runs (each approach, and the three final trials) and earlier app requests can be reopened without model calls.
-  Each request opens in four tabs:
-  - *Brief*;
-  - *Plan and resource choices*: the tools used or skipped with reasons, the steps and their dependencies, and the
-    ask / defer / stop decisions;
-  - *Checklist score*: each required item met or missed;
-  - *Trace*.
-- **Memory** (Task 2): replays the saved memory runs with **no model calls**. Pick a round (t2e final, t2a first,
-  t2b-groq model configuration B), optionally with score v2. Five tabs:
-  - *Scoreboard*: the four strategies side by side (correct answers, facts found, required facts kept,
-    qualifications kept, context size, write quality, stale and deleted data, preservation, leaks, calls);
-  - *Questions and answers*: each checkpoint (PA, PB Nisha / Meera / Farah, PC) with PASS/MISS per strategy; select
-    a question to compare the four answers and the context each strategy packed;
-  - *Memory contents*: memory on disk after any step, with sources, versions, replaced and deleted entries,
-    tombstones and what the memory did at that step;
-  - *Restarts and timeline*: one process id per step (real restarts) and every memory event;
-  - *Lessons*: lessons harvested from Task 1 verifier feedback and the matter-B transfer test.
-- **Workflow**: event stream, approvals and restart. It runs live or replays the scripted run.
-- **Common benchmark**, in three modes:
-  - *Single case*: one case and one system through `check.py`.
-  - *All cases*: public, stress or all cases for one or both systems, one at a time, with a live pass/fail
-    table. It shows a call estimate and needs explicit consent before using the API. Optionally, a run that failed
-    with a provider error gets one retry, with the same rule for both systems; the first attempt is kept. Each
-    batch is saved in `runs/ui/batches/`.
-  - *Saved runs*: replays the official T5 matrix, its C10/C12 × 3 repeats, the Task 5 prompt experiments on X1/X2
-    (each prompt, 3 trials), any saved batch or single run with **no model calls**. Select a
-    row to see that case's verdict, answer, facts, evidence, state and trace. Use this mode for demos when the
-    provider is unreliable.
+  runs and earlier app requests reopen without model calls, in four tabs: *Brief*; *Plan and resource choices*
+  (tools used or skipped with reasons, steps and dependencies, ask / defer / stop decisions); *Checklist score*;
+  *Trace*.
+- **Memory** (Task 2): replays the saved memory runs with **no model calls**: scoreboard, questions and answers
+  per checkpoint, memory contents after any step (versions, tombstones), restarts and timeline, lessons.
+- **Workflow**: event stream, approvals and restart, live or as a replay of the scripted run.
+- **Common benchmark**, three modes: *Single case*; *All cases* (call estimate and explicit consent before using
+  the API; batches saved in `runs/ui/batches/`); *Saved runs* (the official T5 matrix, its repeats, the prompt
+  experiments on X1/X2 and any saved batch, with **no model calls**).
 - **Run explorer**: any saved trace.
-- **Results**: `results/results.csv` with filters, and this summary.
+- **Results**: `results/results.csv` with filters, and the summary.
 
-Permissions are trusted-actor scope (matter AND visibility), and they are enforced in tools, not in prompts.
-
-## Reproducing the results (bash; run from repo root)
-
-| task | command | output |
-|---|---|---|
-| common (baseline / proposed) | `cd VAIDH_Agentic_AI_Data_230/common && python check.py --output ../../results/common/x.json --agent python ../../agent.py` (`baseline.py` = single agent) | results/common |
-| T1 | `bash experiments/t1/run.sh <tag>`; final trials `bash experiments/t1/finish.sh` | results/t1 |
-| T2 memory | `bash experiments/t2/run.sh <tag>`; lessons `bash experiments/t2/run_lessons.sh` | results/t2 |
-| T3 | `bash experiments/t3/run.sh <tag>` | results/t3 |
-| T4 | `bash experiments/t4/run.sh <tag>` | results/t4 |
-| T5 36 runs | `bash experiments/t5/common36.sh <tag>` | results/t5/common |
-| T5 optimiser | `python -m vaidh.optimize.optimizer --tag opt4 --role single_agent --agent baseline.py --history <earlier logs>` | results/t5/optimizer, prompts/*.auto.v1.md |
-| T5 prompts | `bash experiments/t5/prompt_final.sh <tag> [role] [adapter]` (frozen stress cases X1/X2) | results/t5/prompts |
-| T5 ablation | `bash experiments/t5/ablation.sh [trials]` | results/t5/ablation |
-| T5 reduced budget | `bash experiments/t5/reduced_budget.sh <tag>` | results/t5/budget |
-| T5 evaluators | `python -m vaidh.eval.evaluators [--no-llm]` | results/t5/evaluators.json |
-| results table | `python -m vaidh.eval.results_csv` | results/results.csv |
-
-Single components can be run directly:
-`python -m vaidh.story.runner --system adaptive_coverage --stop-before E04 --run-dir runs/story/x`
-(systems: single, plan_execute, adaptive, adaptive_coverage; `--disable-units/--disable-tools` for the
-unavailable-resource test), and likewise `vaidh.memory.runner`, `vaidh.research.runner` and `vaidh.workflow.runner`.
+Permissions are trusted-actor scope (matter AND visibility), enforced in tools, not in prompts.
 
 ## Layout
 
 | path | purpose |
 |---|---|
+| `app.py`, `agent.py`, `baseline.py`, `plan_execute.py` | Streamlit UI; checker adapters (proposed system, single agent, static plan-execute) |
 | `vaidh/config.py`, `llm.py`, `trace.py`, `store.py` | paths, providers, guard on evaluation-only files; LLM client with call/token accounting; tracer; JSON store |
 | `vaidh/permissions.py` | matter + visibility checks |
 | `vaidh/library/` | court library: 8 units, plain/metadata dense retrieval, BM25 |
@@ -115,38 +179,44 @@ unavailable-resource test), and likewise `vaidh.memory.runner`, `vaidh.research.
 | `vaidh/agents/`, `vaidh/orchestration/` | single agent; static plan-execute; adaptive planner (validate, replan, verify, coverage ledger) |
 | `vaidh/story/` | story replay, workspace, coverage items |
 | `vaidh/memory/` | 4 memory strategies, experiential lessons |
-| `vaidh/research/` | 5 investigation strategies with citation verification |
+| `vaidh/research/` | investigation strategies with citation verification |
 | `vaidh/workflow/` | reactive / proactive / adaptive event workflow, approvals, fault recovery, restart |
-| `vaidh/optimize/` | prompt optimiser with failure attribution, dev regression check, rollback |
-| `vaidh/eval/` | scorers per task, 4 evaluators, results.csv builder |
-| `experiments/` | labels/rubrics fixed before comparison, design notes, run scripts, frozen stress cases |
-| `prompts/` | versioned prompts (`*.static/manual/auto.v1.md`) |
-| `results/` | per-task result JSON, `results.csv`, `SUMMARY.md`; `invalid/` and `superseded/` kept and explained |
-| `runs/` | raw per-run evidence: state, `trace.jsonl`, `llm_calls.jsonl` |
-| `docs/` | report evidence notes and demo script |
+| `vaidh/optimize/` | prompt optimiser: failure attribution, dev regression check, held-out gate, rollback |
+| `vaidh/eval/` | scorers per task, evaluators, results.csv builder |
+| `vaidh/ui/` | Streamlit pages |
+| `experiments/` | labels and rubrics fixed before comparison, design notes, run scripts, frozen stress cases, tag guard |
+| `prompts/` | versioned prompts |
+| `scripts/` | setup, offline verification, smoke test, reset, ZIP builder |
+| `results/` | per-task result JSON, `results.csv`, `SUMMARY.md`, `VERIFY.md`; `invalid/` and `superseded/` kept and explained |
+| `runs/` | raw per-run evidence |
+| `tests/` | 99 unit tests and the scripted model policies |
+| `docs/` | project guide (PDF + generator), reference diagrams D1–D3, report evidence notes, research notes, demo script |
 
 ## Evaluation-only data
 
 `common/expected.json` and `research/reference_evidence.json` are never read by the agent, its tools, its memory
 or the prompt optimiser. `vaidh.config.guard_path` refuses them in agent-side loaders, and a test checks this.
-Only the scorers read them. The optimiser sees only the checker's failed-check paths on its dev cases, never the expected values.
+Only the scorers read them. The optimiser sees only the checker's failed-check paths on its dev cases, never the
+expected values.
 
 ## Invalid and superseded runs
 
-- `invalid`: Gemini free-tier daily quota (429) ended the run (t1h, t5q), or a bug that was since fixed
-  (t4a malformed source_versions).
-- `superseded`: replaced after a scorer or detector fix, for example the T5 X1 policy-violation false positive, which was
-  rescored and noted.
+- `invalid`: the Gemini free-tier daily quota (429) or a provider outage ended the run (t1h, t2c, t2d, t4d, t5q, fix2,
+  two t4f adaptive attempts), or a bug that was since fixed (t4a malformed source_versions). Their run folders are
+  kept, under `invalid/` where they were moved.
+- `superseded`: replaced after a scorer or detector fix, for example the T5 X1 policy-violation false positive,
+  which was rescored and noted.
 
-Both are kept in `results/` and marked in the `validity` column of `results.csv`.
+Both are kept in `results/` and marked in the `validity` column of `results.csv`. Changes made after a result was
+first scored are labelled POST-FIX in `results/SUMMARY.md` and `memory.md`.
 
 ## Limitations
 
-- Small trial counts (1–3 per condition) on one free-tier model.
-- Task 3 evidence coverage is low for all strategies.
-- Task 4 window-time recall is 0.
-- The coverage ledger was designed after seeing dev misses.
-- The optimiser's retained prompt regressed on unseen stress cases.
+- Small trial counts (1–3 per condition) on one free-tier model; live reruns will differ slightly.
+- Task 3 evidence coverage is low for every strategy (at most 2 of the 6 needed passages).
+- Task 4 timely window recall is 0.4.
+- The coverage ledger was designed after seeing dev misses, and its ablation has two trials.
+- The automatic prompt optimiser neither helped nor hurt on the unseen stress cases.
 - Parallel execution gave no time saving.
 
 All of these are reported in `results/SUMMARY.md` and `memory.md`.

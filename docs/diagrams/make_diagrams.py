@@ -438,7 +438,7 @@ def d3():
     s.text(90, 1588, "check_read(actor): organisation → matter → visibility, then pack", 20, "bold", C["purple_s"])
     actors = [("Nisha · firm staff", "team items + matter-shared", "green"),
               ("Meera · client", "matter-shared items only", "yellow"),
-              ("Farah · other organisation", "nothing from matter A", "red")]
+              ("Farah · matter-B lawyer", "nothing from matter A", "red")]
     for i, (a, b, f) in enumerate(actors):
         s.box(90 + i * 510, 1610, 480, 90, a, [b], fill=f, center=True, title_size=18, size=16)
     s.lines(90, 1740, ["score permitted items by the question's words → pack into a 1000-token budget",

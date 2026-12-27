@@ -989,3 +989,37 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 - Facts re-verified against saved files: T3 verified-citation counts are counts (verified/unlocatable), not fractions; lesson texts and counts (QUOTE_NOT_VERBATIM 17, COVERAGE_DROPPED 41, CITATION_FORMAT 9, NO_COURT_AUTHORITY 6, RESTRICTED_CONTENT 4); official T1 plans have empty ask/defer (dev1 deferred bank statements).
 - Fixes during layout: flow-box text overflow (auto-fit font), clipped chart labels (auto label width), diagram pages split across pages (side-by-side layout).
 - Decision: the guide is NOT committed (contains model answers; the report must be handwritten in the user's words) -> excluded via .git/info/exclude.
+
+## 14. Reviewer reproducibility pack + project guide (27 Dec, evening)
+- Request: code and results ready for reviewers (source, dependencies, setup/reset and run commands, model versions,
+  configuration, raw evidence) and a project-understanding PDF (the Q&A guide without the Q&A).
+- Added scripts/verify_offline.py (no key, no model calls): copies each saved run to a temp folder, re-runs the task's
+  own scorer, compares every committed field; rebuilds results.csv into a temp file (byte compare); checks every
+  raw_trace_path; recomputes the t5c headline from the checker output and reconciles calls with llm_calls.jsonl;
+  counts the models in every raw call log. Writes results/VERIFY.md. Result: 0 failed, 99 tests passed.
+  - Found while building it: llm_calls.jsonl logs only successful calls; usage.model_calls also counts failed
+    attempts (vaidh/llm.py) -> check is "reported - failed_model_calls = logged": 12/12 both systems.
+  - Found: t4b-t4f were scored by an earlier scorer; the current one only adds identified_by / repair_reserve_calls,
+    every committed value reproduces (reported as such, not as a failure).
+  - ❌ Found: 11 raw_trace_path cells pointed at moved invalid runs (t2c, t2d, t4d live under invalid/) -> ✅
+    results_csv._kept() follows a run into invalid/. Only that column changed.
+  - ❌ Found: t1h was documented invalid (23 Dec, quota) but still in results/t1/ and marked valid in results.csv ->
+    ✅ moved to results/t1/invalid/ as memory.md already said; rows now validity=invalid.
+- Added scripts/smoke_offline.py (scripted model, no key: T4 workflow with real restarts, T2 versioned memory,
+  check.py C10; optional T3 needs the bge-m3 encoder), scripts/reset.py (--caches, --tag, --restore [--yes]; never
+  deletes tracked files; refuses committed tags), scripts/setup.sh + setup.ps1, scripts/make_zip.py (git archive of
+  HEAD, refuses secret-looking files), requirements-lock.txt (exact tested versions), .gitattributes (*.sh LF).
+- ❌ Found: t2/run.sh and t3/run.sh defaulted to the committed tags t2a/t3a, and t3 does rm -rf on its run folders;
+  finish.sh, ablation.sh, gate_v2.sh and improve_round*.sh hardcoded committed tags too -> a reviewer could have
+  deleted committed evidence. ✅ experiments/guard.sh: every script needs a new tag; tags used by committed results
+  are refused (override VAIDH_ALLOW_TAG_REUSE=1 for the author). Checked: every committed tag refused, rev1 allowed.
+- README rewritten for reviewers: three levels (verify / smoke / live rerun), setup, model + configuration tables
+  (incl. bge-m3 pinned revision), live rerun table with costs, reset, run-folder anatomy.
+- docs/guide/VAIDH_project_guide.pdf (19 pages) from docs/guide/make_guide.py: system, D1/D2/D3, two pages per task
+  (how it works, results, what did not work, evidence files, rerun command), decisions, reproduction, repository
+  map, verification report (read from results/VERIFY.md). Committed (no model answers in it).
+- ❌ Corrections found while writing it (also fixed in the local Q&A guide, rebuilt):
+  - Farah is a Mehta & Rao lawyer on matter B (org O1, no matter A access), not "another organisation" -> fixed
+    in D3 (re-rendered), the app's What-to-demonstrate page, and both guides.
+  - There is no post-fix (t5u) run of the manual prompt: t5u = static, auto.v1, auto.v2 (all 3/6); manual 3/6 is
+    from t5q before the fix -> charts and text corrected ("manual was not rerun").

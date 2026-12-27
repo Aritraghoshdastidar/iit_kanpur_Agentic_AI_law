@@ -1,0 +1,13 @@
+# Exact versions every committed result was produced and verified with (Python 3.13.7, Windows 11, CPU).
+# requirements.txt gives the minimum versions; use this file to reproduce the tested environment exactly:
+#   python -m pip install -r requirements-lock.txt
+numpy==2.3.4
+openai==3.13.0
+pytest==8.4.2
+pandas==2.3.3
+streamlit==1.69.0
+# query encoder for new court-library searches (BAAI/bge-m3, revision pinned in the data pack's rag/encoder.json);
+# CPU is enough. The model (about 2.3 GB) is downloaded on the first live search that needs a new query vector.
+sentence-transformers==6.3.0
+transformers==5.27.1
+torch==2.7.1

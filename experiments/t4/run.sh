@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # Task 4: replay E05..E13 from the frozen seed for each strategy, with the declared custom fault, then score.
-# usage: bash experiments/t4/run.sh <tag> [strategies...]   e.g. bash experiments/t4/run.sh t4a
+# usage: bash experiments/t4/run.sh <new tag> [strategies...]   e.g. bash experiments/t4/run.sh rev1
 set -u
-TAG=${1:?tag}; shift
+cd "$(dirname "$0")/../.."
+TAG=${1:-}; shift || true
+. experiments/guard.sh; guard_tag "$TAG" t4
 STRATS=${*:-reactive proactive adaptive}
 export PYTHONUTF8=1 HF_HUB_DISABLE_SYMLINKS_WARNING=1
 DIRS=()
