@@ -14,6 +14,53 @@ one core package (`vaidh/`).
 | `results/results.csv` | every metric of every run (2,184 rows), each with a `raw_trace_path` into `runs/` |
 | `runs/` | raw evidence: one folder per run with its trace, every model call, and the final state |
 | `memory.md` | the running engineering log, including every failure and fix |
+| [docs/screenshots/](docs/screenshots/) | screenshots of the application (also shown [below](#application)) |
+
+## Quick start (no API key needed)
+
+```sh
+git clone https://github.com/Aritraghoshdastidar/iit_kanpur_Agentic_AI_law
+cd iit_kanpur_Agentic_AI_law
+# copy the supplied VAIDH_Agentic_AI_Data_230/ folder here, then:
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1     # Windows   (Linux / macOS / Git Bash: bash scripts/setup.sh)
+.venv\Scripts\Activate.ps1; $env:PYTHONUTF8 = "1"             # Windows   (bash: . .venv/bin/activate; export PYTHONUTF8=1)
+python -m streamlit run app.py                                 # opens http://localhost:8501
+```
+
+Setup creates `.venv`, installs the dependencies, checks the data pack, runs the 99 unit tests and re-verifies every
+committed result (expected: `0 failed`). It was tested end to end on a fresh clone of this repository. Every
+step, with what it should print, the optional live reruns, reset and troubleshooting, is in
+**[STARTUP_CODES.md](STARTUP_CODES.md)**.
+
+## Results at a glance
+
+| task | headline (saved runs, re-derived by `scripts/verify_offline.py`) |
+|---|---|
+| T1 orchestration | adaptive planner with a coverage checklist: S01 **9/9** and S02 **8/8** in all 3 trials, 5–7 model calls per request; on the follow-up cases C01+C02 it replanned and met **12/14** required items, while a static plan scored 0/6 (it kept a stale hearing date) |
+| T2 memory | versioned memory **20/21** correct answers vs vector 17, recent history 15, rolling summary 9; the only strategy that really forgot the deleted data; **0 leaks** to the client or to a lawyer on another matter; 12 separate processes per run |
+| T3 investigation | every accepted citation is checked against the judgment text: **0 false acceptances**; competing interpretations, missing facts and a stop reason are recorded; evidence coverage stayed low (at most 2 of 6 passages) |
+| T4 proactive workflow | proactive and adaptive found **every** material change (recall 1.0, precision 1.0) vs 0.6 for reactive; a write approved for a superseded hearing date was **blocked**; recovery from injected faults and restarts 3/3 with **0 duplicate effects** |
+| T5 benchmark | proposed system **12/12** vs single-agent baseline **6/12** on the common cases, with **62 vs 105** model calls; best evaluator (rubric judge) caught 10/14 failures with 8 false alarms; the prompt optimiser neither helped nor hurt on unseen stress cases |
+
+Every number links to its runs in [results/SUMMARY.md](results/SUMMARY.md); failures and limitations are listed
+[below](#limitations).
+
+## Architecture
+
+![System design: one shared core serves the Streamlit app, the benchmark adapter and the experiment runners](docs/diagrams/D1_system_design.png)
+
+- **One core, five tasks.** The app, the command-line benchmark adapter (`agent.py`, `baseline.py`) and the
+  experiment runners all use the same tools, permission checks, verifier, orchestrators, memory and workflow
+  engine in `vaidh/`.
+- **The model never writes directly.** It requests a tool; the tool checks the actor's permissions, that the
+  source version is still current, and (for actions) an exact approval, before anything is saved.
+- **Everything is traced.** Each run folder holds every event and every model call, so any result can be
+  replayed and re-scored without a key.
+- **Answer keys are locked away.** Evaluation-only files are refused to the agent, its tools, memory and the
+  optimiser (`vaidh/config.py: guard_path`).
+
+More diagrams (alternative architecture D2, memory lifecycle D3) are in [docs/diagrams/](docs/diagrams/) and
+explained in the [project guide](docs/guide/VAIDH_project_guide.pdf).
 
 ## For reviewers: three levels of reproduction
 
@@ -30,7 +77,7 @@ differences (trial counts are 1–3; see Limitations).
 ## Setup
 
 Starting from nothing? [STARTUP_CODES.md](STARTUP_CODES.md) lists every command in order, for Windows PowerShell and
-for Linux / macOS / Git Bash, with what each step should print. The short version:
+for Linux / macOS / Git Bash, with what each step should print. The same steps in brief:
 
 Requirements: Python 3.10+ (tested on 3.13.7, CPU only, Windows 11; the experiment scripts are bash), the
 supplied data pack, and for live runs only a free-tier Gemini key.
@@ -168,6 +215,29 @@ The UI has eight pages:
 - **Run explorer**: any saved trace.
 - **Results**: `results/results.csv` with filters, and the summary.
 
+### Screenshots
+
+All of these are saved runs, opened without an API key.
+
+<table>
+<tr>
+<td width="50%" valign="top"><b>Overview</b>: headline results of all five tasks<br><img src="docs/screenshots/01_overview.png" alt="Overview page"></td>
+<td width="50%" valign="top"><b>What to demonstrate</b>: each requirement quoted, with its evidence (Task 4 shown)<br><img src="docs/screenshots/02_what_to_demonstrate.png" alt="What to demonstrate page, Task 4 tab"></td>
+</tr>
+<tr>
+<td valign="top"><b>Assistant</b>: <i>Open a saved request</i> → t1y1 → S01 → tab <i>Plan and resource choices</i> (each tool used or skipped with a reason, steps and dependencies)<br><img src="docs/screenshots/03_assistant_plan.png" alt="Assistant page, plan and resource choices"></td>
+<td valign="top"><b>Memory</b>: run <i>Final round · t2e</i>, <i>Score v2</i> → tab <i>Scoreboard</i> (four strategies, same sessions)<br><img src="docs/screenshots/04_memory_scoreboard.png" alt="Memory page, scoreboard"></td>
+</tr>
+<tr>
+<td valign="top"><b>Memory</b> → tab <i>Questions and answers</i>: every checkpoint question, per strategy, with why an answer missed<br><img src="docs/screenshots/05_memory_questions.png" alt="Memory page, questions and answers"></td>
+<td valign="top"><b>Workflow</b>: run <code>t4g-adaptive</code> → tab <i>Change notes</i> (changes found before anyone asked)<br><img src="docs/screenshots/06_workflow_change_notes.png" alt="Workflow page, change notes"></td>
+</tr>
+<tr>
+<td valign="top"><b>Workflow</b> → tab <i>Approvals &amp; receipts</i>: exact approvals and the effects actually committed<br><img src="docs/screenshots/07_workflow_approvals.png" alt="Workflow page, approvals and receipts"></td>
+<td valign="top"><b>Common benchmark</b> → <i>Saved runs</i> → <i>Official T5 matrix (t5c)</i>: proposed 12/12 vs baseline 6/12, with the checker's failed fields<br><img src="docs/screenshots/08_common_benchmark.png" alt="Common benchmark page, official T5 matrix"></td>
+</tr>
+</table>
+
 Permissions are trusted-actor scope (matter AND visibility), enforced in tools, not in prompts.
 
 ## Layout
@@ -193,7 +263,8 @@ Permissions are trusted-actor scope (matter AND visibility), enforced in tools, 
 | `results/` | per-task result JSON, `results.csv`, `SUMMARY.md`, `VERIFY.md`; `invalid/` and `superseded/` kept and explained |
 | `runs/` | raw per-run evidence |
 | `tests/` | 99 unit tests and the scripted model policies |
-| `docs/` | project guide (PDF + generator), reference diagrams D1–D3, report evidence notes, research notes, demo script |
+| `STARTUP_CODES.md` | every command from a fresh machine to the running app |
+| `docs/` | project guide (PDF + generator), reference diagrams D1–D3, app screenshots, report evidence notes, research notes |
 
 ## Evaluation-only data
 

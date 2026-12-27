@@ -1050,3 +1050,14 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   `verify_offline.py --tests` once (tests no longer run separately).
 - ✅ Re-tested on the fresh clone: setup exit 0, 99 passed, 0 failed, VERIFY.md byte-identical to the committed
   one, smoke 3/3, app served and rendered in headless Chromium with no exception.
+
+## 17. README refresh with screenshots (27 Dec, night)
+- ✅ README: new Quick start (pointing to STARTUP_CODES.md), Results at a glance (verified headline numbers per
+  task), Architecture (D1 image plus four design points), and a screenshot gallery in Application.
+- ✅ 8 app screenshots in docs/screenshots/ (324 KB), captured with headless Chromium from saved runs only:
+  Overview, What to demonstrate (Task 4), Assistant t1y1 S01 plan, Memory t2e scoreboard with Score v2
+  (versioned 20/21) and questions, Workflow t4g-adaptive change notes and approvals, Common benchmark t5c
+  (12/12 vs 6/12).
+- ⚠️ First capture showed Memory without Score v2 (18/21) and Common benchmark on a UI batch; fixed by
+  selecting Score v2 and the official t5c run before capturing.
+- Rendered the README through GitHub's markdown API to check the layout before pushing.
