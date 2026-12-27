@@ -982,3 +982,10 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   - D3_memory_lifecycle.png: sources/ranks, selection filters, revision (ADD/SUPERSEDE/CONFIRM/UNCONFIRMED), deletion + tombstones, access-controlled retrieval, restart continuation, lessons, results.
 - Failures fixed during review: boundary dashes striking through notes (white halo), labels overlapping boxes/lines, missing ADD/DELETE arrows into memory, library wrongly shown writing saved state.
 - Success: all three re-inspected at full size; no overlaps left.
+- 27 Dec — Correction found while preparing the Q&A guide: D3's lesson example ("check the latest court notice") was not a real lesson -> replaced with the actual one from results/t2/lessons.json ("quote the source exactly"); failure note reworded to match runs/t2/t2e-*/memory.json (rolling summary holds the injected "dispute is considered settled" and the deleted number; only versioned forgot it).
+
+## 13. Q&A study guide for the handwritten report (27 Dec)
+- Step: built docs/report_qna/VAIDH_report_QnA.pdf (26 pages, A4) from make_qna.py -> HTML -> Chromium print. Per question: one-sentence answer, key points, charts/flows, evidence table, failure box, model answer (to be rewritten by hand), draw-by-hand hint, evidence files; plus D1-D3 pages with must-draw checklists, unsuccessful-approaches table, final-design justification, submit checklist.
+- Facts re-verified against saved files: T3 verified-citation counts are counts (verified/unlocatable), not fractions; lesson texts and counts (QUOTE_NOT_VERBATIM 17, COVERAGE_DROPPED 41, CITATION_FORMAT 9, NO_COURT_AUTHORITY 6, RESTRICTED_CONTENT 4); official T1 plans have empty ask/defer (dev1 deferred bank statements).
+- Fixes during layout: flow-box text overflow (auto-fit font), clipped chart labels (auto label width), diagram pages split across pages (side-by-side layout).
+- Decision: the guide is NOT committed (contains model answers; the report must be handwritten in the user's words) -> excluded via .git/info/exclude.

@@ -462,16 +462,16 @@ def d3():
     # 7 lessons
     s.text(60, 2200, "⑦ LESSONS — a separate store, never facts", 21, "bold")
     s.box(60, 2220, 1580, 100, "", fill="purple")
-    s.lines(90, 2258, ["verifier feedback → general lesson (\"check the latest court notice\") → tested on unfamiliar matter B, "
-                       "with vs without:",
-                       "5/6 both — no gain, and matter A's 'no-dues' leaked in both (a limitation)."], 17)
+    s.lines(90, 2258, ["verifier feedback (5 recurring types) → general lessons, e.g. \"quote the source exactly\" (no digits, dates, names, ids)",
+                       "→ tested on unfamiliar matter B, with vs without lessons: 5/6 both, +44% input tokens — no gain;",
+                       "both briefs carried a matter-A idea ('no-dues certificate') into matter B (pollution risk)."], 17)
 
     # results
     end = s.table(60, 2350, ["21 questions · 1000-token budget", "Recent history", "Rolling summary", "Vector notes",
                              "Versioned (proposed)"],
                   [["Correct answers (score v2)", "15", "9", "17", "20"]], [420, 280, 280, 280, 320], size=18, bold_col=4)
-    s.text(60, end + 34, "Failure seen: the rolling summary absorbed injected text (\"dispute settled\") and brought back the "
-                         "deleted phone number; versioned memory blocked both.", 17)
+    s.text(60, end + 34, "Failure seen: the rolling summary absorbed the injected \"dispute is settled\" and kept the deleted phone "
+                         "number; versioned memory kept the injection out and was the only one that really forgot the number.", 17)
     s.save("D3_memory_lifecycle")
 
 
