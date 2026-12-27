@@ -177,7 +177,6 @@ def test_memory_page_switches_round_and_tabs_without_errors():
 def test_demonstrate_guide_quotes_every_requirement_and_finds_its_evidence():
     tasks = DG.tasks()
     assert [t.key for t in tasks] == ["T1", "T2", "T3", "T4", "T5"]
-    spec = (B.ROOT / "Agentic_AI_Assignment.pdf")
     for t in tasks:
         assert len(t.items) == 3 and len(t.brainstorm) == 2
         for it in t.items:
@@ -188,7 +187,6 @@ def test_demonstrate_guide_quotes_every_requirement_and_finds_its_evidence():
     if "proposed" in score:
         p, n = score["proposed"]
         assert any(r["12 cases"] == f"{p}/{n}" for r in t5.values())     # same numbers as the Overview headline
-    assert spec.exists()
 
 
 def test_benchmark_lists_the_repeats_and_prompt_experiments():

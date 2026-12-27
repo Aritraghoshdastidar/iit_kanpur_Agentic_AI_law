@@ -34,12 +34,8 @@ Write-Host "== checking the data pack"
 & $py (Join-Path $data "verify_data.py")
 if ($LASTEXITCODE -ne 0) { throw "data pack check failed" }
 
-Write-Host "== unit tests"
-& $py -m pytest tests -q
-if ($LASTEXITCODE -ne 0) { throw "unit tests failed" }
-
-Write-Host "== offline verification (re-scores the committed runs; no model calls)"
-& $py scripts\verify_offline.py
+Write-Host "== unit tests + offline verification (re-scores the committed runs; no model calls; 2-4 min)"
+& $py scripts\verify_offline.py --tests
 if ($LASTEXITCODE -ne 0) { throw "offline verification failed" }
 
 Write-Host ""

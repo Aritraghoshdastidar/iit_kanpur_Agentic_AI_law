@@ -38,11 +38,8 @@ fi
 echo "== checking the data pack"
 python "$DATA/verify_data.py"
 
-echo "== unit tests"
-python -m pytest tests -q
-
-echo "== offline verification (re-scores the committed runs; no model calls)"
-python scripts/verify_offline.py
+echo "== unit tests + offline verification (re-scores the committed runs; no model calls; 2-4 min)"
+python scripts/verify_offline.py --tests
 
 echo
 echo "Setup done. Next:"

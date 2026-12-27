@@ -23,6 +23,7 @@ import collections
 import glob
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -212,6 +213,7 @@ def tests() -> None:
     p = subprocess.run([PY, "-m", "pytest", "tests", "-q"], env=ENV, cwd=ROOT, capture_output=True, text=True,
                        encoding="utf-8")
     last = (p.stdout.strip().splitlines() or ["no output"])[-1]
+    last = re.sub(r"\s+in [0-9.]+s( \([0-9:]+\))?\s*$", "", last.strip("= "))   # no timing: the report stays reproducible
     add("unit tests", p.returncode == 0, last)
 
 

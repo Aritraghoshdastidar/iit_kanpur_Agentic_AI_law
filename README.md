@@ -7,6 +7,7 @@ one core package (`vaidh/`).
 
 | start here | what it is |
 |---|---|
+| [STARTUP_CODES.md](STARTUP_CODES.md) | every command to run on a fresh machine, in order: setup, checks, the app, live reruns, reset, troubleshooting |
 | [docs/guide/VAIDH_project_guide.pdf](docs/guide/VAIDH_project_guide.pdf) | illustrated project guide: architecture, each task's design and results, failures, how to reproduce |
 | [results/SUMMARY.md](results/SUMMARY.md) | headline results of every task, with the run tags behind each number |
 | [results/VERIFY.md](results/VERIFY.md) | offline verification report: committed results re-derived from the committed raw runs |
@@ -27,6 +28,9 @@ it. Live reruns use temperature 0, but a hosted model is not bit-for-bit determi
 differences (trial counts are 1–3; see Limitations).
 
 ## Setup
+
+Starting from nothing? [STARTUP_CODES.md](STARTUP_CODES.md) lists every command in order, for Windows PowerShell and
+for Linux / macOS / Git Bash, with what each step should print. The short version:
 
 Requirements: Python 3.10+ (tested on 3.13.7, CPU only, Windows 11; the experiment scripts are bash), the
 supplied data pack, and for live runs only a free-tier Gemini key.
@@ -50,8 +54,7 @@ python -m pip install -r requirements.txt        # or requirements-lock.txt (exa
 cp .env.example .env                             # add GEMINI_API_KEY only for live runs
 export PYTHONUTF8=1                              # required on Windows: cp1252 cannot read the data pack
 python VAIDH_Agentic_AI_Data_230/verify_data.py
-python -m pytest tests -q
-python scripts/verify_offline.py
+python scripts/verify_offline.py --tests        # unit tests + offline verification; rewrites results/VERIFY.md identically
 ```
 
 ## Models and configuration

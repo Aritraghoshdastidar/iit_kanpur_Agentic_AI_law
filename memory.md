@@ -1030,3 +1030,23 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   ✅ results_csv._rel re-anchors a foreign absolute path at its runs/ or results/ component; the verifier does the
   same, requires all 12 runs to be checked, and compares the CSV with line endings normalised. Fresh extract:
   0 failed. Local results.csv unchanged.
+
+## 15. Demo video script (27 Dec, night)
+- ✅ Wrote a plain-language 3–5 min script, about 4:50, mapped to the brief's video requirements and each task's
+  "What to demonstrate" list: timestamps, the app page and tab to open, the code file and line to show, the
+  numbers to say, one failure (the "success," parsing bug and the optimiser neither helping nor hurting), and
+  the contribution and learnings close. Saved runs only, no live model calls while recording.
+- ✅ Phone-sized PDF (110×200 mm, 11 pages) at dist/VAIDH_video_script.pdf (gitignored, not in the submission).
+- ⚠️ docs/demo_script.md in the repo is outdated (old numbers 11/12 vs 4/12); not yet replaced.
+
+## 16. STARTUP_CODES.md + first real fresh-clone setup test (27 Dec, night)
+- ✅ Added STARTUP_CODES.md (linked from the README): every command from a fresh machine to the running app, for
+  PowerShell and bash, with the expected output of each step; optional key, live reruns, reset, troubleshooting.
+- ❌ First end-to-end run of scripts/setup.ps1 on a fresh clone of the public repo FAILED: 1 of 99 tests
+  (test_ui) asserted that Agentic_AI_Assignment.pdf exists, but that file is gitignored (organisers' file), so
+  every reviewer would have seen a failing test. ✅ Removed that assertion (no app code uses the PDF).
+- ❌ The verifier wrote the pytest duration into results/VERIFY.md, and setup ran it without --tests, so setup
+  always left the committed report modified. ✅ Timing stripped; both setup scripts now run
+  `verify_offline.py --tests` once (tests no longer run separately).
+- ✅ Re-tested on the fresh clone: setup exit 0, 99 passed, 0 failed, VERIFY.md byte-identical to the committed
+  one, smoke 3/3, app served and rendered in headless Chromium with no exception.
