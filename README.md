@@ -9,6 +9,7 @@ one core package (`vaidh/`).
 |---|---|
 | [STARTUP_CODES.md](STARTUP_CODES.md) | every command to run on a fresh machine, in order: setup, checks, the app, live reruns, reset, troubleshooting |
 | [docs/guide/VAIDH_project_guide.pdf](docs/guide/VAIDH_project_guide.pdf) | illustrated project guide: architecture, each task's design and results, failures, how to reproduce |
+| [docs/deeper_investigations.md](docs/deeper_investigations.md) | the two deeper experimental investigations (Task 2 memory, Task 5 prompt transfer): hypothesis, own scenario, controls, results, failures |
 | [results/SUMMARY.md](results/SUMMARY.md) | headline results of every task, with the run tags behind each number |
 | [results/VERIFY.md](results/VERIFY.md) | offline verification report: committed results re-derived from the committed raw runs |
 | `results/results.csv` | every metric of every run (2,184 rows), each with a `raw_trace_path` into `runs/` |
@@ -264,7 +265,7 @@ Permissions are trusted-actor scope (matter AND visibility), enforced in tools, 
 | `runs/` | raw per-run evidence |
 | `tests/` | 99 unit tests and the scripted model policies |
 | `STARTUP_CODES.md` | every command from a fresh machine to the running app |
-| `docs/` | project guide (PDF + generator), reference diagrams D1–D3, app screenshots, report evidence notes, research notes |
+| `docs/` | project guide (PDF + generator), the two deeper investigations, reference diagrams D1–D3, app screenshots, research notes |
 
 ## Evaluation-only data
 

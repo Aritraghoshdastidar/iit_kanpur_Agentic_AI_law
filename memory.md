@@ -1061,3 +1061,18 @@ no strategy decision may read expected.json or reference_evidence.json values; v
 - ⚠️ First capture showed Memory without Score v2 (18/21) and Common benchmark on a UI batch; fixed by
   selecting Score v2 and the official t5c run before capturing.
 - Rendered the README through GitHub's markdown API to check the layout before pushing.
+
+## 18. Pre-submission check and final ZIP (27 Dec, late night)
+- Checked the three submission items against the assignment:
+  - code and results: repository public, setup verified on a fresh clone;
+  - handwritten report (docs/ARITRA_GHOSH_VAIDH_ASSIGNMENT.pdf, 22 pages, untracked): cover, D1, D2, D3, a page
+    per task, Q1–Q10 all present;
+  - ❌ demo videos are 18:14 (original) and 12:09 (faster), over the 3–5 minute limit. No key or .env visible
+    in frames sampled every 15 s.
+- ✅ Added docs/deeper_investigations.md: the two deeper investigations (Task 2 memory under corrections,
+  misleading input and deletion; Task 5 prompt transfer to frozen X1/X2), each with hypothesis, own scenario,
+  controls, results and failures, linked from the README. The report does not label them explicitly yet.
+- ✅ At the author's request, removed docs/demo_script.md and docs/report_notes.md (Q-by-Q report evidence
+  notes) from the repository and the ZIP; local copies kept and excluded via .git/info/exclude.
+  docs/report_qna/ was never committed.
+- ✅ make_zip.py --add SRC=NAME adds files that are not in git (the demo videos), stored uncompressed.
