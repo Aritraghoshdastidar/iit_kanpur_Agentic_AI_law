@@ -7,6 +7,7 @@ import json
 import pytest
 
 from vaidh.ui import bench as B
+from vaidh.ui import demonstrate as DG
 from vaidh.ui import headlines as H
 from vaidh.ui import memory_runs as M
 
@@ -23,7 +24,7 @@ def _app(page: str) -> AppTest:
     return at
 
 
-@pytest.mark.parametrize("page", ["Overview", "Assistant", "Memory", "Workflow", "Common benchmark", "Run explorer",
+@pytest.mark.parametrize("page", ["Overview", "What to demonstrate", "Assistant", "Memory", "Workflow", "Common benchmark", "Run explorer",
                                   "Results"])
 def test_every_page_renders(page):
     at = _app(page)
@@ -171,3 +172,37 @@ def test_memory_page_switches_round_and_tabs_without_errors():
         at.selectbox(key="mem_round").set_value(tag).run()
         assert not at.exception, (tag, at.exception)
     assert not [b for b in at.button if b.type == "primary"]                     # nothing live on this page
+
+
+def test_demonstrate_guide_quotes_every_requirement_and_finds_its_evidence():
+    tasks = DG.tasks()
+    assert [t.key for t in tasks] == ["T1", "T2", "T3", "T4", "T5"]
+    spec = (B.ROOT / "Agentic_AI_Assignment.pdf")
+    for t in tasks:
+        assert len(t.items) == 3 and len(t.brainstorm) == 2
+        for it in t.items:
+            assert it.requirement and it.how and it.live and it.sources
+            assert it.tables and all(tb.rows for tb in it.tables), (t.key, [tb.title for tb in it.tables if not tb.rows])
+    t5 = {r["system"]: r for r in DG.t5_matrix().rows}
+    score = H.benchmark_score()
+    if "proposed" in score:
+        p, n = score["proposed"]
+        assert any(r["12 cases"] == f"{p}/{n}" for r in t5.values())     # same numbers as the Overview headline
+    assert spec.exists()
+
+
+def test_benchmark_lists_the_repeats_and_prompt_experiments():
+    keys = {s.key: s for s in B.saved_sources()}
+    rep = keys.get("official:t5c-repeats")
+    if rep:
+        assert len(rep.cells) == 12 and {c.split(" @ ")[0] for _, c in rep.cells} == {"C10", "C12"}
+    prompts = [s for k, s in keys.items() if k.startswith("prompt:")]
+    for s in prompts:
+        assert {c.split(" @ ")[0] for _, c in s.cells} == {"X1", "X2"} and len(s.cells) == 6
+
+
+def test_demonstrate_page_has_one_tab_per_task_and_no_live_controls():
+    at = _app("What to demonstrate")
+    assert not at.exception, at.exception
+    assert [t.label for t in at.tabs] == ["Task 1", "Task 2", "Task 3", "Task 4", "Task 5"]
+    assert not at.button                                                         # read-only page

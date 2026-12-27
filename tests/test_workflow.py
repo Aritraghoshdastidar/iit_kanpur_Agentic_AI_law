@@ -223,3 +223,14 @@ def test_repair_reserve_released_only_when_gate_rejects(tmp_path):
     loop2 = SingleLoop(llm2, prompt="window_review.static.v1", verify_repairs=1, repair_reserve=2)
     loop2.run(ws2)
     assert loop2.reserve_used == 0
+
+
+def test_window_provider_failure_still_records_dependencies(tmp_path, monkeypatch):
+    """A window whose model calls all fail (provider timeouts) still records the saved-work dependency found by the
+    deterministic check, labelled dependency_check; the worker still reports the failure (exit code 1)."""
+    monkeypatch.setenv("VAIDH_PROVIDER", "scripted")
+    monkeypatch.setenv("VAIDH_SCRIPT", "tests.scripted_workflow:failing_window_policy")
+    out = supervise(tmp_path / "run", "proactive", config.ROOT / "experiments/t4/seed", "E06", use_custom=False)
+    assert [w["rc"] for w in out["workers"] if w["event_id"] == "E05"] == [1]
+    notes = StoryState(tmp_path / "run").s["change_notes"]
+    assert [n["affects"] for n in notes] == [["BRIEF-A"]] and notes[0]["by"] == "dependency_check"

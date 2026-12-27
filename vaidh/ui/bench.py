@@ -213,6 +213,55 @@ def official(tag: str = "t5c") -> Saved | None:
                  "The graded 12-case run for both systems (results/t5/common). No retries.", cells)
 
 
+def repeats(tag: str = "t5c") -> Saved | None:
+    """The separate three-trial C10/C12 repeats of the official matrix (both systems)."""
+    cells = {}
+    for system, kind in (("baseline", "base3"), ("proposed", "proposed3")):
+        p = ROOT / "results" / "t5" / "common" / f"{tag}-{kind}.json"
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        n: dict[str, int] = {}
+        for rec in data:
+            if isinstance(rec, dict) and "case_id" in rec:
+                n[rec["case_id"]] = n.get(rec["case_id"], 0) + 1
+                cells[(system, f"{rec['case_id']} @ trial {rec.get('trial') or n[rec['case_id']]}")] = Cell(rec)
+    if not cells:
+        return None
+    return Saved(f"official:{tag}-repeats", f"Official T5 matrix ({tag}) · C10/C12 × 3 repeats",
+                 "The separate three-trial repeats; with the 12-case run they make the 36 common-case runs.", cells)
+
+
+# Task 5 prompt experiments on the frozen stress cases X1/X2 (3 trials each), final files only.
+PROMPT_RUNS = [("t5u-single_agent.static.v1", "baseline", "static"),
+               ("t5q-single_agent.manual.v1", "baseline", "manual"),
+               ("t5u-single_agent.auto.v1", "baseline", "auto v1 (optimiser, gate v1)"),
+               ("t5u-single_agent.auto.v2", "baseline", "auto v2 (optimiser, gate v2)"),
+               ("t5p-finisher.static.v1.rescored", "proposed", "static finisher"),
+               ("t5p-finisher.manual.v1.rescored", "proposed", "manual finisher"),
+               ("t5p-finisher.auto.v1.rescored", "proposed", "auto finisher")]
+
+
+def prompt_sources() -> list[Saved]:
+    out = []
+    for stem, system, label in PROMPT_RUNS:
+        p = ROOT / "results" / "t5" / "prompts" / f"{stem}.json"
+        try:
+            data = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        cells, n = {}, {}
+        for rec in data:
+            if isinstance(rec, dict) and "case_id" in rec:
+                n[rec["case_id"]] = n.get(rec["case_id"], 0) + 1
+                cells[(system, f"{rec['case_id']} @ trial {rec.get('trial') or n[rec['case_id']]}")] = Cell(rec)
+        if cells:
+            out.append(Saved(f"prompt:{stem}", f"Task 5 prompt · {LABELS[system].split(' (')[0]} · {label}",
+                             f"Frozen stress cases X1/X2, 3 trials each (results/t5/prompts/{stem}.json).", cells))
+    return out
+
+
 def saved_sources() -> list[Saved]:
     """Every saved benchmark source, newest UI batch first, the official matrix always listed."""
     out: list[Saved] = []
@@ -237,6 +286,10 @@ def saved_sources() -> list[Saved]:
     off = official()
     if off:
         out.append(off)
+    rep = repeats()
+    if rep:
+        out.append(rep)
+    out += prompt_sources()
     singles = sorted(UI.glob("bench-*.json"), reverse=True) if UI.exists() else []
     if singles:
         cells = {}

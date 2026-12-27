@@ -221,6 +221,19 @@ They are counted (`repair_reserve_calls`) and identical for all strategies. Ever
 - N3/N7 held, recovery was 3/3, and preservation was 1.0 for all.
 - Proactive and adaptive tie on outcomes. Adaptive spends 4 more calls, which buys the repair.
 
+**Live re-check of the current code (27 Dec, POST-FIX 3; scores in `results/t4/checks/`).** Two adaptive replays
+were run before the demo; they are checks, not new official results.
+- **First, 20 s timeout:** Gemini was slow, and timed-out calls used up the E05 window's budget. The window worker
+  failed (exit 1) and, as a side effect, skipped the deterministic dependency notes: recall 0.6, N2/N6 missed.
+  Recovery, the stale-write block and the single effect still held.
+- **Fix:** the window safety net now also runs when the review fails on a provider error. The notes stay labelled
+  `dependency_check` and the worker still reports the error (`vaidh/workflow/worker.py`, test
+  `test_window_provider_failure_still_records_dependencies`).
+- **Live runs from the app now use a 60 s timeout**, the Task 5 setting. Experiment scripts are unchanged.
+- **Second, 60 s timeout:** recall 1.0, window recall 0.4, precision 1.0, N2/N6 found by the model in the windows,
+  recovery 3/3, duplicate effects 0, preservation 1.0. This is the same as t4g, including the P3 duplicate
+  proposal. It made 48 calls and took 632 s.
+
 ## Task 5 — evaluation, optimisation, ablation
 
 **36-run common matrix.** The final run is **t5c** (24 Dec, POST-FIX). It adds outcome validation to

@@ -52,3 +52,10 @@ def policy(request):
         r = done[0]["receipts"]
         return _call("reply", text=f"Saved once: {[x['receipt_id'] for x in r]}")
     return _call("reply", text="nothing scripted")
+
+
+def failing_window_policy(request):
+    """Like policy, but every observation-window call fails as a provider timeout would."""
+    if "Request window-" in request["messages"][1]["content"]:
+        raise RuntimeError("LLM request failed after 4 attempts: Request timed out.")
+    return policy(request)

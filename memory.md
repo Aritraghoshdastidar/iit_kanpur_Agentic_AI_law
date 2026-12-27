@@ -945,3 +945,32 @@ no strategy decision may read expected.json or reference_evidence.json values; v
   reasons truncated (shortened + legend), tabs pushed below the fold (scoreboard moved into a tab), memory table
   cut at 11 rows (height fits rows). Note: a running Streamlit server keeps the old vaidh.ui module in memory;
   restart it after editing modules. 3 new tests; full suite 94 passed.
+
+
+## 11. Demo polish (27 Dec, user asleep: "dont ask me anything, choose what u feel best")
+- ✅ New page **What to demonstrate** (`vaidh/ui/demonstrate.py`, second in the sidebar). One tab per task.
+  - The three "What to demonstrate" bullets are quoted verbatim; a script check against the PDF text showed all
+    15 bullets, the outputs and the brainstorming questions match.
+  - For each bullet: what we built, evidence tables read from results/ and runs/ (no hand-typed numbers), a
+    "Show it live" pointer using the app's exact labels, the sources and an honest limitation.
+- ❌➡️✅ My first T1 text claimed the plans "ask for bank statements / defer the demand letter". The trace showed
+  the official runs have empty ask/defer lists (one dev run, t1-adaptive-dev1, deferred). Fixed: the page now
+  shows the real use/skip reasons and decisions from the trace, plus a limitation note.
+- ✅ Benchmark *Saved runs* now also lists:
+  - the t5c C10/C12 × 3 repeats, so all 36 runs can be opened;
+  - the 7 Task 5 prompt experiments on X1/X2, 3 trials each.
+- ✅ Text-heavy tables (quotes, reasons) are wrapped so they read in full.
+- ✅ Live checks through the real pages (AppTest, default key):
+  - proposed C01 PASS (5 calls);
+  - baseline C01 FAIL (facts.hearing, evidence_ids), the same as t5c;
+  - proposed X1 PASS, X2 PASS;
+  - Assistant S01 adaptive_coverage: BRIEF-A saved, 6 calls.
+- ✅ Keys: all 5 Gemini keys answer. Timeouts were provider latency, not dead keys.
+- ❌➡️✅ Live T4 adaptive replay with the 20 s timeout: Gemini timeouts used up the E05 window budget, the worker
+  failed and skipped the deterministic notes (recall 0.6).
+  - Fix: the safety net also runs on a provider error, plus a new test that fails without the fix.
+  - The app now defaults to a 60 s timeout.
+  - Rerun on key 3: recall 1.0, precision 1.0, recovery 3/3, the same as t4g, in 632 s.
+  - Scores are in results/t4/checks/; SUMMARY has a POST-FIX 3 note.
+- Demo advice: the live T4 replay takes about 10 min today, so show the saved t4g runs or the scripted replay.
+- Full suite: 99 passed. results.csv rebuilt with no change. verify_data OK.

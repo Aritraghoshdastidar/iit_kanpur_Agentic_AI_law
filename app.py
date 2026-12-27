@@ -4,6 +4,8 @@
 
 Pages
   Overview           headline results of every task, read from the saved result files (with their sources)
+  What to demonstrate  one tab per task: each requirement quoted from the assignment, the evidence that answers it
+                     (read from saved results and runs), where to show it live, and its known limitation
   Assistant          send a request as a trusted actor (permissions enforced in the tools, not the UI);
                      earlier requests can be reopened without model calls
   Memory             Task 2 replay: four memory strategies, answers per checkpoint, memory contents with versions
@@ -41,11 +43,17 @@ if _missing:
     st.stop()
 
 from vaidh import config  # noqa: E402
+
+# Live runs from the app wait up to 60 s per model call (the Task 5 setting, design.md amendment 1); free-tier
+# Gemini sometimes answers in 20-30 s, and a timed-out call still uses the call budget. An explicit
+# VAIDH_LLM_TIMEOUT in the environment or .env wins. Experiment scripts set their own timeout.
+os.environ.setdefault("VAIDH_LLM_TIMEOUT", "60")
 from vaidh.llm import LLMClient  # noqa: E402
 from vaidh.story.fixture import StoryFixture  # noqa: E402
 from vaidh.story.runner import SYSTEMS, make_orchestrator  # noqa: E402
 from vaidh.story.workspace import StoryState, StoryWorkspace  # noqa: E402
 from vaidh.ui import bench as B  # noqa: E402
+from vaidh.ui import demonstrate as DG  # noqa: E402
 from vaidh.ui import headlines as H  # noqa: E402
 from vaidh.ui import memory_runs as M  # noqa: E402
 from vaidh.ui import story_runs as SR  # noqa: E402
@@ -152,6 +160,52 @@ def page_overview() -> None:
                     "- Neither reaches the agent, its tools, memory, or the prompt optimiser.")
     st.caption("Full write-up: `results/SUMMARY.md` (also on the Results page) · research behind the fixes: "
                "`docs/research_notes.md`")
+
+
+def _table(t: "DG.Table") -> None:
+    st.markdown(f"**{t.title}**")
+    if not t.rows:
+        st.info("No saved file for this table yet.")
+        return
+    df = pd.DataFrame(t.rows)
+    wordy = any(isinstance(v, str) and len(v) > 70 for r in t.rows for v in r.values())
+    if wordy and len(df) <= 16:          # long text (quotes, reasons): wrap it so it reads in full
+        st.table(df.fillna("").astype(str).set_index(df.columns[0]))
+    else:
+        st.dataframe(df, hide_index=True, height=min(35 * (len(df) + 1) + 3, 460))
+    if t.caption:
+        st.caption(t.caption)
+
+
+def page_demonstrate() -> None:
+    st.header("What to demonstrate")
+    st.caption("Each requirement is quoted from the assignment, followed by what we built, the measured evidence "
+               "(read from the saved result files and run folders, no model calls) and where to show it live in "
+               "this app.")
+    tasks = DG.tasks()
+    tabs = st.tabs([t.title.split(" · ")[0] for t in tasks])
+    for tab, t in zip(tabs, tasks):
+        with tab:
+            st.subheader(t.title)
+            st.caption(t.challenge)
+            for i, it in enumerate(t.items, 1):
+                with st.container(border=True):
+                    st.markdown(f"#### Requirement {i}")
+                    st.markdown(f"> {it.requirement}")
+                    st.markdown("**What we built and did**")
+                    st.markdown(it.how)
+                    for tb in it.tables:
+                        _table(tb)
+                    if it.live:
+                        st.info("**Show it live:** " + it.live)
+                    if it.gap:
+                        st.warning("**Limitation:** " + it.gap)
+                    if it.sources:
+                        source_caption(it.sources)
+            st.success(f"**Output for the next task:** {t.output}")
+            with st.expander("Brainstorming questions (answered in the handwritten report)"):
+                for q in t.brainstorm:
+                    st.markdown(f"- {q}")
 
 
 def page_assistant() -> None:
@@ -794,12 +848,13 @@ def page_results() -> None:
         st.markdown(summ.read_text(encoding="utf-8"))
 
 
-PAGES = {"Overview": page_overview, "Assistant": page_assistant, "Memory": page_memory, "Workflow": page_workflow,
+PAGES = {"Overview": page_overview, "What to demonstrate": page_demonstrate, "Assistant": page_assistant, "Memory": page_memory, "Workflow": page_workflow,
          "Common benchmark": page_benchmark, "Run explorer": page_explorer, "Results": page_results}
 with st.sidebar:
     st.title("VAIDH")
     st.caption("Legal matter assistant - fictional matter A (Aster v Horizon) and matter B")
     page = st.radio("Page", list(PAGES))
     st.divider()
-    st.caption(f"Model: {config.env('VAIDH_PROVIDER', 'gemini')} / {config.env('VAIDH_MODEL', '') or 'default'}")
+    st.caption(f"Model: {config.env('VAIDH_PROVIDER', 'gemini')} / {config.env('VAIDH_MODEL', '') or 'default'} · "
+               f"timeout {config.env('VAIDH_LLM_TIMEOUT')} s per call")
 PAGES[page]()

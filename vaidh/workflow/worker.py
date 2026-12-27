@@ -81,7 +81,15 @@ def run(run_dir: Path, strategy: str, uid: str) -> int:
                 try:
                     loop = SingleLoop(llm, prompt="window_review.static.v1", verify_repairs=1,
                                       repair_reserve=REPAIR_RESERVE)
-                    loop.run(ws)
+                    try:
+                        loop.run(ws)
+                    except WorkerRestart:
+                        raise
+                    except Exception:
+                        # 27 Dec post-fix: a provider failure (timeout, budget spent on timeouts) must not lose the
+                        # deterministic safety net; the notes stay labelled dependency_check, the error is re-raised
+                        ws.record_unresolved_dependencies()
+                        raise
                     if loop.reserve_used:
                         st.s.setdefault("reserve_calls", []).append({"unit": unit["uid"], "event_id": unit["event_id"],
                                                                       "calls": loop.reserve_used})

@@ -41,9 +41,13 @@ python -m streamlit run app.py
 ```
 
 Use the Python that has `requirements.txt` installed; the app stops with a clear message if it does not.
+Live runs started from the app wait up to 60 s per model call (`VAIDH_LLM_TIMEOUT`, overridable in `.env`).
 
-The UI has seven pages:
+The UI has eight pages:
 - **Overview**: headline results of all five tasks, read from the saved result files, with each source path.
+- **What to demonstrate**: one tab per task (T1–T5). Each "What to demonstrate" requirement is quoted from the
+  assignment, followed by what was built, the measured evidence (tables read from the saved results and run
+  folders, no model calls), where to show it live in the app, and its known limitation.
 - **Assistant**: a story actor asks a request and gets the plan, brief, citations and trace. The official Task 1
   runs (each approach, and the three final trials) and earlier app requests can be reopened without model calls.
   Each request opens in four tabs:
@@ -69,7 +73,8 @@ The UI has seven pages:
     table. It shows a call estimate and needs explicit consent before using the API. Optionally, a run that failed
     with a provider error gets one retry, with the same rule for both systems; the first attempt is kept. Each
     batch is saved in `runs/ui/batches/`.
-  - *Saved runs*: replays the official T5 matrix, any saved batch or single run with **no model calls**. Select a
+  - *Saved runs*: replays the official T5 matrix, its C10/C12 × 3 repeats, the Task 5 prompt experiments on X1/X2
+    (each prompt, 3 trials), any saved batch or single run with **no model calls**. Select a
     row to see that case's verdict, answer, facts, evidence, state and trace. Use this mode for demos when the
     provider is unreliable.
 - **Run explorer**: any saved trace.
